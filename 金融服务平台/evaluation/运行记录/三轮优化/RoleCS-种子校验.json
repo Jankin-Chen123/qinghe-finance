@@ -1,0 +1,83 @@
+{
+  "originalRunSeed": {
+    "sha256": "e00b9bfdddc61491c854b0f3c0a5df03f3c593b61833df54a75bcf3fc7ab2059",
+    "usage": "v5/v6/v7 正式回放的原始输入，保留在项目外的临时备查目录。"
+  },
+  "reproducibleBusinessSeed": {
+    "file": "RoleCS-初始教学账本.sqlite3",
+    "sha256": "3508c722e7e74850682b101ad4ec65e55596cdedcb70c328a8c6985b6fc25287",
+    "usage": "三组长对话复跑的纯业务初始库。"
+  },
+  "verifiedVersions": [
+    {
+      "version": "v5",
+      "openingFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766"
+    },
+    {
+      "version": "v6",
+      "openingFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766"
+    },
+    {
+      "version": "v7",
+      "openingFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766"
+    }
+  ],
+  "logicIdentical": true,
+  "businessTables": {
+    "settings": {
+      "rows": 7,
+      "sha256": "afe2dfc96df7dfa458ca56277265e8fa9d090b1598939b2e6231b268e7f11a11"
+    },
+    "tx": {
+      "rows": 7,
+      "sha256": "9cc6a5a824824cbb23fc98871bb6db45fee21f24b2033d4a21bef384e831a921"
+    },
+    "loans": {
+      "rows": 1,
+      "sha256": "a5796297707f46bbd4e00eafcf0ad6e3ed4912a0c2deb6f41da3476566326836"
+    },
+    "bills": {
+      "rows": 6,
+      "sha256": "c95e015027543f3968e6d4d377dc5cce7d3a86877ba0193aebbe4f5cc1326762"
+    },
+    "lots": {
+      "rows": 2,
+      "sha256": "08bbaa7b42e2631fcb4c4c6a3ed71a3a566a7e73310e40953134d1d0dcd7af62"
+    },
+    "cases": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "notices": {
+      "rows": 1,
+      "sha256": "50b0fc0c931f6d43baac8aa472743f85ae14fc68c9f7ef503dfb238c20c2a024"
+    },
+    "receipts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "vouchers": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reminders": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "previews": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "removedNonBusinessTables": [
+    "chat_conversations",
+    "chat_messages",
+    "chat_model_calls",
+    "chat_runs",
+    "platform_metadata"
+  ]
+}

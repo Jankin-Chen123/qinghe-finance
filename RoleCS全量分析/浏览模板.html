@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoleCS 场景与功能清单</title>
+<style>
+:root{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#172c36;background:#f7f9f8}body{max-width:1260px;margin:2rem auto;padding:0 1rem}h1,h2{line-height:1.2}h2{margin-top:2.4rem}p{max-width:84ch}th,td{padding:.5rem .65rem;border-bottom:1px solid #dae2de;text-align:left;vertical-align:top}th{background:#e9f1ee;white-space:nowrap}table{border-collapse:collapse;width:100%;background:white;font-size:.93rem}.scroll{overflow:auto}label{display:inline-block;margin:0 .8em .7em 0}input,select,button{font:inherit;padding:.3em .5em;max-width:100%}button{cursor:pointer}a{color:#0c645e}#results td:first-child{white-space:nowrap}small{color:#465e65}
+</style>
+<h1>RoleCS 场景与功能清单</h1>
+<p>全量扫描 11,232 组对话的客户发言。同一对话可以包含多个场景。次数表示客户提及相关内容，具体办理意愿需要结合上下文判断。平台能力与验收方法均为设计候选。</p>
+<h2>业务场景</h2>
+<label>筛选场景或功能 <input id="keyword" type="search" placeholder="如：退款、利率、还款提醒"></label>
+<div class="scroll"><table><thead><tr><th>业务域</th><th>场景</th><th>全程对话数</th><th>首句命中</th><th>仅后续命中</th><th>候选平台能力</th><th>验收方法</th></tr></thead><tbody id="catalog">{{CATALOG}}</tbody></table></div>
+<h2>对话证据索引</h2>
+<p>编号从 1 开始，对应原 JSON 数组位置。T 为原始对话中的话语序号，含双方发言。每项场景列出首次命中的位置；同组出现的动作措辞与场景可能来自不同轮次。</p>
+<label>原始话题 <select id="topic"></select></label><label>业务场景 <select id="scene"></select></label><label>对话编号 <input id="num" type="number" min="1" max="11232" placeholder="1–11232"></label>
+<p id="status" aria-live="polite"></p>
+<div class="scroll"><table id="results"><thead><tr><th>编号</th><th>原始话题</th><th>场景及首次命中位置</th><th>动作措辞</th><th>后续变化线索</th></tr></thead><tbody></tbody></table></div>
+<p><button id="prev">上一页</button> <button id="next">下一页</button></p>
+<h2>按编号核对原文</h2>
+<p>选择课程目录中的 data/RoleCS.json，然后输入上表中的对话编号。文件在本页本机读取。表中的 T 序号与这里的原文逐条对应。</p>
+<label>原始数据 <input id="sourceFile" type="file" accept=".json"></label>
+<label>原文编号 <input id="readId" type="number" min="1" max="11232" value="1"></label><span id="readStatus" aria-live="polite"></span>
+<ol id="transcript"></ol>
+<script>
+const names={{NAMES}}, topics={{TOPICS}}, actions={{ACTIONS}}, changes={{CHANGES}}, rows={{ROWS}};
+const el=id=>document.getElementById(id);
+function options(id,items,extra){const s=el(id);s.add(new Option('全部',''));items.forEach((n,i)=>s.add(new Option(n,i)));if(extra)s.add(new Option('无场景命中','none'))}
+options('scene',names,true);options('topic',topics,false);
+let page=0;const size=30;
+function flags(n,labels){return labels.filter((_,i)=>n&(1<<i)).join('、')||'—'}
+function draw(){
+ const sc=el('scene').value,tp=el('topic').value,id=el('num').value;
+ const matches=rows.map((r,i)=>[i+1,r]).filter(([i,r])=>(!id||i===Number(id))&&(tp===''||r[0]===Number(tp))&&(sc===''||(sc==='none'?r[1].length===0:r[1].some(([s])=>s===Number(sc)))));
+ const body=el('results').tBodies[0];body.replaceChildren();
+ for(const [i,r] of matches.slice(page*size,(page+1)*size)){const tr=body.insertRow();for(const value of [i,topics[r[0]],r[1].map(([s,t])=>names[s]+' T'+t).join('、')||'无命中',flags(r[2],actions),flags(r[3],changes)]) tr.insertCell().textContent=value}
+ el('status').textContent='共 '+matches.length+' 组 · 第 '+(matches.length?page+1:0)+' / '+Math.ceil(matches.length/size)+' 页';
+ el('prev').disabled=!page;el('next').disabled=(page+1)*size>=matches.length;
+}
+for(const key of ['scene','topic','num'])el(key).addEventListener('input',()=>{page=0;draw()});
+el('prev').onclick=()=>{page--;draw()};el('next').onclick=()=>{page++;draw()};
+el('keyword').oninput=()=>{for(const tr of el('catalog').rows)tr.hidden=!tr.textContent.toLowerCase().includes(el('keyword').value.trim().toLowerCase())};
+draw();
+let sourceData;
+function showOriginal(){
+ const list=el('transcript');list.replaceChildren();if(!sourceData)return;
+ const i=Number(el('readId').value),row=sourceData[i-1];if(!row){el('readStatus').textContent='请输入有效编号';return}
+ el('readStatus').textContent='#'+i+' · '+row.source;
+ for(const t of row.dialogue){const li=document.createElement('li');li.textContent=t.speaker+'　'+t.text;list.append(li)}
+}
+el('readId').oninput=showOriginal;
+el('sourceFile').onchange=async()=>{
+ sourceData=undefined;el('transcript').replaceChildren();
+ const file=el('sourceFile').files[0];if(!file)return;el('readStatus').textContent='正在读取';
+ try{const data=JSON.parse(await file.text());if(data.length!==rows.length||!Array.isArray(data[0]?.dialogue))throw Error();sourceData=data;showOriginal()}
+ catch{el('readStatus').textContent='无法读取，请选择本课程的 RoleCS.json'}
+};
+</script></html>

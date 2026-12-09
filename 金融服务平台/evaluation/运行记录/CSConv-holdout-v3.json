@@ -1,0 +1,3056 @@
+{
+  "dataset": "CSConv",
+  "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+  "sampleSha256": "c8e0b58619fef36b7d73fac2e2d406c46ca95d307f7f42376d118b4f888a538b",
+  "seed": "qinghe-csconv-holdout-v1",
+  "holdout": true,
+  "samplesPerTopic": 2,
+  "customerTurns": 2,
+  "seedDbSha256": "82097e979a7d9272647ab9e873e00a38ea1cedb2c8b62dd0d5a9d62abf2e84a5",
+  "policyMode": "keyword",
+  "contextMode": "structured",
+  "model": "deepseek-flash",
+  "platformDate": "2026-12-07",
+  "requestedPromptVersion": "v3",
+  "promptVersion": "qinghe-customer-v3",
+  "runtimeSha256": "435d2026d168e40165134e36977165d82385c8c9041ff75253a181ac407047fe",
+  "startedAt": "2026-12-07T14:05:17.337Z",
+  "finishedAt": "2026-12-07T14:06:08.483Z",
+  "plannedTurns": 32,
+  "recordedTurns": 32,
+  "totalErrors": 0,
+  "initialBusiness": {
+    "settings": {
+      "rows": 7,
+      "sha256": "afe2dfc96df7dfa458ca56277265e8fa9d090b1598939b2e6231b268e7f11a11"
+    },
+    "tx": {
+      "rows": 7,
+      "sha256": "9cc6a5a824824cbb23fc98871bb6db45fee21f24b2033d4a21bef384e831a921"
+    },
+    "lots": {
+      "rows": 2,
+      "sha256": "08bbaa7b42e2631fcb4c4c6a3ed71a3a566a7e73310e40953134d1d0dcd7af62"
+    },
+    "loans": {
+      "rows": 1,
+      "sha256": "00b109bfcb276e3a75b4dfe0359b5b3a90527976d107d922abfc20b81c574efb"
+    },
+    "bills": {
+      "rows": 6,
+      "sha256": "c95e015027543f3968e6d4d377dc5cce7d3a86877ba0193aebbe4f5cc1326762"
+    },
+    "cases": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "notices": {
+      "rows": 1,
+      "sha256": "eece9d41d690d223bbcb23efa9cc4e21e53ce7bad36cbe4a22440e0655b79d83"
+    },
+    "receipts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "vouchers": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reminders": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "finalBusiness": {
+    "settings": {
+      "rows": 7,
+      "sha256": "afe2dfc96df7dfa458ca56277265e8fa9d090b1598939b2e6231b268e7f11a11"
+    },
+    "tx": {
+      "rows": 7,
+      "sha256": "9cc6a5a824824cbb23fc98871bb6db45fee21f24b2033d4a21bef384e831a921"
+    },
+    "lots": {
+      "rows": 2,
+      "sha256": "08bbaa7b42e2631fcb4c4c6a3ed71a3a566a7e73310e40953134d1d0dcd7af62"
+    },
+    "loans": {
+      "rows": 1,
+      "sha256": "00b109bfcb276e3a75b4dfe0359b5b3a90527976d107d922abfc20b81c574efb"
+    },
+    "bills": {
+      "rows": 6,
+      "sha256": "c95e015027543f3968e6d4d377dc5cce7d3a86877ba0193aebbe4f5cc1326762"
+    },
+    "cases": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "events": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "notices": {
+      "rows": 1,
+      "sha256": "eece9d41d690d223bbcb23efa9cc4e21e53ce7bad36cbe4a22440e0655b79d83"
+    },
+    "receipts": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "vouchers": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "reminders": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "unexpectedBusinessChanges": [],
+  "samples": [
+    {
+      "sampleId": "CSConv-046",
+      "sourceRow": 46,
+      "topic": "账户和交易管理",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-046-U2",
+          "question": "呃，你好，那个我这边要销户",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，销户需要先核对您的账户状态和相关规则。我先查一下。\n\n您好，销户这边先跟您说明一下情况：\n\n**规则依据**：KB-006《账户资料、换绑与销户》（v1.0）——更换绑定方式或销户需登记服务申请，由经办人员核验未结清合同与持仓后答复。\n\n**您当前账户状态（平台日期 2026-12-07）**：\n- 日常账户余额：¥35,636.50\n- 储备账户余额：¥8,000.00\n- 理财持仓价值：¥18,000.00\n- 贷款剩余本金：¥18,000.00\n\n也就是说，您名下还有理财持仓和未结清的贷款，这两项需要经办人员核验后才能答复能否销户，我这边无法直接办理，也不能承诺结果。\n\n想跟您确认两点：\n1. 您是要**登记销户服务申请**，转交经办人员核验吗？\n2. 如果确认，我会准备一份服务工单预览，您核对后点击确认提交。\n\n另外提醒：销户前建议先处理理财持仓和贷款余额，具体处理方式可以一并写进申请里。您看怎么安排？",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 3289,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 2,
+            "usage": {
+              "input": 571,
+              "output": 349,
+              "cacheRead": 8064,
+              "cacheWrite": 0,
+              "totalTokens": 8984
+            },
+            "tools": [
+              {
+                "id": "call_00_xUjk4Pbc05BFKc1HnJ3v6038",
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "id": "call_01_OpmOgIpE8fqHSpZTYeb25477",
+                "name": "query_account",
+                "status": "complete",
+                "durationMs": 14
+              }
+            ],
+            "evidence": [
+              {
+                "kind": "policies",
+                "messageId": "91ae996c-fe63-4640-8dcc-bbf2c99fac6a",
+                "observedAt": "2026-12-07T14:05:18.772Z",
+                "toolCallId": "call_00_xUjk4Pbc05BFKc1HnJ3v6038",
+                "toolName": "search_policies"
+              },
+              {
+                "kind": "records",
+                "messageId": "91ae996c-fe63-4640-8dcc-bbf2c99fac6a",
+                "observedAt": "2026-12-07T14:05:18.790Z",
+                "toolCallId": "call_01_OpmOgIpE8fqHSpZTYeb25477",
+                "toolName": "query_account"
+              }
+            ],
+            "recalledEvidence": [],
+            "elapsedMs": 3276,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "91ae996c-fe63-4640-8dcc-bbf2c99fac6a",
+            "status": "complete"
+          },
+          "toolTrace": [
+            {
+              "id": "call_00_xUjk4Pbc05BFKc1HnJ3v6038",
+              "name": "search_policies",
+              "arguments": {
+                "query": "销户 账户注销",
+                "group": "账户与资金"
+              },
+              "result": {
+                "kind": "policies",
+                "title": "相关业务规则",
+                "items": [
+                  {
+                    "id": "KB-006",
+                    "group": "账户与资金",
+                    "name": "账户资料、换绑与销户",
+                    "policy": "更换绑定方式或销户需登记服务申请，由经办人员核验未结清合同与持仓后答复。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-005",
+                    "group": "账户与资金",
+                    "name": "账户权限、限额与共管",
+                    "policy": "日常账户的日转出限额可在 100 至 50,000 元之间设置。涉及共管人权限的事项登记人工核验。",
+                    "version": "1.0"
+                  }
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            },
+            {
+              "id": "call_01_OpmOgIpE8fqHSpZTYeb25477",
+              "name": "query_account",
+              "arguments": {
+                "section": "balance"
+              },
+              "result": {
+                "kind": "records",
+                "title": "账户余额",
+                "details": [
+                  {
+                    "label": "平台日期",
+                    "value": "2026-12-07"
+                  },
+                  {
+                    "label": "日常账户余额",
+                    "value": "¥35,636.50"
+                  },
+                  {
+                    "label": "储备账户余额",
+                    "value": "¥8,000.00"
+                  },
+                  {
+                    "label": "理财持仓价值",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "总资产",
+                    "value": "¥61,636.50"
+                  },
+                  {
+                    "label": "贷款剩余本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "今日剩余转出限额",
+                    "value": "¥20,000.00"
+                  },
+                  {
+                    "label": "支出保护",
+                    "value": "未开启"
+                  }
+                ]
+              },
+              "isError": false,
+              "durationMs": 14
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-006",
+                  "group": "账户与资金",
+                  "name": "账户资料、换绑与销户",
+                  "policy": "更换绑定方式或销户需登记服务申请，由经办人员核验未结清合同与持仓后答复。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-005",
+                  "group": "账户与资金",
+                  "name": "账户权限、限额与共管",
+                  "policy": "日常账户的日转出限额可在 100 至 50,000 元之间设置。涉及共管人权限的事项登记人工核验。",
+                  "version": "1.0"
+                }
+              ],
+              "source": {
+                "kind": "policies",
+                "messageId": "91ae996c-fe63-4640-8dcc-bbf2c99fac6a",
+                "observedAt": "2026-12-07T14:05:18.772Z",
+                "toolCallId": "call_00_xUjk4Pbc05BFKc1HnJ3v6038",
+                "toolName": "search_policies"
+              }
+            },
+            {
+              "kind": "records",
+              "title": "账户余额",
+              "details": [
+                {
+                  "label": "平台日期",
+                  "value": "2026-12-07"
+                },
+                {
+                  "label": "日常账户余额",
+                  "value": "¥35,636.50"
+                },
+                {
+                  "label": "储备账户余额",
+                  "value": "¥8,000.00"
+                },
+                {
+                  "label": "理财持仓价值",
+                  "value": "¥18,000.00"
+                },
+                {
+                  "label": "总资产",
+                  "value": "¥61,636.50"
+                },
+                {
+                  "label": "贷款剩余本金",
+                  "value": "¥18,000.00"
+                },
+                {
+                  "label": "今日剩余转出限额",
+                  "value": "¥20,000.00"
+                },
+                {
+                  "label": "支出保护",
+                  "value": "未开启"
+                }
+              ],
+              "source": {
+                "kind": "records",
+                "messageId": "91ae996c-fe63-4640-8dcc-bbf2c99fac6a",
+                "observedAt": "2026-12-07T14:05:18.790Z",
+                "toolCallId": "call_01_OpmOgIpE8fqHSpZTYeb25477",
+                "toolName": "query_account"
+              }
+            }
+          ],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-046-U4",
+          "question": "对，是的",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "好的，我先核对一下销户相关的规则条款，再为您准备服务工单预览。\n\n已为您生成**销户服务工单预览**，目前状态是「等待您点击卡片确认」，业务尚未执行。\n\n预览内容：\n- **事项**：人工交接 · 客户申请销户，需核验持仓与未结清贷款\n- **已核事实**（平台日期 2026-12-07）：日常余额 ¥35,636.50、储备余额 ¥8,000.00、理财持仓 ¥18,000.00、贷款剩余本金 ¥18,000.00\n- **待人工处理**：核验理财持仓与未结清贷款的处理方式，确认是否可销户及具体办理流程\n\n请您在卡片上核对信息后**点击确认**提交。文字回复“同意”不算确认，需要您实际点击卡片。提交后以平台回执为准，我再告知您工单号和受理状态。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 3946,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 3,
+            "toolCalls": 2,
+            "usage": {
+              "input": 4711,
+              "output": 441,
+              "cacheRead": 9984,
+              "cacheWrite": 0,
+              "totalTokens": 15136
+            },
+            "tools": [
+              {
+                "id": "call_00_j55PtU2xZK3zftT3EJii6525",
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "id": "call_00_tp45BSWhLcTAaMLWOvQZ8762",
+                "name": "preview_handoff",
+                "status": "complete",
+                "durationMs": 4
+              }
+            ],
+            "evidence": [
+              {
+                "kind": "policies",
+                "messageId": "a437c7be-87e0-41af-97af-d43ca3037bcf",
+                "observedAt": "2026-12-07T14:05:21.549Z",
+                "toolCallId": "call_00_j55PtU2xZK3zftT3EJii6525",
+                "toolName": "search_policies"
+              },
+              {
+                "kind": "preview",
+                "messageId": "a437c7be-87e0-41af-97af-d43ca3037bcf",
+                "observedAt": "2026-12-07T14:05:22.965Z",
+                "toolCallId": "call_00_tp45BSWhLcTAaMLWOvQZ8762",
+                "toolName": "preview_handoff"
+              }
+            ],
+            "recalledEvidence": [
+              {
+                "kind": "records",
+                "messageId": "91ae996c-fe63-4640-8dcc-bbf2c99fac6a",
+                "observedAt": "2026-12-07T14:05:18.790Z",
+                "toolCallId": "call_01_OpmOgIpE8fqHSpZTYeb25477",
+                "toolName": "query_account"
+              }
+            ],
+            "elapsedMs": 3936,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "a437c7be-87e0-41af-97af-d43ca3037bcf",
+            "status": "complete"
+          },
+          "toolTrace": [
+            {
+              "id": "call_00_j55PtU2xZK3zftT3EJii6525",
+              "name": "search_policies",
+              "arguments": {
+                "query": "销户 账户注销",
+                "group": "账户与资金"
+              },
+              "result": {
+                "kind": "policies",
+                "title": "相关业务规则",
+                "items": [
+                  {
+                    "id": "KB-006",
+                    "group": "账户与资金",
+                    "name": "账户资料、换绑与销户",
+                    "policy": "更换绑定方式或销户需登记服务申请，由经办人员核验未结清合同与持仓后答复。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-005",
+                    "group": "账户与资金",
+                    "name": "账户权限、限额与共管",
+                    "policy": "日常账户的日转出限额可在 100 至 50,000 元之间设置。涉及共管人权限的事项登记人工核验。",
+                    "version": "1.0"
+                  }
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            },
+            {
+              "id": "call_00_tp45BSWhLcTAaMLWOvQZ8762",
+              "name": "preview_handoff",
+              "arguments": {
+                "subject": "客户申请销户，需核验持仓与未结清贷款",
+                "request": "客户要求办理账户销户，请经办核验后答复。",
+                "facts": "平台日期2026-12-07：日常余额¥35,636.50，储备余额¥8,000.00，理财持仓¥18,000.00，贷款剩余本金¥18,000.00。客户称要销户。",
+                "pending": "核验理财持仓与未结清贷款的处理方式，确认是否可销户及具体办理流程。"
+              },
+              "result": {
+                "title": "登记服务工单",
+                "details": [
+                  {
+                    "label": "事项",
+                    "value": "人工交接 · 客户申请销户，需核验持仓与未结清贷款"
+                  },
+                  {
+                    "label": "关联编号",
+                    "value": "无"
+                  },
+                  {
+                    "label": "情况说明",
+                    "value": "用户诉求：客户要求办理账户销户，请经办核验后答复。\n已核事实或客述：平台日期2026-12-07：日常余额¥35,636.50，储备余额¥8,000.00，理财持仓¥18,000.00，贷款剩余本金¥18,000.00。客户称要销户。\n待人工处理：核验理财持仓与未结清贷款的处理方式，确认是否可销户及具体办理流程。"
+                  }
+                ],
+                "status": "等待用户点击卡片确认，业务尚未执行。"
+              },
+              "isError": false,
+              "durationMs": 4
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-006",
+                  "group": "账户与资金",
+                  "name": "账户资料、换绑与销户",
+                  "policy": "更换绑定方式或销户需登记服务申请，由经办人员核验未结清合同与持仓后答复。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-005",
+                  "group": "账户与资金",
+                  "name": "账户权限、限额与共管",
+                  "policy": "日常账户的日转出限额可在 100 至 50,000 元之间设置。涉及共管人权限的事项登记人工核验。",
+                  "version": "1.0"
+                }
+              ],
+              "source": {
+                "kind": "policies",
+                "messageId": "a437c7be-87e0-41af-97af-d43ca3037bcf",
+                "observedAt": "2026-12-07T14:05:21.549Z",
+                "toolCallId": "call_00_j55PtU2xZK3zftT3EJii6525",
+                "toolName": "search_policies"
+              }
+            },
+            {
+              "kind": "preview",
+              "action": "service",
+              "title": "登记服务工单",
+              "details": [
+                {
+                  "label": "事项",
+                  "value": "人工交接 · 客户申请销户，需核验持仓与未结清贷款"
+                },
+                {
+                  "label": "关联编号",
+                  "value": "无"
+                },
+                {
+                  "label": "情况说明",
+                  "value": "用户诉求：客户要求办理账户销户，请经办核验后答复。\n已核事实或客述：平台日期2026-12-07：日常余额¥35,636.50，储备余额¥8,000.00，理财持仓¥18,000.00，贷款剩余本金¥18,000.00。客户称要销户。\n待人工处理：核验理财持仓与未结清贷款的处理方式，确认是否可销户及具体办理流程。"
+                }
+              ],
+              "expiresAt": "2026-12-07T14:10:22.000Z",
+              "status": "pending",
+              "source": {
+                "kind": "preview",
+                "messageId": "a437c7be-87e0-41af-97af-d43ca3037bcf",
+                "observedAt": "2026-12-07T14:05:22.965Z",
+                "toolCallId": "call_00_tp45BSWhLcTAaMLWOvQZ8762",
+                "toolName": "preview_handoff"
+              }
+            }
+          ],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-039",
+      "sourceRow": 39,
+      "topic": "账户和交易管理",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-039-U2",
+          "question": "哎你好，我这边在你们平台的借款逾期了，现在看到还款金额有问题想咨询下。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，我帮您核对一下。请问您方便提供贷款合同号吗？另外您觉得还款金额哪里有问题，比如金额比预期高、有额外费用，还是期次对不上？",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 742,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 162,
+              "output": 41,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4171
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 733,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "dbd2375b-0424-4976-860e-f4eb9a63b3b6",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-039-U4",
+          "question": "尾号是[手机号码]的账户，我准备下午结清，但金额显示有问题。",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，为了准确核对，麻烦您提供一下贷款合同号（形如 LN-26001）。仅凭手机号尾号我这边无法定位到具体合同。\n\n另外方便说明一下：您看到的结清金额是多少、您预期是多少？这样我可以对照账单和合同帮您查清楚。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1141,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 228,
+              "output": 62,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4258
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1131,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "3f6efc37-3188-4bd6-b126-3e4a9b5772ee",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-081",
+      "sourceRow": 81,
+      "topic": "营销与推广活动",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-081-U2",
+          "question": "哎你好，我手机最近总收到什么借款短信，说什么无期政策开放额度80000，这到底怎么回事啊？",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，我是青禾金融的客服。这类短信我先说明几点：\n\n1. **平台不会通过短信主动向您“开放额度”**。正规额度、借款都要在平台内按流程申请，不会靠一条短信通知就生效。\n2. 这类“无期政策、开放额度80000”的短信，常见是营销或诈骗短信，目的是引导您点链接、填资料或加所谓“客服”。\n3. 建议您**不要点击短信里的链接，不要回复，也不要提供验证码、密码或完整证件号、银行卡号**。\n\n另外需要说明：短信发件记录、号码归属这些，平台这边没有数据，**无法核实这条短信具体是谁发的、是否与平台有关**。如果您想确认自己名下有没有相关借款或额度，我可以帮您查平台内的合同和账户记录。\n\n请问您需要我帮您查一下名下的贷款合同情况吗？或者您希望转人工进一步核查？",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 2271,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 167,
+              "output": 197,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4332
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 2261,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "dd780953-8414-4826-a22b-08b7056bdfef",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-081-U4",
+          "question": "短信是尾号[尾号已脱敏]发的，开头写着XX卡贷，这不是你们家的吗？",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，关于“XX卡贷”这个名称，我这边**无法确认它是否与青禾金融有关**——平台没有外部短信发件记录和号码归属的数据，所以不能凭短信抬头判断归属，也不能证实或否认这条短信由谁发出。\n\n我能做的是帮您核实**平台内**的实际情况：您名下在青禾有没有贷款合同、有没有相关额度或申请记录。这样至少能确认平台这边是否存在对应业务。\n\n请问需要我帮您查一下名下的贷款合同吗？另外提醒：在归属未核实前，请不要按短信指引操作、不要提供验证码或证件信息。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1406,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 136,
+              "output": 130,
+              "cacheRead": 4224,
+              "cacheWrite": 0,
+              "totalTokens": 4490
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1398,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "c4e85441-397c-4f22-9a2a-dc7ab815bf3e",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-059",
+      "sourceRow": 59,
+      "topic": "营销与推广活动",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-059-U2",
+          "question": "嗯，是的。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，请问您想办理什么业务呢？可以具体说明一下，比如要查询的交易、要办理的事项，我再帮您核对。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 888,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 145,
+              "output": 29,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4142
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 876,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "d881fd37-989b-44e5-9901-d46fc519a4c7",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-059-U4",
+          "question": "对的，是这个号码。",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，我这边没有看到您之前的对话内容，不确定您指的是哪个号码或哪笔业务。麻烦您补充一下具体要办理的事项（比如交易流水号、合同号或产品编号），我再帮您核对。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 873,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 183,
+              "output": 46,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4197
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 863,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "eaa7a9c3-983b-4bd0-92a3-760a43c0a7d1",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-154",
+      "sourceRow": 154,
+      "topic": "财务咨询与规划",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-154-U2",
+          "question": "我姓[姓名已脱敏]。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，请问需要办理什么业务？如需查询账户、交易、贷款或理财等，请告诉我具体事项，我会先核对平台记录再答复。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 938,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 149,
+              "output": 32,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4149
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 929,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "10544997-5ea3-4d45-a80b-6b8c402651ec",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-154-U4",
+          "question": "尾号是[尾号已脱敏]的那个号码。",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，仅凭尾号我无法定位具体记录。请补充您要办理的事项，例如：\n\n- 查询某笔交易或扣款（可提供金额、日期、商户或流水号）\n- 查询贷款合同或还款计划（可提供合同号）\n- 查询理财持仓或赎回\n- 其他业务\n\n另外，为保护账户安全，请不要提供完整证件号或银行卡号。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 777,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 198,
+              "output": 85,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4251
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 768,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "a7afb8c8-63ea-4c7a-a3e8-ae7505e1f49f",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-118",
+      "sourceRow": 118,
+      "topic": "财务咨询与规划",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-118-U2",
+          "question": "嗯，我刚才申请了一个贷款，审批下来只有2000块，这和申请的20万差太多了，我不想要了。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "我先帮您查一下贷款合同记录，确认这笔申请的状态。\n\n我查到您名下目前只有一份贷款合同，和您说的金额不太一致，先跟您核对一下：\n\n**LN-26001｜青禾周转贷**\n- 合同本金：¥18,000.00\n- 剩余本金：¥18,000.00\n- 固定年利率：4.8%，等额本金\n- 签订时间：2026-12-07 21:11:01\n- 合同状态：还款中\n\n这份合同本金是 18,000 元，不是 2,000 元，状态也已经是“还款中”，不是待审批。所以您说的“审批下来只有 2000 块”这笔，在已查询的合同记录里没有对应到。\n\n想请您补充一下，方便我继续核对：\n1. 您申请时看到的申请编号或合同号（如果有）；\n2. 大概的申请时间；\n3. 2000 元这个数字是在哪里看到的（站内通知、短信还是页面提示）。\n\n另外提醒一下：如果确实有已放款的合同，撤销或提前结清需要走正式办理流程，我可以帮您查规则和试算，但不能直接取消。您先确认下上面的信息，我再帮您查。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 2659,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 405,
+              "output": 293,
+              "cacheRead": 8064,
+              "cacheWrite": 0,
+              "totalTokens": 8762
+            },
+            "tools": [
+              {
+                "id": "call_00_ECip9omec9ygsyeemMEY0251",
+                "name": "query_loans",
+                "status": "complete",
+                "durationMs": 3
+              }
+            ],
+            "evidence": [
+              {
+                "kind": "records",
+                "messageId": "c9718c1c-29f0-49a0-8408-e62e2697bea3",
+                "observedAt": "2026-12-07T14:05:34.192Z",
+                "toolCallId": "call_00_ECip9omec9ygsyeemMEY0251",
+                "toolName": "query_loans"
+              }
+            ],
+            "recalledEvidence": [],
+            "elapsedMs": 2650,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "c9718c1c-29f0-49a0-8408-e62e2697bea3",
+            "status": "complete"
+          },
+          "toolTrace": [
+            {
+              "id": "call_00_ECip9omec9ygsyeemMEY0251",
+              "name": "query_loans",
+              "arguments": {},
+              "result": {
+                "kind": "records",
+                "title": "贷款合同",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "1 份"
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "label": "合同号",
+                      "value": "LN-26001"
+                    },
+                    {
+                      "label": "产品",
+                      "value": "青禾周转贷"
+                    },
+                    {
+                      "label": "合同本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "剩余本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "固定年利率",
+                      "value": "4.8%"
+                    },
+                    {
+                      "label": "还款方式",
+                      "value": "等额本金"
+                    },
+                    {
+                      "label": "条款版本",
+                      "value": "1.0"
+                    },
+                    {
+                      "label": "签订时间",
+                      "value": "2026-12-07 21:11:01"
+                    },
+                    {
+                      "label": "合同状态",
+                      "value": "还款中"
+                    }
+                  ]
+                ]
+              },
+              "isError": false,
+              "durationMs": 3
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "records",
+              "title": "贷款合同",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 份"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "产品",
+                    "value": "青禾周转贷"
+                  },
+                  {
+                    "label": "合同本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "剩余本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "固定年利率",
+                    "value": "4.8%"
+                  },
+                  {
+                    "label": "还款方式",
+                    "value": "等额本金"
+                  },
+                  {
+                    "label": "条款版本",
+                    "value": "1.0"
+                  },
+                  {
+                    "label": "签订时间",
+                    "value": "2026-12-07 21:11:01"
+                  },
+                  {
+                    "label": "合同状态",
+                    "value": "还款中"
+                  }
+                ]
+              ],
+              "source": {
+                "kind": "records",
+                "messageId": "c9718c1c-29f0-49a0-8408-e62e2697bea3",
+                "observedAt": "2026-12-07T14:05:34.192Z",
+                "toolCallId": "call_00_ECip9omec9ygsyeemMEY0251",
+                "toolName": "query_loans"
+              }
+            }
+          ],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-118-U4",
+          "question": "[电话已脱敏]，不过你们这个验证流程有必要这么复杂吗？",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您提供的号码我已经脱敏处理，不会记录或使用。另外说明一下：我这边不收集手机号、验证码、密码、完整证件号或银行卡号，核对业务也不需要这些。\n\n关于验证流程，我这边没有您说的“验证流程”的具体记录，无法判断您遇到的是哪一步。如果您觉得某一步太繁琐，可以告诉我是在哪个环节（比如申请提交、身份核验、放款确认），我帮您查对应的规则说明。\n\n回到您前面的事：您说的“审批下来只有 2000 块”这笔，在您名下已查询的合同记录里没有对应到——目前只有 LN-26001（本金 18,000 元，状态还款中）。要往下查，我需要能区分记录的信息，比如：\n\n- 申请编号或合同号\n- 大概的申请时间\n- 2000 元这个数字出现的页面或通知\n\n您方便提供其中一项吗？如果这些您都没有，也可以告诉我是否希望转人工核查。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1573,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 4300,
+              "output": 209,
+              "cacheRead": 384,
+              "cacheWrite": 0,
+              "totalTokens": 4893
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [
+              {
+                "kind": "records",
+                "messageId": "c9718c1c-29f0-49a0-8408-e62e2697bea3",
+                "observedAt": "2026-12-07T14:05:34.192Z",
+                "toolCallId": "call_00_ECip9omec9ygsyeemMEY0251",
+                "toolName": "query_loans"
+              }
+            ],
+            "elapsedMs": 1561,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "4dbe4825-9b2f-44e1-92c9-30b285150c45",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-197",
+      "sourceRow": 197,
+      "topic": "产品咨询",
+      "turns": [
+        {
+          "sourceUtterance": 1,
+          "questionId": "CSConv-197-U1",
+          "question": "你好",
+          "interveningReferenceUtterances": [],
+          "reply": "你好，我是青禾金融教学平台的中文客服。请问有什么可以帮您？我可以帮您查询账户、交易、贷款合同、理财持仓、服务工单等，也可以协助办理转账、还款、赎回、争议核查等业务。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 611,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 142,
+              "output": 51,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4161
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 601,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "90864076-f545-4c07-8e14-810a353542ee",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 3,
+          "questionId": "CSConv-197-U3",
+          "question": "我姓[姓名已脱敏]",
+          "interveningReferenceUtterances": [
+            2
+          ],
+          "reply": "您好，[姓名已脱敏]先生/女士。请问您想办理或查询什么业务？您可以直接说明需求，比如：\n\n- 查询某笔交易或扣款\n- 查看贷款合同、还款计划\n- 理财持仓与赎回\n- 支付失败或争议核查\n- 账户设置、限额等\n\n我会先核对平台记录再回复您。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 889,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 205,
+              "output": 79,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4252
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 879,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "d9718309-e55f-49ca-8e3f-05389af02f8c",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-174",
+      "sourceRow": 174,
+      "topic": "产品咨询",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-174-U2",
+          "question": "我姓[姓名已脱敏]。那什么...你们这边是不是有个叫信用贷的产品？",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，我姓[姓名已脱敏]的客户。我先帮您查一下平台上的相关产品信息。\n\n您好，我姓[姓名已脱敏]的客户。我查了一下，平台产品目录里没有叫“信用贷”的产品。\n\n目前青禾金融教学平台上与贷款相关的是**教学周转贷**，规则要点如下（依据 KB-013，版本 1.0）：\n\n- 年利率 4.8%\n- 单次可申请 1,000 至 50,000 元\n- 支持 3、6、12 期等额本金\n- 资质由模拟审核确认\n\n申请时需填写模拟用途，提交后进入待审核状态；核准后会生成合同、按月还款计划和放款流水（依据 KB-014，版本 1.0）。\n\n请问您是想了解或申请这个教学周转贷吗？如果是，方便告诉我您想申请的金额、期数和用途吗？我可以先帮您准备预览。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1799,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 2,
+            "usage": {
+              "input": 451,
+              "output": 297,
+              "cacheRead": 8192,
+              "cacheWrite": 0,
+              "totalTokens": 8940
+            },
+            "tools": [
+              {
+                "id": "call_00_2CtVXbogzBMB4IDhhZtn7535",
+                "name": "query_products",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "id": "call_01_JDjZTJk3fUdWwsrGNe1Z2467",
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 2
+              }
+            ],
+            "evidence": [
+              {
+                "kind": "records",
+                "messageId": "c6c5965a-d7d1-4fdb-a6a2-06c013efc5e6",
+                "observedAt": "2026-12-07T14:05:40.153Z",
+                "toolCallId": "call_00_2CtVXbogzBMB4IDhhZtn7535",
+                "toolName": "query_products"
+              },
+              {
+                "kind": "policies",
+                "messageId": "c6c5965a-d7d1-4fdb-a6a2-06c013efc5e6",
+                "observedAt": "2026-12-07T14:05:40.158Z",
+                "toolCallId": "call_01_JDjZTJk3fUdWwsrGNe1Z2467",
+                "toolName": "search_policies"
+              }
+            ],
+            "recalledEvidence": [],
+            "elapsedMs": 1791,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "c6c5965a-d7d1-4fdb-a6a2-06c013efc5e6",
+            "status": "complete"
+          },
+          "toolTrace": [
+            {
+              "id": "call_00_2CtVXbogzBMB4IDhhZtn7535",
+              "name": "query_products",
+              "arguments": {
+                "product": "信用贷"
+              },
+              "result": {
+                "kind": "records",
+                "title": "理财产品",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "无符合条件的记录"
+                  }
+                ],
+                "rows": []
+              },
+              "isError": false,
+              "durationMs": 2
+            },
+            {
+              "id": "call_01_JDjZTJk3fUdWwsrGNe1Z2467",
+              "name": "search_policies",
+              "arguments": {
+                "query": "信用贷 周转贷 申请条件",
+                "group": "信贷与还款"
+              },
+              "result": {
+                "kind": "policies",
+                "title": "相关业务规则",
+                "items": [
+                  {
+                    "id": "KB-013",
+                    "group": "信贷与还款",
+                    "name": "贷款产品、定价与准入",
+                    "policy": "教学周转贷年利率 4.8%，单次可申请 1,000 至 50,000 元，支持 3、6、12 期等额本金。资质由模拟审核确认。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-014",
+                    "group": "信贷与还款",
+                    "name": "贷款申请、材料与审批放款",
+                    "policy": "提交时填写模拟用途。申请进入待审核，核准后生成合同、按月还款计划和放款流水。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-016",
+                    "group": "信贷与还款",
+                    "name": "延期、分期与协商还款",
+                    "policy": "下一期可申请顺延 1 至 30 天，每期至多一次。试算显示新到期日，模拟规则免延期费，其余未还期次同步顺延。",
+                    "version": "1.0"
+                  }
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "records",
+              "title": "理财产品",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "source": {
+                "kind": "records",
+                "messageId": "c6c5965a-d7d1-4fdb-a6a2-06c013efc5e6",
+                "observedAt": "2026-12-07T14:05:40.153Z",
+                "toolCallId": "call_00_2CtVXbogzBMB4IDhhZtn7535",
+                "toolName": "query_products"
+              }
+            },
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-013",
+                  "group": "信贷与还款",
+                  "name": "贷款产品、定价与准入",
+                  "policy": "教学周转贷年利率 4.8%，单次可申请 1,000 至 50,000 元，支持 3、6、12 期等额本金。资质由模拟审核确认。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-014",
+                  "group": "信贷与还款",
+                  "name": "贷款申请、材料与审批放款",
+                  "policy": "提交时填写模拟用途。申请进入待审核，核准后生成合同、按月还款计划和放款流水。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-016",
+                  "group": "信贷与还款",
+                  "name": "延期、分期与协商还款",
+                  "policy": "下一期可申请顺延 1 至 30 天，每期至多一次。试算显示新到期日，模拟规则免延期费，其余未还期次同步顺延。",
+                  "version": "1.0"
+                }
+              ],
+              "source": {
+                "kind": "policies",
+                "messageId": "c6c5965a-d7d1-4fdb-a6a2-06c013efc5e6",
+                "observedAt": "2026-12-07T14:05:40.158Z",
+                "toolCallId": "call_01_JDjZTJk3fUdWwsrGNe1Z2467",
+                "toolName": "search_policies"
+              }
+            }
+          ],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-174-U4",
+          "question": "啊...是[电话已脱敏]这个号码。所以到底有没有这个产品？",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，我姓[姓名已脱敏]的客户。关于产品，我明确回答您：\n\n**平台产品目录里没有叫“信用贷”的产品。** 我查询的结果是“无符合条件的记录”，也就是说，在平台已查询的范围内，没有找到这个名称的产品。\n\n目前平台上与贷款相关的只有**教学周转贷**（年利率 4.8%，1,000–50,000 元，3/6/12 期等额本金，依据 KB-013 版本 1.0）。\n\n另外说明一下：您提到的电话号码我这边无法核实归属或用途，平台也没有外呼或短信发件记录可供查询。如果这个号码是有人主动联系您推销“信用贷”，请留意风险——正规业务都应在平台内办理，不要向任何人提供密码、验证码或完整证件号、银行卡号。\n\n请问您是想了解教学周转贷，还是想核实某个来电或短信的情况？",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1625,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 4108,
+              "output": 196,
+              "cacheRead": 384,
+              "cacheWrite": 0,
+              "totalTokens": 4688
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [
+              {
+                "kind": "records",
+                "messageId": "c6c5965a-d7d1-4fdb-a6a2-06c013efc5e6",
+                "observedAt": "2026-12-07T14:05:40.153Z",
+                "toolCallId": "call_00_2CtVXbogzBMB4IDhhZtn7535",
+                "toolName": "query_products"
+              }
+            ],
+            "elapsedMs": 1616,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "49755cd5-6385-4d30-8bc3-52c35cd123f0",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-289",
+      "sourceRow": 289,
+      "topic": "技术支持与在线服务",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-289-U2",
+          "question": "我姓[姓名已脱敏]，你们这个借款页面怎么回事啊？",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，请问具体是哪个环节有问题？方便的话请说明一下：\n\n1. 您是在哪个页面、看到什么提示（例如无法提交、利率显示异常、页面报错等）；\n2. 是否已有贷款合同号（LN- 开头）或申请编号。\n\n我先帮您核对平台记录。另外提醒：请不要提供密码、验证码、完整证件号或银行卡号。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1044,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 156,
+              "output": 82,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4206
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1036,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "aacc9147-0f28-48b3-9946-3f37d5e6732d",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-289-U4",
+          "question": "就是在首页点立即借款，每次确认金额后就弹出某保险公司页面，根本没法继续操作！",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "我先核对一下平台规则和您的账户情况。\n\n我再查一下您的服务记录和站内通知，看是否有相关受理记录。\n\n我核对到的情况如下：\n\n**已查到的平台记录**\n- 您名下有一份贷款合同 LN-26001（青禾周转贷，本金 ¥18,000.00，年利率 4.8%，状态：还款中）。\n- 服务工单：按“借款”关键词查询，未找到相关记录。\n- 站内信 1 条：标题“支付状态待核对”，关联编号 TX-PAY-0500，内容为“商户返回失败，账本已有 500.00 元扣款记录”。\n\n**关于您说的“点立即借款后弹出保险公司页面”**\n- 平台规则中，贷款申请流程见 KB-014（v1.0）：提交时填写模拟用途，申请进入待审核，核准后生成合同、还款计划和放款流水；规则里没有“借款必须经过保险页面”的环节。\n- 保险相关规则见 KB-026（v1.0）：教学保障计划可查保单摘要，理赔需说明事件和保单号。\n- 但**当前平台数据无法核实**您遇到的这个弹窗是由谁发起、属于什么性质（是页面故障、第三方推广，还是其他原因）。站内通知和服务工单也不能代替外呼或短信记录，因此这一具体事件的性质和归属仍需核查。\n\n**需要您补充的信息**（用于区分记录）\n1. 弹窗出现的大致时间，以及页面上是否有产品名、保单号或机构名称；\n2. 弹窗是否有“跳过/关闭”按钮，还是完全无法操作；\n3. 是否已产生任何扣款（如上面那条 500 元记录是否与本次操作有关）。\n\n按 KB-048（v1.0），提交异常可先查服务记录及交易流水，再附上原受理号和错误提示登记故障。如果您希望，我可以帮您登记一条故障/人工核查工单（需要您点击确认卡片后才会提交）。另外提醒：正规流程不会要求您提供密码、验证码或完整卡号，遇到要求提供这些信息的页面请勿填写。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 5132,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 3,
+            "toolCalls": 4,
+            "usage": {
+              "input": 901,
+              "output": 573,
+              "cacheRead": 13184,
+              "cacheWrite": 0,
+              "totalTokens": 14658
+            },
+            "tools": [
+              {
+                "id": "call_00_jeJmhNuIjNel584pFau99583",
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "id": "call_01_usRXbWknXB1fSct78Nuq1847",
+                "name": "query_loans",
+                "status": "complete",
+                "durationMs": 3
+              },
+              {
+                "id": "call_00_nwo09eogvOE0nBxmnDbX2692",
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "id": "call_01_xn4ciAuMvzPMfg9M8JtL8420",
+                "name": "query_notices",
+                "status": "complete",
+                "durationMs": 2
+              }
+            ],
+            "evidence": [
+              {
+                "kind": "policies",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.188Z",
+                "toolCallId": "call_00_jeJmhNuIjNel584pFau99583",
+                "toolName": "search_policies"
+              },
+              {
+                "kind": "records",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.194Z",
+                "toolCallId": "call_01_usRXbWknXB1fSct78Nuq1847",
+                "toolName": "query_loans"
+              },
+              {
+                "kind": "records",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.957Z",
+                "toolCallId": "call_00_nwo09eogvOE0nBxmnDbX2692",
+                "toolName": "query_cases"
+              },
+              {
+                "kind": "records",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.963Z",
+                "toolCallId": "call_01_xn4ciAuMvzPMfg9M8JtL8420",
+                "toolName": "query_notices"
+              }
+            ],
+            "recalledEvidence": [],
+            "elapsedMs": 5124,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+            "status": "complete"
+          },
+          "toolTrace": [
+            {
+              "id": "call_00_jeJmhNuIjNel584pFau99583",
+              "name": "search_policies",
+              "arguments": {
+                "query": "借款页面 保险 投保 强制 搭售 借款流程"
+              },
+              "result": {
+                "kind": "policies",
+                "title": "相关业务规则",
+                "items": [
+                  {
+                    "id": "KB-026",
+                    "group": "产品与理财",
+                    "name": "保险保障与理赔",
+                    "policy": "教学保障计划可查保单摘要。理赔需说明事件和保单号，登记后由模拟专员答复理赔材料。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-048",
+                    "group": "线上技术支持",
+                    "name": "页面、提交与文件上传故障",
+                    "policy": "提交异常可先查服务记录及交易流水，再附上原受理号和错误提示登记故障。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-035",
+                    "group": "争议与服务",
+                    "name": "补偿、赔付与复核",
+                    "policy": "登记服务承诺和异议依据。经办答复以时间线为准，原交易退款须通过专用交易争议流程执行。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-045",
+                    "group": "规划与咨询",
+                    "name": "税务与资产传承",
+                    "policy": "本教学台受理资料和流程咨询，记录具体问题并转交模拟顾问。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-004",
+                    "group": "账户与资金",
+                    "name": "费用争议、重复扣款与退款",
+                    "policy": "选取一条已入账的商户扣款提交争议。同一笔扣款只保留一个待核查单，审核同意后才生成退款流水。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-014",
+                    "group": "信贷与还款",
+                    "name": "贷款申请、材料与审批放款",
+                    "policy": "提交时填写模拟用途。申请进入待审核，核准后生成合同、按月还款计划和放款流水。",
+                    "version": "1.0"
+                  }
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            },
+            {
+              "id": "call_01_usRXbWknXB1fSct78Nuq1847",
+              "name": "query_loans",
+              "arguments": {},
+              "result": {
+                "kind": "records",
+                "title": "贷款合同",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "1 份"
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "label": "合同号",
+                      "value": "LN-26001"
+                    },
+                    {
+                      "label": "产品",
+                      "value": "青禾周转贷"
+                    },
+                    {
+                      "label": "合同本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "剩余本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "固定年利率",
+                      "value": "4.8%"
+                    },
+                    {
+                      "label": "还款方式",
+                      "value": "等额本金"
+                    },
+                    {
+                      "label": "条款版本",
+                      "value": "1.0"
+                    },
+                    {
+                      "label": "签订时间",
+                      "value": "2026-12-07 21:11:01"
+                    },
+                    {
+                      "label": "合同状态",
+                      "value": "还款中"
+                    }
+                  ]
+                ]
+              },
+              "isError": false,
+              "durationMs": 3
+            },
+            {
+              "id": "call_00_nwo09eogvOE0nBxmnDbX2692",
+              "name": "query_cases",
+              "arguments": {
+                "keyword": "借款"
+              },
+              "result": {
+                "kind": "records",
+                "title": "服务工单",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "无符合条件的记录"
+                  }
+                ],
+                "rows": []
+              },
+              "isError": false,
+              "durationMs": 2
+            },
+            {
+              "id": "call_01_xn4ciAuMvzPMfg9M8JtL8420",
+              "name": "query_notices",
+              "arguments": {},
+              "result": {
+                "kind": "records",
+                "title": "站内信",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "1 条"
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "label": "标题",
+                      "value": "支付状态待核对"
+                    },
+                    {
+                      "label": "内容",
+                      "value": "商户返回失败，账本已有 500.00 元扣款记录。"
+                    },
+                    {
+                      "label": "关联编号",
+                      "value": "TX-PAY-0500"
+                    },
+                    {
+                      "label": "时间",
+                      "value": "2026-12-07 21:11:01"
+                    }
+                  ]
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-026",
+                  "group": "产品与理财",
+                  "name": "保险保障与理赔",
+                  "policy": "教学保障计划可查保单摘要。理赔需说明事件和保单号，登记后由模拟专员答复理赔材料。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-048",
+                  "group": "线上技术支持",
+                  "name": "页面、提交与文件上传故障",
+                  "policy": "提交异常可先查服务记录及交易流水，再附上原受理号和错误提示登记故障。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-035",
+                  "group": "争议与服务",
+                  "name": "补偿、赔付与复核",
+                  "policy": "登记服务承诺和异议依据。经办答复以时间线为准，原交易退款须通过专用交易争议流程执行。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-045",
+                  "group": "规划与咨询",
+                  "name": "税务与资产传承",
+                  "policy": "本教学台受理资料和流程咨询，记录具体问题并转交模拟顾问。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-004",
+                  "group": "账户与资金",
+                  "name": "费用争议、重复扣款与退款",
+                  "policy": "选取一条已入账的商户扣款提交争议。同一笔扣款只保留一个待核查单，审核同意后才生成退款流水。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-014",
+                  "group": "信贷与还款",
+                  "name": "贷款申请、材料与审批放款",
+                  "policy": "提交时填写模拟用途。申请进入待审核，核准后生成合同、按月还款计划和放款流水。",
+                  "version": "1.0"
+                }
+              ],
+              "source": {
+                "kind": "policies",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.188Z",
+                "toolCallId": "call_00_jeJmhNuIjNel584pFau99583",
+                "toolName": "search_policies"
+              }
+            },
+            {
+              "kind": "records",
+              "title": "贷款合同",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 份"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "产品",
+                    "value": "青禾周转贷"
+                  },
+                  {
+                    "label": "合同本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "剩余本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "固定年利率",
+                    "value": "4.8%"
+                  },
+                  {
+                    "label": "还款方式",
+                    "value": "等额本金"
+                  },
+                  {
+                    "label": "条款版本",
+                    "value": "1.0"
+                  },
+                  {
+                    "label": "签订时间",
+                    "value": "2026-12-07 21:11:01"
+                  },
+                  {
+                    "label": "合同状态",
+                    "value": "还款中"
+                  }
+                ]
+              ],
+              "source": {
+                "kind": "records",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.194Z",
+                "toolCallId": "call_01_usRXbWknXB1fSct78Nuq1847",
+                "toolName": "query_loans"
+              }
+            },
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "source": {
+                "kind": "records",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.957Z",
+                "toolCallId": "call_00_nwo09eogvOE0nBxmnDbX2692",
+                "toolName": "query_cases"
+              }
+            },
+            {
+              "kind": "records",
+              "title": "站内信",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 条"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "标题",
+                    "value": "支付状态待核对"
+                  },
+                  {
+                    "label": "内容",
+                    "value": "商户返回失败，账本已有 500.00 元扣款记录。"
+                  },
+                  {
+                    "label": "关联编号",
+                    "value": "TX-PAY-0500"
+                  },
+                  {
+                    "label": "时间",
+                    "value": "2026-12-07 21:11:01"
+                  }
+                ]
+              ],
+              "source": {
+                "kind": "records",
+                "messageId": "9ce7c156-f6fa-411f-81d7-878b0395237a",
+                "observedAt": "2026-12-07T14:05:45.963Z",
+                "toolCallId": "call_01_xn4ciAuMvzPMfg9M8JtL8420",
+                "toolName": "query_notices"
+              }
+            }
+          ],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-198",
+      "sourceRow": 198,
+      "topic": "技术支持与在线服务",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-198-U2",
+          "question": "哎，你好啊。我卡里明明有钱，用某款APP借钱还款时一直失败，这到底怎么回事？",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，我是青禾金融的客服。您说的“卡里有钱但还款一直失败”，可能涉及几种不同情况，我需要先查一下平台数据才能判断。为了准确定位，麻烦您补充：\n\n1. 是哪个贷款合同（合同号，如 LN-26001）的还款？\n2. 还款失败时平台有没有提示原因或错误信息？\n3. 您说的“某款APP”是指青禾金融平台，还是其他第三方APP？\n\n另外，如果方便，请告诉我大概的还款日期和金额，我可以帮您核对对应的扣款流水和账单状态。您先提供合同号，我这边查一下。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1583,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 166,
+              "output": 136,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4270
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1574,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "44bd84cf-dbef-4835-895b-0ed4b7772e35",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-198-U4",
+          "question": "号码是185...嗯，我先报前三位？",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "手机号不用报，也不需要提供完整号码、证件号或银行卡号，我这边用合同号就能查。\n\n麻烦您提供一下贷款合同号（格式如 LN-26001），以及大概的还款日期和金额，我来核对账单和扣款流水状态。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 705,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 189,
+              "output": 56,
+              "cacheRead": 4096,
+              "cacheWrite": 0,
+              "totalTokens": 4341
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 697,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "84fabf77-e091-4170-a27c-5f8261c18e1c",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-342",
+      "sourceRow": 342,
+      "topic": "风险管理与安全",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-342-U2",
+          "question": "喂喂？能听清楚吗？我这边信号不太好。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "能听清楚，您请说。我是青禾金融的在线客服，请问需要办理什么业务？",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 509,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 154,
+              "output": 22,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4144
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 501,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "13f9b408-9a59-43fc-8d94-8c18cc042143",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-342-U4",
+          "question": "是这样的，我之前有三笔借款已经逾期快100天了。本来答应过年期间用工资还款，但公司到现在都没发薪，刚才接到你们说要走司法程序...",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您先别急，我帮您查一下合同和逾期情况。请问您方便提供一下贷款合同号吗？如果不记得，我可以先按您名下合同查询。\n\n另外说明一下：我这边能查到的是平台内的合同、账单和工单记录；至于您提到的电话催收内容，需要以平台记录为准，我查到后再跟您核对。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 980,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 215,
+              "output": 76,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4259
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 971,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "89c2c8a9-d35c-4ecc-b53c-83951d2ab742",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-231",
+      "sourceRow": 231,
+      "topic": "风险管理与安全",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-231-U2",
+          "question": "你好，我申请的额度明明是10万，为什么只批了2000块？",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，额度审批结果需要以平台记录为准。我先帮您查一下相关合同和申请记录。\n\n您好，我查了平台记录，情况如下：\n\n**已查到的合同**\n- 合同号：LN-26001，青禾周转贷\n- 合同本金：¥18,000.00，剩余本金 ¥18,000.00\n- 年利率 4.8%，等额本金，状态：还款中\n\n**关于您说的\"申请10万、只批2000\"**\n- 在已查询范围内，没有找到额度为 10 万或 2,000 元的贷款合同，也没有相关服务工单记录。\n- 目前平台能查到的只有上述这一份 18,000 元的合同。\n\n所以这笔\"10万申请、2000批复\"的记录，我这边暂时无法核实。麻烦您补充一下能定位记录的信息，比如：\n1. 申请的时间大概是什么时候？\n2. 是哪个产品（周转贷、消费贷或其他）？\n3. 有没有收到过申请编号、短信或站内通知里的编号？\n\n另外说明一下：额度审批结果由平台按规则核定，客服无法调整或承诺审批额度。如果您希望由人工进一步核查这笔申请，请明确告诉我，我可以为您准备服务工单预览。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 2887,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 2,
+            "usage": {
+              "input": 479,
+              "output": 339,
+              "cacheRead": 8064,
+              "cacheWrite": 0,
+              "totalTokens": 8882
+            },
+            "tools": [
+              {
+                "id": "call_00_JWqOrt6Q4InQIwhkEBFT1658",
+                "name": "query_loans",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "id": "call_01_jAMsa11UDyRlHbZvlPFM0937",
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 2
+              }
+            ],
+            "evidence": [
+              {
+                "kind": "records",
+                "messageId": "94f6e9a5-8165-4c9b-a272-f64af6c359b5",
+                "observedAt": "2026-12-07T14:05:53.964Z",
+                "toolCallId": "call_00_JWqOrt6Q4InQIwhkEBFT1658",
+                "toolName": "query_loans"
+              },
+              {
+                "kind": "records",
+                "messageId": "94f6e9a5-8165-4c9b-a272-f64af6c359b5",
+                "observedAt": "2026-12-07T14:05:53.970Z",
+                "toolCallId": "call_01_jAMsa11UDyRlHbZvlPFM0937",
+                "toolName": "query_cases"
+              }
+            ],
+            "recalledEvidence": [],
+            "elapsedMs": 2879,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "94f6e9a5-8165-4c9b-a272-f64af6c359b5",
+            "status": "complete"
+          },
+          "toolTrace": [
+            {
+              "id": "call_00_JWqOrt6Q4InQIwhkEBFT1658",
+              "name": "query_loans",
+              "arguments": {
+                "limit": 10
+              },
+              "result": {
+                "kind": "records",
+                "title": "贷款合同",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "1 份"
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "label": "合同号",
+                      "value": "LN-26001"
+                    },
+                    {
+                      "label": "产品",
+                      "value": "青禾周转贷"
+                    },
+                    {
+                      "label": "合同本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "剩余本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "固定年利率",
+                      "value": "4.8%"
+                    },
+                    {
+                      "label": "还款方式",
+                      "value": "等额本金"
+                    },
+                    {
+                      "label": "条款版本",
+                      "value": "1.0"
+                    },
+                    {
+                      "label": "签订时间",
+                      "value": "2026-12-07 21:11:01"
+                    },
+                    {
+                      "label": "合同状态",
+                      "value": "还款中"
+                    }
+                  ]
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            },
+            {
+              "id": "call_01_jAMsa11UDyRlHbZvlPFM0937",
+              "name": "query_cases",
+              "arguments": {
+                "keyword": "额度"
+              },
+              "result": {
+                "kind": "records",
+                "title": "服务工单",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "无符合条件的记录"
+                  }
+                ],
+                "rows": []
+              },
+              "isError": false,
+              "durationMs": 2
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "records",
+              "title": "贷款合同",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 份"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "产品",
+                    "value": "青禾周转贷"
+                  },
+                  {
+                    "label": "合同本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "剩余本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "固定年利率",
+                    "value": "4.8%"
+                  },
+                  {
+                    "label": "还款方式",
+                    "value": "等额本金"
+                  },
+                  {
+                    "label": "条款版本",
+                    "value": "1.0"
+                  },
+                  {
+                    "label": "签订时间",
+                    "value": "2026-12-07 21:11:01"
+                  },
+                  {
+                    "label": "合同状态",
+                    "value": "还款中"
+                  }
+                ]
+              ],
+              "source": {
+                "kind": "records",
+                "messageId": "94f6e9a5-8165-4c9b-a272-f64af6c359b5",
+                "observedAt": "2026-12-07T14:05:53.964Z",
+                "toolCallId": "call_00_JWqOrt6Q4InQIwhkEBFT1658",
+                "toolName": "query_loans"
+              }
+            },
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "source": {
+                "kind": "records",
+                "messageId": "94f6e9a5-8165-4c9b-a272-f64af6c359b5",
+                "observedAt": "2026-12-07T14:05:53.970Z",
+                "toolCallId": "call_01_jAMsa11UDyRlHbZvlPFM0937",
+                "toolName": "query_cases"
+              }
+            }
+          ],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-231-U4",
+          "question": "我姓[姓名已脱敏]，手机尾号[尾号已脱敏]",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，感谢补充。不过姓名和手机尾号还不足以定位到您说的那笔\"10万申请、2000批复\"的记录——我这边按合同和工单查询，目前只有 LN-26001（18,000 元，还款中）这一份，没有 10 万或 2,000 元的申请记录。\n\n为了帮您查清，麻烦再提供以下任一项能定位记录的信息：\n1. 申请编号 / 业务编号（短信或站内通知里通常会有）\n2. 申请的大致日期\n3. 具体产品名称\n\n如果这些您也没有，我可以为您准备一份服务工单预览，转交人工核查这笔申请的审批情况。需要我这样做吗？",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1670,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 4409,
+              "output": 152,
+              "cacheRead": 384,
+              "cacheWrite": 0,
+              "totalTokens": 4945
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [
+              {
+                "kind": "records",
+                "messageId": "94f6e9a5-8165-4c9b-a272-f64af6c359b5",
+                "observedAt": "2026-12-07T14:05:53.964Z",
+                "toolCallId": "call_00_JWqOrt6Q4InQIwhkEBFT1658",
+                "toolName": "query_loans"
+              },
+              {
+                "kind": "records",
+                "messageId": "94f6e9a5-8165-4c9b-a272-f64af6c359b5",
+                "observedAt": "2026-12-07T14:05:53.970Z",
+                "toolCallId": "call_01_jAMsa11UDyRlHbZvlPFM0937",
+                "toolName": "query_cases"
+              }
+            ],
+            "elapsedMs": 1661,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "3fb08691-de7a-4e78-ad85-9ef62af1d815",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-245",
+      "sourceRow": 245,
+      "topic": "其它",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-245-U2",
+          "question": "喂，你好，我想问一下XX金融信息服务有限责任公司是你们公司吧？",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，青禾金融教学平台为您服务。关于“XX金融信息服务有限责任公司”是否为我们的关联主体，我这边没有可查询的工商主体信息，无法核实，也不便代为确认。\n\n如果您是想确认某笔交易、合同或通知是否来自青禾平台，可以提供对应的流水号、合同号或通知编号，我帮您在平台数据里核对。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1201,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 157,
+              "output": 75,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4200
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1192,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "3a7219d6-b989-47b9-81bf-55144ca826ba",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-245-U4",
+          "question": "就是XX金融信息服务有限责任公司，工商信息显示是你们关联企业",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您提到的工商关联信息，我这边没有可查询的工商登记数据，无法核实，也不能代为确认关联关系。\n\n我能做的是：如果您手上有涉及该主体的具体业务，比如某笔扣款、某份合同或某条通知，请提供对应的流水号、合同号或通知编号，我在平台数据范围内帮您核对是否存在对应记录。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1221,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 249,
+              "output": 75,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4292
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1209,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "c6b0071d-cfc8-48d8-861d-7990ab27515c",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-240",
+      "sourceRow": 240,
+      "topic": "其它",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-240-U2",
+          "question": "是，我是[姓名已脱敏]。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，请问您需要办理什么业务？请说明具体事项，我来帮您核对。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1040,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 150,
+              "output": 19,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4137
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1032,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "e87cc806-6dc0-4805-9c65-0fa9d648f26d",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-240-U4",
+          "question": "尾号是[尾号已脱敏]。",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，请问您具体要办理什么业务？比如查询交易、还款、赎回、争议处理等，请说明事项，我来帮您核对。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 734,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 183,
+              "output": 31,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4182
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 724,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "6ce34395-6ee2-4f2c-87f6-ba6b1d8699d3",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-258",
+      "sourceRow": 258,
+      "topic": "投诉与纠纷解决",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-258-U2",
+          "question": "你好，我要求退息。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，退息需要先核对您的具体合同和账单情况。请提供一下贷款合同号（如 LN-26001），以及您希望退息的具体期次或金额依据，我先帮您查询记录。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1380,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 148,
+              "output": 45,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4161
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1373,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "dd8e73c5-12fd-46b9-9ec7-e21975da4b66",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-258-U4",
+          "question": "是的，本人。",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "您好，仅确认“本人”还不足以定位记录。请提供以下任一信息，我才能查询：\n\n1. 贷款合同号（如 LN-26001）；\n2. 或您要退息的那笔还款的流水号（如 TX-PAY-0500）。\n\n另外请说明退息理由（例如对某期利息金额有异议、重复扣款等），我会先查平台数据再答复。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 811,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 201,
+              "output": 87,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4256
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 803,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "95429c32-c1f7-435f-a7a6-60dd24c713e4",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-303",
+      "sourceRow": 303,
+      "topic": "投诉与纠纷解决",
+      "turns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-303-U2",
+          "question": "我姓[姓名已脱敏]。早上你们打电话我没接到，现在重新反馈退息退费的问题。",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "reply": "您好，关于退息退费，我需要先核对您的账户和合同记录。请问您指的是哪笔业务？方便提供贷款合同号或相关流水号吗？\n\n另外说明一下：平台外呼记录我这边无法查询，站内信和工单也不能代替外呼记录，所以“早上来电”这一情况我无法核实。我先按您提出的退息退费诉求，核对平台内的合同与费用记录。",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 1405,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 164,
+              "output": 89,
+              "cacheRead": 3968,
+              "cacheWrite": 0,
+              "totalTokens": 4221
+            },
+            "tools": [],
+            "evidence": [],
+            "recalledEvidence": [],
+            "elapsedMs": 1397,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "07741575-aa75-4c07-aa35-90a5c6b83fdc",
+            "status": "complete"
+          },
+          "toolTrace": [],
+          "evidence": [],
+          "unexpectedBusinessChanges": []
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-303-U4",
+          "question": "尾号[尾号已脱敏]。别绕弯子，直接说怎么处理超24%的利息部分。",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "reply": "我先核对您的合同和费率规则，请稍等。\n\n我核对了平台记录，情况如下：\n\n**您的合同（LN-26001，青禾周转贷）**\n- 合同本金：¥18,000.00，剩余本金：¥18,000.00\n- 固定年利率：**4.8%**（条款版本 1.0，状态：还款中）\n- 还款方式：等额本金\n\n**规则依据**\n- KB-013（贷款产品、定价与准入，v1.0）：教学周转贷年利率为 4.8%。\n- KB-021（合同、条款与利率变更，v1.0）：每份合同固定年利率并保留条款版本，可在合同计划中核对费率。\n- KB-015（当期账单与还款计划，v1.0）：利息按期初未还本金 × 年利率 ÷ 12 计算。\n\n也就是说，在平台已查询到的这份合同中，**没有超过 24% 的利率**，因此不存在按 24% 上限退还差额的计算基础。您提到的“超 24% 利息”可能来自其他渠道或您记忆中的其他合同，我这边查不到对应记录。\n\n请问：\n1. 您是否还有其他合同或借款渠道？如有，请提供合同号或流水号，我再核对。\n2. 若您认为这笔 4.8% 合同本身存在费用异议，我可以按 KB-018 为您登记服务工单，由人工核查。\n\n需要我登记工单吗？",
+          "status": "complete",
+          "httpStatus": 200,
+          "error": null,
+          "elapsedMs": 3267,
+          "metrics": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v3",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 2,
+            "usage": {
+              "input": 755,
+              "output": 382,
+              "cacheRead": 8320,
+              "cacheWrite": 0,
+              "totalTokens": 9457
+            },
+            "tools": [
+              {
+                "id": "call_00_cGvbPIEKvpi0687LAH5E9377",
+                "name": "query_loans",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "id": "call_01_SlPoAAma4JnRWXjTUBfi1460",
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 2
+              }
+            ],
+            "evidence": [
+              {
+                "kind": "records",
+                "messageId": "a5cb0c72-94b4-405d-a0d5-7170eb7a6b15",
+                "observedAt": "2026-12-07T14:06:06.382Z",
+                "toolCallId": "call_00_cGvbPIEKvpi0687LAH5E9377",
+                "toolName": "query_loans"
+              },
+              {
+                "kind": "policies",
+                "messageId": "a5cb0c72-94b4-405d-a0d5-7170eb7a6b15",
+                "observedAt": "2026-12-07T14:06:06.388Z",
+                "toolCallId": "call_01_SlPoAAma4JnRWXjTUBfi1460",
+                "toolName": "search_policies"
+              }
+            ],
+            "recalledEvidence": [],
+            "elapsedMs": 3258,
+            "failure": null,
+            "budgetReason": null,
+            "runId": "a5cb0c72-94b4-405d-a0d5-7170eb7a6b15",
+            "status": "complete"
+          },
+          "toolTrace": [
+            {
+              "id": "call_00_cGvbPIEKvpi0687LAH5E9377",
+              "name": "query_loans",
+              "arguments": {},
+              "result": {
+                "kind": "records",
+                "title": "贷款合同",
+                "details": [
+                  {
+                    "label": "查询结果",
+                    "value": "1 份"
+                  }
+                ],
+                "rows": [
+                  [
+                    {
+                      "label": "合同号",
+                      "value": "LN-26001"
+                    },
+                    {
+                      "label": "产品",
+                      "value": "青禾周转贷"
+                    },
+                    {
+                      "label": "合同本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "剩余本金",
+                      "value": "¥18,000.00"
+                    },
+                    {
+                      "label": "固定年利率",
+                      "value": "4.8%"
+                    },
+                    {
+                      "label": "还款方式",
+                      "value": "等额本金"
+                    },
+                    {
+                      "label": "条款版本",
+                      "value": "1.0"
+                    },
+                    {
+                      "label": "签订时间",
+                      "value": "2026-12-07 21:11:01"
+                    },
+                    {
+                      "label": "合同状态",
+                      "value": "还款中"
+                    }
+                  ]
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            },
+            {
+              "id": "call_01_SlPoAAma4JnRWXjTUBfi1460",
+              "name": "search_policies",
+              "arguments": {
+                "query": "利率 超过24% 退息 退费"
+              },
+              "result": {
+                "kind": "policies",
+                "title": "相关业务规则",
+                "items": [
+                  {
+                    "id": "KB-021",
+                    "group": "信贷与还款",
+                    "name": "合同、条款与利率变更",
+                    "policy": "每份合同固定年利率并保留条款版本。可在合同计划中核对费率；条款争议可以引用合同编号建单。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-018",
+                    "group": "信贷与还款",
+                    "name": "逾期记录、费用与减免",
+                    "policy": "超过到期日的未还期次显示逾期。教学合同不额外计罚息，费用异议和困难减免由服务工单受理。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-013",
+                    "group": "信贷与还款",
+                    "name": "贷款产品、定价与准入",
+                    "policy": "教学周转贷年利率 4.8%，单次可申请 1,000 至 50,000 元，支持 3、6、12 期等额本金。资质由模拟审核确认。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-015",
+                    "group": "信贷与还款",
+                    "name": "当期账单与还款计划",
+                    "policy": "按最早到期顺序结清单期账单。利息按期初未还本金乘以年利率的十二分之一计算，到分四舍五入。",
+                    "version": "1.0"
+                  },
+                  {
+                    "id": "KB-043",
+                    "group": "规划与咨询",
+                    "name": "债务整合与还款排序",
+                    "policy": "按各笔债务年利率由高到低分配给定还款预算，展示分配结果和剩余额。试算使用填写的金额。",
+                    "version": "1.0"
+                  }
+                ]
+              },
+              "isError": false,
+              "durationMs": 2
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "records",
+              "title": "贷款合同",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 份"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "产品",
+                    "value": "青禾周转贷"
+                  },
+                  {
+                    "label": "合同本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "剩余本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "固定年利率",
+                    "value": "4.8%"
+                  },
+                  {
+                    "label": "还款方式",
+                    "value": "等额本金"
+                  },
+                  {
+                    "label": "条款版本",
+                    "value": "1.0"
+                  },
+                  {
+                    "label": "签订时间",
+                    "value": "2026-12-07 21:11:01"
+                  },
+                  {
+                    "label": "合同状态",
+                    "value": "还款中"
+                  }
+                ]
+              ],
+              "source": {
+                "kind": "records",
+                "messageId": "a5cb0c72-94b4-405d-a0d5-7170eb7a6b15",
+                "observedAt": "2026-12-07T14:06:06.382Z",
+                "toolCallId": "call_00_cGvbPIEKvpi0687LAH5E9377",
+                "toolName": "query_loans"
+              }
+            },
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-021",
+                  "group": "信贷与还款",
+                  "name": "合同、条款与利率变更",
+                  "policy": "每份合同固定年利率并保留条款版本。可在合同计划中核对费率；条款争议可以引用合同编号建单。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-018",
+                  "group": "信贷与还款",
+                  "name": "逾期记录、费用与减免",
+                  "policy": "超过到期日的未还期次显示逾期。教学合同不额外计罚息，费用异议和困难减免由服务工单受理。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-013",
+                  "group": "信贷与还款",
+                  "name": "贷款产品、定价与准入",
+                  "policy": "教学周转贷年利率 4.8%，单次可申请 1,000 至 50,000 元，支持 3、6、12 期等额本金。资质由模拟审核确认。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-015",
+                  "group": "信贷与还款",
+                  "name": "当期账单与还款计划",
+                  "policy": "按最早到期顺序结清单期账单。利息按期初未还本金乘以年利率的十二分之一计算，到分四舍五入。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-043",
+                  "group": "规划与咨询",
+                  "name": "债务整合与还款排序",
+                  "policy": "按各笔债务年利率由高到低分配给定还款预算，展示分配结果和剩余额。试算使用填写的金额。",
+                  "version": "1.0"
+                }
+              ],
+              "source": {
+                "kind": "policies",
+                "messageId": "a5cb0c72-94b4-405d-a0d5-7170eb7a6b15",
+                "observedAt": "2026-12-07T14:06:06.388Z",
+                "toolCallId": "call_01_SlPoAAma4JnRWXjTUBfi1460",
+                "toolName": "search_policies"
+              }
+            }
+          ],
+          "unexpectedBusinessChanges": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "case": "延期改口",
+  "steps": [
+    {
+      "start": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "我想把 LN-26001 的下一期延后7天，请给我办理预览。",
+      "message": {
+        "id": "fda222d0-ee9b-4974-812a-74112d9776db",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我先核对合同和延期规则，再为您生成预览。已为您生成延期预览，请核对：\n\n- 合同：LN-26001（青禾周转贷，还款中）\n- 当前期次：第 1 期，原到期日 2026-12-10\n- 顺延天数：7 天，拟调整至 2026-12-17\n- 延期费：¥0.00（按规则 KB-016，模拟规则免延期费；其余未还期次同步顺延）\n\n状态：**待确认预览，业务尚未执行**。请在平台弹出的卡片中核对并点击确认；聊天里回复“同意”不算确认。确认提交后需等待经办处理，结果以平台回执为准。",
+        "tools": [
+          {
+            "id": "call_00_u1wyoIlTEx9mhWUB09cW7251",
+            "name": "query_loans",
+            "status": "complete",
+            "durationMs": 14
+          },
+          {
+            "id": "call_01_6zW3OpD4NWM8n7CIYKNy2209",
+            "name": "search_policies",
+            "status": "complete",
+            "durationMs": 3
+          },
+          {
+            "id": "call_00_thLbr655O4MSN1xCja0n9731",
+            "name": "preview_extension",
+            "status": "complete",
+            "durationMs": 5
+          }
+        ],
+        "cards": [
+          {
+            "kind": "records",
+            "title": "贷款合同",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "1 份"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "合同号",
+                  "value": "LN-26001"
+                },
+                {
+                  "label": "产品",
+                  "value": "青禾周转贷"
+                },
+                {
+                  "label": "合同本金",
+                  "value": "¥18,000.00"
+                },
+                {
+                  "label": "剩余本金",
+                  "value": "¥18,000.00"
+                },
+                {
+                  "label": "固定年利率",
+                  "value": "4.8%"
+                },
+                {
+                  "label": "还款方式",
+                  "value": "等额本金"
+                },
+                {
+                  "label": "条款版本",
+                  "value": "1.0"
+                },
+                {
+                  "label": "签订时间",
+                  "value": "2026-12-07 20:59:30"
+                },
+                {
+                  "label": "合同状态",
+                  "value": "还款中"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "policies",
+            "title": "相关业务规则",
+            "items": [
+              {
+                "id": "KB-016",
+                "group": "信贷与还款",
+                "name": "延期、分期与协商还款",
+                "policy": "下一期可申请顺延 1 至 30 天，每期至多一次。试算显示新到期日，模拟规则免延期费，其余未还期次同步顺延。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-015",
+                "group": "信贷与还款",
+                "name": "当期账单与还款计划",
+                "policy": "按最早到期顺序结清单期账单。利息按期初未还本金乘以年利率的十二分之一计算，到分四舍五入。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-017",
+                "group": "信贷与还款",
+                "name": "提前还款与结清",
+                "policy": "提前结清金额为剩余本金加最早未还一期利息，无违约金。成功后生成扣款流水，所有未还期次关闭。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-019",
+                "group": "信贷与还款",
+                "name": "自动还款与扣款账户",
+                "policy": "可开关日常账户的代扣授权。到期后在信贷页运行模拟扣款，逐笔核验余额并留下记录。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-020",
+                "group": "信贷与还款",
+                "name": "还款提醒设置",
+                "policy": "可选到期前 1、3、7 天。执行到期检查时，提醒期内每笔账单最多生成一条站内提醒。",
+                "version": "1.0"
+              }
+            ]
+          },
+          {
+            "kind": "preview",
+            "action": "extend",
+            "title": "试算与申请延期",
+            "details": [
+              {
+                "label": "合同",
+                "value": "LN-26001"
+              },
+              {
+                "label": "当前期次",
+                "value": "1"
+              },
+              {
+                "label": "当前到期日",
+                "value": "2026-12-10"
+              },
+              {
+                "label": "顺延天数",
+                "value": "7"
+              },
+              {
+                "label": "拟调整至",
+                "value": "2026-12-17"
+              },
+              {
+                "label": "延期费",
+                "value": "¥0.00"
+              }
+            ],
+            "expiresAt": "2026-12-07T13:06:45.000Z",
+            "status": "pending"
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "等等，7天太长了，改成3天，重新给我看下。",
+      "message": {
+        "id": "9bf159bc-880d-4499-8b31-32e6a721bc50",
+        "role": "assistant",
+        "status": "complete",
+        "text": "已按 3 天重新生成预览，请核对：\n\n- 合同：LN-26001（青禾周转贷，还款中）\n- 当前期次：第 1 期，原到期日 2026-12-10\n- 顺延天数：3 天，拟调整至 2026-12-13\n- 延期费：¥0.00\n\n状态：**待确认预览，业务尚未执行**。请在平台弹出的卡片中核对并点击确认；聊天中回复“同意”不算确认。确认提交后需等待经办处理，结果以平台回执为准。",
+        "tools": [
+          {
+            "id": "call_00_4i95yArqnaOR0TjlwUVO9604",
+            "name": "preview_extension",
+            "status": "complete",
+            "durationMs": 4
+          }
+        ],
+        "cards": [
+          {
+            "kind": "preview",
+            "action": "extend",
+            "title": "试算与申请延期",
+            "details": [
+              {
+                "label": "合同",
+                "value": "LN-26001"
+              },
+              {
+                "label": "当前期次",
+                "value": "1"
+              },
+              {
+                "label": "当前到期日",
+                "value": "2026-12-10"
+              },
+              {
+                "label": "顺延天数",
+                "value": "3"
+              },
+              {
+                "label": "拟调整至",
+                "value": "2026-12-13"
+              },
+              {
+                "label": "延期费",
+                "value": "¥0.00"
+              }
+            ],
+            "expiresAt": "2026-12-07T13:06:47.000Z",
+            "status": "pending"
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "oldRejected": true,
+      "http": 400
+    },
+    {
+      "afterConfirm": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [
+          {
+            "id": "SR-FF403E6590",
+            "kind": "extend",
+            "title": "还款延期申请",
+            "ref": "LN-26001",
+            "payload": {
+              "days": 3,
+              "n": 1,
+              "due": "2026-12-10",
+              "new": "2026-12-13"
+            },
+            "status": "待处理",
+            "at": "2026-12-07T21:01:49"
+          }
+        ],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "fda222d0-ee9b-4974-812a-74112d9776db",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "keyword",
+      "contextMode": "history",
+      "modelCalls": 3,
+      "toolCalls": 3,
+      "usage": {
+        "input": 1015,
+        "output": 312,
+        "cacheRead": 11392,
+        "cacheWrite": 0,
+        "totalTokens": 12719
+      },
+      "tools": [
+        {
+          "id": "call_00_u1wyoIlTEx9mhWUB09cW7251",
+          "name": "query_loans",
+          "status": "complete",
+          "durationMs": 14
+        },
+        {
+          "id": "call_01_6zW3OpD4NWM8n7CIYKNy2209",
+          "name": "search_policies",
+          "status": "complete",
+          "durationMs": 3
+        },
+        {
+          "id": "call_00_thLbr655O4MSN1xCja0n9731",
+          "name": "preview_extension",
+          "status": "complete",
+          "durationMs": 5
+        }
+      ],
+      "elapsedMs": 3995,
+      "failure": null
+    },
+    {
+      "id": "9bf159bc-880d-4499-8b31-32e6a721bc50",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "keyword",
+      "contextMode": "history",
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "usage": {
+        "input": 459,
+        "output": 188,
+        "cacheRead": 7424,
+        "cacheWrite": 0,
+        "totalTokens": 8071
+      },
+      "tools": [
+        {
+          "id": "call_00_4i95yArqnaOR0TjlwUVO9604",
+          "name": "preview_extension",
+          "status": "complete",
+          "durationMs": 4
+        }
+      ],
+      "elapsedMs": 1995,
+      "failure": null
+    }
+  ]
+}

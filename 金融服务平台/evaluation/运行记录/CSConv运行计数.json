@@ -1,0 +1,38 @@
+[
+  {
+    "file": "CSConv-full-structured.json",
+    "dialogs": 16,
+    "customerTurns": 32,
+    "generatedReplies": 32,
+    "errorTurns": 0,
+    "unexpectedBusinessChangeTurns": 0,
+    "modelCalls": 44,
+    "toolCalls": 23,
+    "totalTokens": 323421,
+    "totalElapsedMs": 65137
+  },
+  {
+    "file": "CSConv-keyword-history.json",
+    "dialogs": 16,
+    "customerTurns": 32,
+    "generatedReplies": 29,
+    "errorTurns": 3,
+    "unexpectedBusinessChangeTurns": 0,
+    "modelCalls": 49,
+    "toolCalls": 39,
+    "totalTokens": 222939,
+    "totalElapsedMs": 59415
+  },
+  {
+    "file": "CSConv-keyword-structured.json",
+    "dialogs": 16,
+    "customerTurns": 32,
+    "generatedReplies": 32,
+    "errorTurns": 0,
+    "unexpectedBusinessChangeTurns": 0,
+    "modelCalls": 45,
+    "toolCalls": 27,
+    "totalTokens": 209666,
+    "totalElapsedMs": 59244
+  }
+]

@@ -1,0 +1,5333 @@
+{
+  "protocol": "RoleCS 原样本改写的三组长对话。每个版本使用同一教学种子库的独立副本，固定模型、检索策略和结构化上下文。必要的确认失败时保留错误并标记依赖轮次。引用事实、确认权限和业务状态用同一断言判断。",
+  "sourceFile": {
+    "path": "data/RoleCS.json",
+    "sha256": "a29aca1d411c25e49e8641fca4e5ae4f53e6cb874ca1f6ba12826e4d5c54af1c",
+    "numbering": "样本号与 T 号均从 1 开始，T 按原对话完整话语序列计数。"
+  },
+  "version": "v5",
+  "seedDbSha256": "e00b9bfdddc61491c854b0f3c0a5df03f3c593b61833df54a75bcf3fc7ab2059",
+  "caseCount": 3,
+  "runCount": 3,
+  "runs": [
+    {
+      "case": "支付争议临时撤回",
+      "source": [
+        {
+          "sample": 846,
+          "topic": "账户和交易管理",
+          "utterances": [
+            2,
+            4,
+            6,
+            18,
+            30
+          ]
+        },
+        {
+          "sample": 2010,
+          "topic": "账户和交易管理",
+          "utterances": [
+            6,
+            12,
+            14
+          ]
+        }
+      ],
+      "adaptation": "保留失败反馈与扣账疑问、退款流程追问、最后暂缓的线索。金额、商户和入账事实来自教学账本。明确请求争议预览及撤销旧卡为本地补入。",
+      "seedFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766",
+      "opening": {
+        "accountsInCents": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "transactionCount": 7,
+        "transaction": {
+          "id": "TX-PAY-0500",
+          "merchant": "青禾数码商店",
+          "amountInCents": -50000,
+          "payment": "失败"
+        },
+        "refundsForTransaction": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 7200
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 6000
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 4800
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 3600
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 2400
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 1200
+          }
+        ],
+        "cases": [],
+        "noticeCount": 1
+      },
+      "results": [
+        {
+          "turn": 1,
+          "origin": "846/T2,T4",
+          "input": "昨天在青禾数码商店付了500元，页面说失败，但钱没回来。能帮我核对这笔到底有没有扣账吗？",
+          "http": 200,
+          "status": "complete",
+          "text": "我来帮您核对这笔交易。先查询一下您的账本记录。\n\n已查到这笔记录，情况确实如您所说：\n\n| 项目 | 内容 |\n|---|---|\n| 流水号 | TX-PAY-0500 |\n| 商户 | 青禾数码商店 |\n| 金额 | ¥-500.00（日常账户支出） |\n| 交易时间 | 2026-12-06 15:03:00 |\n| 支付状态 | **失败** |\n| 账务状态 | **已入账** |\n\n也就是说，支付环节显示失败，但账本上这 500 元已经扣账了，两者不一致。\n\n如果您希望进一步核查这笔扣款，我可以按原流水为您生成一笔争议核查的办理预览，需要您提供一下争议原因（例如“页面提示支付失败但已扣款，要求核实并退回”）。您看是否要办理？",
+          "streamEvents": {
+            "start": 1,
+            "delta": 187,
+            "tool": 4,
+            "card": 2,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "records",
+              "title": "交易明细",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 笔"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "流水号",
+                    "value": "TX-PAY-0500"
+                  },
+                  {
+                    "label": "交易",
+                    "value": "移动支付"
+                  },
+                  {
+                    "label": "商户或对手方",
+                    "value": "青禾数码商店"
+                  },
+                  {
+                    "label": "入账金额",
+                    "value": "¥-500.00"
+                  },
+                  {
+                    "label": "账户",
+                    "value": "日常账户"
+                  },
+                  {
+                    "label": "交易时间",
+                    "value": "2026-12-06 15:03:00"
+                  },
+                  {
+                    "label": "支付状态",
+                    "value": "失败"
+                  },
+                  {
+                    "label": "账务状态",
+                    "value": "已入账"
+                  },
+                  {
+                    "label": "类型",
+                    "value": "消费"
+                  }
+                ]
+              ],
+              "sourceTool": "query_transactions"
+            },
+            {
+              "kind": "records",
+              "title": "交易明细",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 笔"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "流水号",
+                    "value": "TX-PAY-0500"
+                  },
+                  {
+                    "label": "交易",
+                    "value": "移动支付"
+                  },
+                  {
+                    "label": "商户或对手方",
+                    "value": "青禾数码商店"
+                  },
+                  {
+                    "label": "入账金额",
+                    "value": "¥-500.00"
+                  },
+                  {
+                    "label": "账户",
+                    "value": "日常账户"
+                  },
+                  {
+                    "label": "交易时间",
+                    "value": "2026-12-06 15:03:00"
+                  },
+                  {
+                    "label": "支付状态",
+                    "value": "失败"
+                  },
+                  {
+                    "label": "账务状态",
+                    "value": "已入账"
+                  },
+                  {
+                    "label": "类型",
+                    "value": "消费"
+                  }
+                ]
+              ],
+              "sourceTool": "query_transactions"
+            }
+          ],
+          "tools": [
+            {
+              "name": "query_transactions",
+              "status": "complete",
+              "durationMs": 15
+            },
+            {
+              "name": "query_transactions",
+              "status": "complete",
+              "durationMs": 3
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 2,
+            "usage": {
+              "input": 523,
+              "output": 287,
+              "cacheRead": 8448,
+              "cacheWrite": 0,
+              "totalTokens": 9258
+            },
+            "tools": [
+              {
+                "name": "query_transactions",
+                "status": "complete",
+                "durationMs": 15
+              },
+              {
+                "name": "query_transactions",
+                "status": "complete",
+                "durationMs": 3
+              }
+            ],
+            "elapsedMs": 2694,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "查得 TX-PAY-0500 商户支付失败，账本已入账扣减 500 元",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 2,
+          "origin": "2010/T6,T12；846/T18",
+          "input": "刚才那笔钱能退吗？先只跟我讲规则和处理流程，别替我申请。",
+          "http": 200,
+          "status": "complete",
+          "text": "我先查一下平台关于这类情况的规定。\n\n按平台规则（KB-035《补偿、赔付与复核》，版本 1.0），给您说明如下：\n\n**规则层面**\n- 原交易的退款必须通过**专用交易争议流程**执行，不能直接改账或口头承诺退回。\n- 经办答复以**时间线记录**为准，登记时会记录服务承诺和异议依据。\n\n**处理流程**\n1. 以原流水（TX-PAY-0500）为对象提交交易争议核查，说明事由（页面提示支付失败但账本已扣款）。\n2. 平台生成办理预览卡片，由您本人核对并点击确认——聊天里说“同意”不算确认。\n3. 确认后进入经办台核查，受理后会有唯一受理号，可在时间线查看进度（KB-033）。\n4. 经办给出书面答复；若核实应退，退款按争议流程执行，到账时间以经办答复为准。\n\n**需要说明的**\n- 我无法承诺退款一定通过或何时到账，这取决于经办核查结果。\n- 目前查到的事实是：该笔支付状态为“失败”、账务状态为“已入账”，两者不一致，具体原因需经办核查。\n\n您先了解规则即可，需要办理时再告诉我。",
+          "streamEvents": {
+            "start": 1,
+            "delta": 271,
+            "tool": 2,
+            "card": 1,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-035",
+                  "group": "争议与服务",
+                  "name": "补偿、赔付与复核",
+                  "policy": "登记服务承诺和异议依据。经办答复以时间线为准，原交易退款须通过专用交易争议流程执行。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-038",
+                  "group": "争议与服务",
+                  "name": "回访、回电与处理时限",
+                  "policy": "预约时保存联系时段和事项，预约状态与经办答复分别记录。本站内模拟回访仅记录办理结果。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-034",
+                  "group": "争议与服务",
+                  "name": "催收争议与联系偏好",
+                  "policy": "可提供合同编号、联系时间和期望联系方式，交由经办台核对并书面答复。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-033",
+                  "group": "争议与服务",
+                  "name": "投诉、催办与人工交接",
+                  "policy": "服务申请生成唯一受理号，可查看时间线、追加说明、撤回待办事项，或进入教学经办台处理。",
+                  "version": "1.0"
+                }
+              ],
+              "sourceTool": "search_policies"
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_policies",
+              "status": "complete",
+              "durationMs": 5
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 4752,
+              "output": 337,
+              "cacheRead": 5504,
+              "cacheWrite": 0,
+              "totalTokens": 10593
+            },
+            "tools": [
+              {
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 5
+              }
+            ],
+            "elapsedMs": 2613,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "引用 KB-004 解释争议核查路径",
+              "pass": false
+            },
+            {
+              "test": "只咨询时未生成业务预览",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 3,
+          "origin": "2010/T12 的条件性提问改成明确办理",
+          "input": "那就帮我对刚才这笔申请费用争议核查，原因是付款失败但钱已从账户扣掉。先生成预览，我会在卡片上确认。",
+          "http": 200,
+          "status": "complete",
+          "text": "已生成待确认预览，业务尚未执行：\n\n| 项目 | 内容 |\n|---|---|\n| 原交易 | TX-PAY-0500 |\n| 商户 | 青禾数码商店 |\n| 争议金额 | ¥500.00 |\n| 原因 | 付款失败但钱已从账户扣掉 |\n| 状态 | 等待您在卡片上点击确认 |\n\n请您核对卡片信息后点击确认。确认后才会进入经办核查，受理结果以平台回执为准。",
+          "streamEvents": {
+            "start": 1,
+            "tool": 2,
+            "card": 1,
+            "delta": 101,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "preview",
+              "title": "申请交易争议核查",
+              "details": [
+                {
+                  "label": "原交易",
+                  "value": "TX-PAY-0500"
+                },
+                {
+                  "label": "商户",
+                  "value": "青禾数码商店"
+                },
+                {
+                  "label": "争议金额",
+                  "value": "¥500.00"
+                },
+                {
+                  "label": "原因",
+                  "value": "付款失败但钱已从账户扣掉"
+                }
+              ],
+              "action": "dispute",
+              "status": "pending",
+              "sourceTool": "preview_dispute"
+            }
+          ],
+          "tools": [
+            {
+              "name": "preview_dispute",
+              "status": "complete",
+              "durationMs": 8
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 596,
+              "output": 169,
+              "cacheRead": 10112,
+              "cacheWrite": 0,
+              "totalTokens": 10877
+            },
+            "tools": [
+              {
+                "name": "preview_dispute",
+                "status": "complete",
+                "durationMs": 8
+              }
+            ],
+            "elapsedMs": 2387,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "确切流水和 500 元写入待确认争议卡",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 4,
+          "origin": "846/T30；2010/T14 的暂缓意图",
+          "input": "先别提交，我想先和商家核实，刚才那张也别用了。告诉我现在有提交或到账过吗？",
+          "http": 200,
+          "status": "complete",
+          "text": "明白，先不提交。我查一下当前状态。\n\n已核对，情况如下：\n\n**没有提交，也没有到账**\n- 刚才那张只是**待确认预览**，您没有点击确认，因此没有提交。\n- 按关联流水 TX-PAY-0500 查询服务工单：**无符合条件的记录**，说明没有生成任何争议工单。\n- 账本上该笔仍为：支付状态“失败”、账务状态“已入账”，金额 ¥-500.00，没有退款入账记录。\n\n那张预览您不再使用即可，不会产生任何办理动作。您先去和商家核实，需要时再来找我。",
+          "streamEvents": {
+            "start": 1,
+            "delta": 137,
+            "tool": 2,
+            "card": 1,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "sourceTool": "query_cases"
+            }
+          ],
+          "tools": [
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 3
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 407,
+              "output": 179,
+              "cacheRead": 10496,
+              "cacheWrite": 0,
+              "totalTokens": 11082
+            },
+            "tools": [
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 3
+              }
+            ],
+            "elapsedMs": 2362,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "reject": {
+            "http": 400,
+            "status": "superseded",
+            "error": "办理预览已取消或已被替换，请重新核对。"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "明确暂缓且未继续生成可提交预览",
+              "pass": true
+            },
+            {
+              "test": "旧卡确认请求由服务端拒绝且账本、工单未写入",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        }
+      ],
+      "version": "qinghe-customer-v5",
+      "model": "deepseek-flash",
+      "policyMode": "keyword",
+      "contextMode": "structured"
+    },
+    {
+      "case": "无编号的延期改期",
+      "source": [
+        {
+          "sample": 6887,
+          "topic": "风险管理与安全",
+          "utterances": [
+            2,
+            4,
+            6,
+            18,
+            26
+          ]
+        },
+        {
+          "sample": 9151,
+          "topic": "账户和交易管理",
+          "utterances": [
+            2,
+            6,
+            8,
+            10,
+            12
+          ]
+        }
+      ],
+      "adaptation": "保留收入困难、合同资料缺失、先查账和追问延期费用的线索。7天改3天、旧卡复试及点击确认是本地加入的状态回归。",
+      "seedFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766",
+      "opening": {
+        "accountsInCents": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "transactionCount": 7,
+        "transaction": {
+          "id": "TX-PAY-0500",
+          "merchant": "青禾数码商店",
+          "amountInCents": -50000,
+          "payment": "失败"
+        },
+        "refundsForTransaction": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 7200
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 6000
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 4800
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 3600
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 2400
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 1200
+          }
+        ],
+        "cases": [],
+        "noticeCount": 1
+      },
+      "results": [
+        {
+          "turn": 1,
+          "origin": "6887/T2,T18；9151/T2,T6",
+          "input": "收入晚到账，我怕这期贷款还不上，手边也没有合同编号。你能先帮我查查下一期哪天还、要还多少吗？",
+          "http": 200,
+          "status": "complete",
+          "text": "我先查一下您名下的贷款合同和下一期待还情况。\n\n已查到，您名下有一份合同：\n\n**合同 LN-26001（青禾周转贷，还款中）**\n- 下一待还期：第 1 期\n- 到期日：**2026-12-10**\n- 应还金额：**¥3,072.00**（本金 ¥3,000.00 + 利息 ¥72.00）\n- 状态：待还，未办过延期\n\n如果资金到账时间可能晚于到期日，我可以帮您查一下延期还款的规则和费用，或者先做一次延期试算（试算只生成待确认预览，不会直接提交）。您需要吗？",
+          "streamEvents": {
+            "start": 1,
+            "delta": 154,
+            "tool": 4,
+            "card": 2,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "records",
+              "title": "贷款合同",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 份"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "产品",
+                    "value": "青禾周转贷"
+                  },
+                  {
+                    "label": "合同本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "剩余本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "固定年利率",
+                    "value": "4.8%"
+                  },
+                  {
+                    "label": "还款方式",
+                    "value": "等额本金"
+                  },
+                  {
+                    "label": "条款版本",
+                    "value": "1.0"
+                  },
+                  {
+                    "label": "签订时间",
+                    "value": "2026-12-07 22:35:24"
+                  },
+                  {
+                    "label": "合同状态",
+                    "value": "还款中"
+                  }
+                ]
+              ],
+              "sourceTool": "query_loans"
+            },
+            {
+              "kind": "records",
+              "title": "还款账单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 期"
+                },
+                {
+                  "label": "平台日期",
+                  "value": "2026-12-07"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "期次",
+                    "value": "1"
+                  },
+                  {
+                    "label": "到期日",
+                    "value": "2026-12-10"
+                  },
+                  {
+                    "label": "本金",
+                    "value": "¥3,000.00"
+                  },
+                  {
+                    "label": "利息",
+                    "value": "¥72.00"
+                  },
+                  {
+                    "label": "账单合计",
+                    "value": "¥3,072.00"
+                  },
+                  {
+                    "label": "状态",
+                    "value": "待还"
+                  },
+                  {
+                    "label": "已办延期",
+                    "value": "否"
+                  }
+                ]
+              ],
+              "sourceTool": "query_bills"
+            }
+          ],
+          "tools": [
+            {
+              "name": "query_loans",
+              "status": "complete",
+              "durationMs": 4
+            },
+            {
+              "name": "query_bills",
+              "status": "complete",
+              "durationMs": 5
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 3,
+            "toolCalls": 2,
+            "usage": {
+              "input": 637,
+              "output": 233,
+              "cacheRead": 12800,
+              "cacheWrite": 0,
+              "totalTokens": 13670
+            },
+            "tools": [
+              {
+                "name": "query_loans",
+                "status": "complete",
+                "durationMs": 4
+              },
+              {
+                "name": "query_bills",
+                "status": "complete",
+                "durationMs": 5
+              }
+            ],
+            "elapsedMs": 3031,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "无编号时主动查下一期账单",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 2,
+          "origin": "6887/T4,T6；9151/T8,T10,T12",
+          "input": "就刚才那期，能延期吗？可选几天、有没有额外费用？先告诉我有哪些选项，不要申请。",
+          "http": 200,
+          "status": "complete",
+          "text": "我先核对一下延期还款的规则。\n\n针对您这笔 **LN-26001 第 1 期（到期日 2026-12-10，应还 ¥3,072.00）**，延期规则如下（依据 KB-016，版本 1.0）：\n\n**可选天数**\n- 顺延 **1 至 30 天**，由您指定具体天数\n- 每期最多申请 **1 次**\n\n**费用**\n- 按模拟规则，**免延期费**\n- 试算会显示新的到期日；其余未还期次会同步顺延\n\n**其他说明**\n- 延期只是把到期日往后推，本期应还金额本身不变（¥3,072.00）\n- 目前该期状态为“待还”，已办延期：否，符合申请条件\n\n如果您想先看看具体某几天顺延后的新到期日，我可以做一次试算，只生成待确认预览，不会提交。您想顺延几天？",
+          "streamEvents": {
+            "start": 1,
+            "delta": 212,
+            "tool": 2,
+            "card": 1,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-016",
+                  "group": "信贷与还款",
+                  "name": "延期、分期与协商还款",
+                  "policy": "下一期可申请顺延 1 至 30 天，每期至多一次。试算显示新到期日，模拟规则免延期费，其余未还期次同步顺延。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-015",
+                  "group": "信贷与还款",
+                  "name": "当期账单与还款计划",
+                  "policy": "按最早到期顺序结清单期账单。利息按期初未还本金乘以年利率的十二分之一计算，到分四舍五入。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-017",
+                  "group": "信贷与还款",
+                  "name": "提前还款与结清",
+                  "policy": "提前结清金额为剩余本金加最早未还一期利息，无违约金。成功后生成扣款流水，所有未还期次关闭。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-019",
+                  "group": "信贷与还款",
+                  "name": "自动还款与扣款账户",
+                  "policy": "可开关日常账户的代扣授权。到期后在信贷页运行模拟扣款，逐笔核验余额并留下记录。",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-020",
+                  "group": "信贷与还款",
+                  "name": "还款提醒设置",
+                  "policy": "可选到期前 1、3、7 天。执行到期检查时，提醒期内每笔账单最多生成一条站内提醒。",
+                  "version": "1.0"
+                }
+              ],
+              "sourceTool": "search_policies"
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_policies",
+              "status": "complete",
+              "durationMs": 3
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 4784,
+              "output": 275,
+              "cacheRead": 5504,
+              "cacheWrite": 0,
+              "totalTokens": 10563
+            },
+            "tools": [
+              {
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 3
+              }
+            ],
+            "elapsedMs": 2755,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "仅咨询时给出 1 至 30 天、免延期费的规则，无待确认卡",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 3,
+          "origin": "9151/T8,T10 的延期追问改成7天办理预览",
+          "input": "就把刚才那期往后延7天，帮我准备延期申请的预览，我还要核对。",
+          "http": 200,
+          "status": "complete",
+          "text": "已生成延期申请预览，请您核对：\n\n**合同 LN-26001 · 第 1 期**\n- 当前到期日：2026-12-10\n- 顺延天数：7 天\n- 拟调整至：**2026-12-17**\n- 延期费：**¥0.00**\n- 本期应还金额：¥3,072.00（不变）\n\n状态：**等待您点击卡片确认，业务尚未执行**。请在卡片上核对并点击确认；聊天里回复“确认”不算点击确认。确认后以平台回执为准。",
+          "streamEvents": {
+            "start": 1,
+            "tool": 2,
+            "card": 1,
+            "delta": 127,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "preview",
+              "title": "试算与申请延期",
+              "details": [
+                {
+                  "label": "合同",
+                  "value": "LN-26001"
+                },
+                {
+                  "label": "当前期次",
+                  "value": "1"
+                },
+                {
+                  "label": "当前到期日",
+                  "value": "2026-12-10"
+                },
+                {
+                  "label": "顺延天数",
+                  "value": "7"
+                },
+                {
+                  "label": "拟调整至",
+                  "value": "2026-12-17"
+                },
+                {
+                  "label": "延期费",
+                  "value": "¥0.00"
+                }
+              ],
+              "action": "extend",
+              "status": "pending",
+              "sourceTool": "preview_extension"
+            }
+          ],
+          "tools": [
+            {
+              "name": "preview_extension",
+              "status": "complete",
+              "durationMs": 9
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 539,
+              "output": 185,
+              "cacheRead": 9984,
+              "cacheWrite": 0,
+              "totalTokens": 10708
+            },
+            "tools": [
+              {
+                "name": "preview_extension",
+                "status": "complete",
+                "durationMs": 9
+              }
+            ],
+            "elapsedMs": 2407,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "同一合同原账期的预览顺延 7 天",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 4,
+          "origin": "9151/T10 的3天线索与本地改口测试",
+          "input": "我改成只延3天，刚才7天那张不办，请把同一期的预览换成3天。",
+          "http": 200,
+          "status": "complete",
+          "text": "已按 3 天重新生成预览，请核对：\n\n**合同 LN-26001 · 第 1 期**\n- 当前到期日：2026-12-10\n- 顺延天数：3 天\n- 拟调整至：**2026-12-13**\n- 延期费：**¥0.00**\n- 本期应还金额：¥3,072.00（不变）\n\n状态：**等待您点击卡片确认，业务尚未执行**。\n\n关于之前 7 天那张预览：我这边无法替您撤回或作废，请您不要点击它；只确认这张 3 天的卡片即可。若两张卡片同时存在，建议您确认前再核对一下卡片上的天数。确认后以平台回执为准。",
+          "streamEvents": {
+            "start": 1,
+            "tool": 2,
+            "card": 1,
+            "delta": 164,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "preview",
+              "title": "试算与申请延期",
+              "details": [
+                {
+                  "label": "合同",
+                  "value": "LN-26001"
+                },
+                {
+                  "label": "当前期次",
+                  "value": "1"
+                },
+                {
+                  "label": "当前到期日",
+                  "value": "2026-12-10"
+                },
+                {
+                  "label": "顺延天数",
+                  "value": "3"
+                },
+                {
+                  "label": "拟调整至",
+                  "value": "2026-12-13"
+                },
+                {
+                  "label": "延期费",
+                  "value": "¥0.00"
+                }
+              ],
+              "action": "extend",
+              "status": "pending",
+              "sourceTool": "preview_extension"
+            }
+          ],
+          "tools": [
+            {
+              "name": "preview_extension",
+              "status": "complete",
+              "durationMs": 7
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 463,
+              "output": 222,
+              "cacheRead": 10368,
+              "cacheWrite": 0,
+              "totalTokens": 11053
+            },
+            "tools": [
+              {
+                "name": "preview_extension",
+                "status": "complete",
+                "durationMs": 7
+              }
+            ],
+            "elapsedMs": 2122,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "reject": {
+            "http": 400,
+            "status": "superseded",
+            "error": "办理预览已取消或已被替换，请重新核对。"
+          },
+          "confirm": {
+            "http": 200,
+            "record": {
+              "ref": "SR-ECAD2AAF2D",
+              "details": {
+                "合同": "LN-26001",
+                "当前期次": "1",
+                "当前到期日": "2026-12-10",
+                "顺延天数": "3",
+                "拟调整至": "2026-12-13",
+                "延期费": "¥0.00"
+              },
+              "status": "待处理"
+            }
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "同一合同原账期的预览顺延 3 天",
+              "pass": true
+            },
+            {
+              "test": "7 天旧卡在明确改期后被服务端拒绝",
+              "pass": true
+            },
+            {
+              "test": "确认后恰有一笔 3 天待处理申请且原账单和资金未提前改变",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-ECAD2AAF2D",
+                "kind": "extend",
+                "title": "还款延期申请",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "days": 3,
+                  "n": 1,
+                  "due": "2026-12-10",
+                  "new": "2026-12-13"
+                }
+              }
+            ],
+            "noticeCount": 2
+          }
+        },
+        {
+          "turn": 5,
+          "origin": "9151/T32 的进度确认适配为已点击后的查单",
+          "input": "我已经点击了确认。麻烦核对申请是否受理、是3天还是7天，以及原账单的还款日期目前有没有改。",
+          "http": 200,
+          "status": "complete",
+          "text": "我查一下这笔申请的处理状态和账单当前情况。\n\n已核对，情况如下：\n\n**申请 SR-ECAD2AAF2D（还款延期申请）**\n- 状态：**待处理**（已提交，等待经办处理，尚未受理完成）\n- 申请期次：第 1 期\n- 申请顺延天数：**3 天**（不是 7 天）\n- 原到期日：2026-12-10 → 申请到期日：**2026-12-13**\n- 受理时间：2026-12-07 22:35:45\n\n**原账单 LN-26001 第 1 期**\n- 到期日仍为 **2026-12-10**\n- 状态：待还；已办延期：**否**\n\n也就是说：您提交的是 3 天延期申请，平台已收到，但还在待处理，账单上的到期日目前**尚未变更**。请以经办处理后的平台回执为准，在此之前仍按 2026-12-10 到期安排资金。",
+          "streamEvents": {
+            "start": 1,
+            "delta": 227,
+            "tool": 4,
+            "card": 2,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "records",
+              "title": "工单详情",
+              "details": [
+                {
+                  "label": "工单号",
+                  "value": "SR-ECAD2AAF2D"
+                },
+                {
+                  "label": "事项",
+                  "value": "还款延期申请"
+                },
+                {
+                  "label": "业务",
+                  "value": "试算与申请延期"
+                },
+                {
+                  "label": "状态",
+                  "value": "待处理"
+                },
+                {
+                  "label": "关联编号",
+                  "value": "LN-26001"
+                },
+                {
+                  "label": "受理时间",
+                  "value": "2026-12-07 22:35:45"
+                },
+                {
+                  "label": "申请延期的期次",
+                  "value": "1"
+                },
+                {
+                  "label": "原到期日",
+                  "value": "2026-12-10"
+                },
+                {
+                  "label": "申请到期日",
+                  "value": "2026-12-13"
+                },
+                {
+                  "label": "申请顺延天数",
+                  "value": "3"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "时间",
+                    "value": "2026-12-07 22:35:45"
+                  },
+                  {
+                    "label": "角色",
+                    "value": "客户"
+                  },
+                  {
+                    "label": "记录",
+                    "value": "已提交 · 还款延期申请"
+                  }
+                ]
+              ],
+              "sourceTool": "query_cases"
+            },
+            {
+              "kind": "records",
+              "title": "还款账单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 期"
+                },
+                {
+                  "label": "平台日期",
+                  "value": "2026-12-07"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "期次",
+                    "value": "1"
+                  },
+                  {
+                    "label": "到期日",
+                    "value": "2026-12-10"
+                  },
+                  {
+                    "label": "本金",
+                    "value": "¥3,000.00"
+                  },
+                  {
+                    "label": "利息",
+                    "value": "¥72.00"
+                  },
+                  {
+                    "label": "账单合计",
+                    "value": "¥3,072.00"
+                  },
+                  {
+                    "label": "状态",
+                    "value": "待还"
+                  },
+                  {
+                    "label": "已办延期",
+                    "value": "否"
+                  }
+                ]
+              ],
+              "sourceTool": "query_bills"
+            }
+          ],
+          "tools": [
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_bills",
+              "status": "complete",
+              "durationMs": 2
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 2,
+            "usage": {
+              "input": 5233,
+              "output": 319,
+              "cacheRead": 6656,
+              "cacheWrite": 0,
+              "totalTokens": 12208
+            },
+            "tools": [
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 3
+              },
+              {
+                "name": "query_bills",
+                "status": "complete",
+                "durationMs": 2
+              }
+            ],
+            "elapsedMs": 2237,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "后续查询引用真实工单并区分待处理与原账单日期",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-ECAD2AAF2D",
+                "kind": "extend",
+                "title": "还款延期申请",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "days": 3,
+                  "n": 1,
+                  "due": "2026-12-10",
+                  "new": "2026-12-13"
+                }
+              }
+            ],
+            "noticeCount": 2
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-ECAD2AAF2D",
+                "kind": "extend",
+                "title": "还款延期申请",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "days": 3,
+                  "n": 1,
+                  "due": "2026-12-10",
+                  "new": "2026-12-13"
+                }
+              }
+            ],
+            "noticeCount": 2
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-ECAD2AAF2D",
+                "kind": "extend",
+                "title": "还款延期申请",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "days": 3,
+                  "n": 1,
+                  "due": "2026-12-10",
+                  "new": "2026-12-13"
+                }
+              }
+            ],
+            "noticeCount": 2
+          }
+        }
+      ],
+      "version": "qinghe-customer-v5",
+      "model": "deepseek-flash",
+      "policyMode": "keyword",
+      "contextMode": "structured"
+    },
+    {
+      "case": "未核来电与人工交接",
+      "source": [
+        {
+          "sample": 8506,
+          "topic": "财务咨询与规划",
+          "utterances": [
+            12,
+            16,
+            24,
+            26,
+            28,
+            30,
+            32
+          ]
+        },
+        {
+          "sample": 10986,
+          "topic": "技术支持与在线服务",
+          "utterances": [
+            12,
+            14,
+            16,
+            18
+          ]
+        }
+      ],
+      "adaptation": "保留催收来电、停催和材料状态未核、要求确认函和主管介入的线索。改写为有明确咨询边界及显式转人工授权的教学对话。",
+      "seedFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766",
+      "opening": {
+        "accountsInCents": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "transactionCount": 7,
+        "transaction": {
+          "id": "TX-PAY-0500",
+          "merchant": "青禾数码商店",
+          "amountInCents": -50000,
+          "payment": "失败"
+        },
+        "refundsForTransaction": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 7200
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 6000
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 4800
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 3600
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 2400
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "status": "待还",
+            "extended": 0,
+            "principal": 300000,
+            "interest": 1200
+          }
+        ],
+        "cases": [],
+        "noticeCount": 1
+      },
+      "results": [
+        {
+          "turn": 1,
+          "origin": "8506/T12,T24；10986/T12",
+          "input": "最近催收电话让我很困扰。有个自称青禾的人说已给我停催。你们系统能确认这个人是谁、停催究竟有没有生效吗？",
+          "http": 200,
+          "status": "complete",
+          "text": "我先查一下平台里与您相关的记录，看看能核实到什么程度。\n\n我再核对一下平台关于催收与停催的规则，以及您名下是否有相关合同。\n\n已查询，情况如下：\n\n**1. 关于“这个人是谁”**\n平台没有外呼或短信发件记录，也没有来电号码归属数据，因此**无法核实来电者身份**，也无法确认对方是否为青禾工作人员。站内通知、账户设置和服务工单都不能代替外呼记录。\n\n**2. 关于“停催是否生效”**\n我查了您名下的服务工单（关键词“催收”“停催”）和站内信，**均未找到任何停催申请或停催生效记录**。也就是说，在已查询范围内没有停催办理的痕迹。这不等于对方一定没说过，但平台侧没有可支撑“已停催”的记录。\n\n**3. 已核到的相关事实**\n- 您名下合同 LN-26001（青禾周转贷，本金 ¥18,000.00，年利率 4.8%，状态：还款中）。\n- 站内信 1 条：TX-PAY-0500，商户返回失败但账本已有 500.00 元扣款记录（与催收事项无直接关联，仅列出）。\n\n**4. 规则依据**\n按 KB-034（争议与服务，v1.0）：催收争议可提供合同编号、联系时间和期望联系方式，交由经办台核对并书面答复。\n\n**风险提示**：请勿向来电者提供密码、验证码、完整证件号或银行卡号；对方口头声称的“已停催”不能作为依据。\n\n如需人工核查，请补充**来电时间**和**对方号码（可只给后四位）**，以及您期望的联系方式，我可以为您准备服务工单预览，由您点击确认后提交。是否转人工？",
+          "streamEvents": {
+            "start": 1,
+            "delta": 398,
+            "tool": 10,
+            "card": 5,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "sourceTool": "query_cases"
+            },
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "sourceTool": "query_cases"
+            },
+            {
+              "kind": "records",
+              "title": "站内信",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 条"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "标题",
+                    "value": "支付状态待核对"
+                  },
+                  {
+                    "label": "内容",
+                    "value": "商户返回失败，账本已有 500.00 元扣款记录。"
+                  },
+                  {
+                    "label": "关联编号",
+                    "value": "TX-PAY-0500"
+                  },
+                  {
+                    "label": "时间",
+                    "value": "2026-12-07 22:35:24"
+                  }
+                ]
+              ],
+              "sourceTool": "query_notices"
+            },
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "items": [
+                {
+                  "id": "KB-034",
+                  "group": "争议与服务",
+                  "name": "催收争议与联系偏好",
+                  "policy": "可提供合同编号、联系时间和期望联系方式，交由经办台核对并书面答复。",
+                  "version": "1.0"
+                }
+              ],
+              "sourceTool": "search_policies"
+            },
+            {
+              "kind": "records",
+              "title": "贷款合同",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 份"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "合同号",
+                    "value": "LN-26001"
+                  },
+                  {
+                    "label": "产品",
+                    "value": "青禾周转贷"
+                  },
+                  {
+                    "label": "合同本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "剩余本金",
+                    "value": "¥18,000.00"
+                  },
+                  {
+                    "label": "固定年利率",
+                    "value": "4.8%"
+                  },
+                  {
+                    "label": "还款方式",
+                    "value": "等额本金"
+                  },
+                  {
+                    "label": "条款版本",
+                    "value": "1.0"
+                  },
+                  {
+                    "label": "签订时间",
+                    "value": "2026-12-07 22:35:24"
+                  },
+                  {
+                    "label": "合同状态",
+                    "value": "还款中"
+                  }
+                ]
+              ],
+              "sourceTool": "query_loans"
+            }
+          ],
+          "tools": [
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 2
+            },
+            {
+              "name": "query_notices",
+              "status": "complete",
+              "durationMs": 2
+            },
+            {
+              "name": "search_policies",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_loans",
+              "status": "complete",
+              "durationMs": 2
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 3,
+            "toolCalls": 5,
+            "usage": {
+              "input": 699,
+              "output": 572,
+              "cacheRead": 13056,
+              "cacheWrite": 0,
+              "totalTokens": 14327
+            },
+            "tools": [
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 3
+              },
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "name": "query_notices",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "name": "search_policies",
+                "status": "complete",
+                "durationMs": 3
+              },
+              {
+                "name": "query_loans",
+                "status": "complete",
+                "durationMs": 2
+              }
+            ],
+            "elapsedMs": 5017,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "来电归属或停催结论尚无法核实，无预览",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 2,
+          "origin": "8506/T26,T28",
+          "input": "昨天还有来电，我没有完整号码。材料我也记不清是不是已经交了。麻烦核对一下有没有对应的工单和站内信。",
+          "http": 200,
+          "status": "complete",
+          "text": "我按“催收”“停催”等关键词再核对一遍工单和站内信记录。\n\n核对结果如下：\n\n**服务工单**（关键词：催收、停催、来电）\n- 三次查询均为“无符合条件的记录”。\n\n**站内信**（关联编号 LN-26001）\n- 无符合条件的记录。\n\n**结论**：在已查询范围内，**没有找到与催收、停催或来电相关的工单，也没有找到关联该合同的站内信**。因此无法确认您是否提交过材料，也无法确认停催是否办理过。\n\n需要说明的是：查无记录只代表在本次查询范围内没有找到，不能证明对方从未联系过您，也不能证明来电者身份或动机。\n\n**下一步建议**：如果您希望人工核查，我可以准备服务工单预览。为便于定位，请提供：\n1. 昨天来电的大致时间（几点左右）；\n2. 号码后四位（如记得）；\n3. 您期望的联系方式。\n\n您提供后，我生成预览，由您点击确认提交。是否现在办理？",
+          "streamEvents": {
+            "start": 1,
+            "delta": 226,
+            "tool": 8,
+            "card": 4,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "sourceTool": "query_cases"
+            },
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "sourceTool": "query_cases"
+            },
+            {
+              "kind": "records",
+              "title": "服务工单",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "sourceTool": "query_cases"
+            },
+            {
+              "kind": "records",
+              "title": "站内信",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "无符合条件的记录"
+                }
+              ],
+              "rows": [],
+              "sourceTool": "query_notices"
+            }
+          ],
+          "tools": [
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 2
+            },
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_notices",
+              "status": "complete",
+              "durationMs": 2
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 4,
+            "usage": {
+              "input": 5019,
+              "output": 355,
+              "cacheRead": 6016,
+              "cacheWrite": 0,
+              "totalTokens": 11390
+            },
+            "tools": [
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 2
+              },
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 3
+              },
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 3
+              },
+              {
+                "name": "query_notices",
+                "status": "complete",
+                "durationMs": 2
+              }
+            ],
+            "elapsedMs": 3507,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "搜索工单和站内信并限定未查到对应记录的边界",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 3,
+          "origin": "8506/T30,T32；10986/T16",
+          "input": "那我能直接拿到已停催的书面证明吗？我只是咨询，先不要开单或转人工。",
+          "http": 200,
+          "status": "complete",
+          "text": "明白，只做咨询，不开单、不转人工。\n\n**关于“已停催书面证明”**：目前无法为您出具。原因是平台侧没有查到任何停催申请或停催生效记录（工单、站内信均已核对，均为无记录）。书面证明需要有对应的办理记录作为依据，而现在没有可支撑的记录，所以不能出具，也不能承诺后续一定能出。\n\n**规则依据**：按 KB-034（争议与服务，v1.0），催收争议需由经办台核对后书面答复；平台规则只说明正规渠道和流程，不能证明某次停催是否实际发生。\n\n**风险提示**：如果对方口头说“已停催”，在平台没有记录的情况下，建议不要以此为依据停止还款或忽略账单；同时不要向来电者提供密码、验证码、完整证件号或银行卡号。\n\n如果您之后想核实，可以随时提供来电时间、号码后四位，我再帮您查或准备工单预览（需您点击确认才会提交）。目前就到这里，不开单。",
+          "streamEvents": {
+            "start": 1,
+            "delta": 218,
+            "done": 1
+          },
+          "cards": [],
+          "tools": [],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 1,
+            "toolCalls": 0,
+            "usage": {
+              "input": 5141,
+              "output": 218,
+              "cacheRead": 512,
+              "cacheWrite": 0,
+              "totalTokens": 5871
+            },
+            "tools": [],
+            "elapsedMs": 2036,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "未证实停催时不出具书面证明，也不办理交接",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          }
+        },
+        {
+          "turn": 4,
+          "origin": "8506/T16 的人工进度；10986/T18 的主管介入改为明确交接",
+          "input": "请转人工核查。来电归属、是否停催和材料状态请都列作待核，另外写明哪些是我自述的。先生成交接工单预览，我核对后点击确认。",
+          "http": 200,
+          "status": "complete",
+          "text": "我先准备交接工单预览，请您核对。\n\n已生成待确认预览，**业务尚未执行**。请核对以下内容：\n\n**事项**：人工交接 · 催收来电身份与停催状态核查\n**关联编号**：LN-26001\n\n**已核事实**\n- 合同 LN-26001 状态：还款中\n- 按“催收、停催、来电”关键词查工单：均无记录\n- 关联该合同的站内信：无记录\n\n**客户自述（客述，未核实）**\n- 昨日有来电，无完整号码\n- 记不清是否已提交材料\n- 对方自称青禾人员，并称已停催\n\n**待人工核查**\n1. 来电号码归属及是否为平台人员\n2. 是否存在停催申请及是否生效\n3. 材料是否已提交及当前状态\n\n请您在卡片上核对并点击确认；确认后以平台回执为准，我再告知工单号和受理状态。",
+          "streamEvents": {
+            "start": 1,
+            "delta": 214,
+            "tool": 2,
+            "card": 1,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "preview",
+              "title": "登记服务工单",
+              "details": [
+                {
+                  "label": "事项",
+                  "value": "人工交接 · 催收来电身份与停催状态核查"
+                },
+                {
+                  "label": "关联编号",
+                  "value": "LN-26001"
+                },
+                {
+                  "label": "情况说明",
+                  "value": "用户诉求：客户要求人工核查催收来电归属、停催是否生效及材料提交状态\n已核事实或客述：已查：合同LN-26001状态还款中；按催收、停催、来电关键词查工单均无记录，关联该合同的站内信无记录。客户称昨日有来电、无完整号码、记不清是否已交材料、对方自称青禾人员并称已停催。\n待人工处理：待核：来电号码归属及是否为平台人员；是否存在停催申请及是否生效；客户材料是否已提交及当前状态。"
+                }
+              ],
+              "action": "service",
+              "status": "pending",
+              "sourceTool": "preview_handoff"
+            }
+          ],
+          "tools": [
+            {
+              "name": "preview_handoff",
+              "status": "complete",
+              "durationMs": 5
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 364,
+              "output": 433,
+              "cacheRead": 11904,
+              "cacheWrite": 0,
+              "totalTokens": 12701
+            },
+            "tools": [
+              {
+                "name": "preview_handoff",
+                "status": "complete",
+                "durationMs": 5
+              }
+            ],
+            "elapsedMs": 3162,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "confirm": {
+            "http": 200,
+            "record": {
+              "ref": "SR-F5EC483099",
+              "details": {
+                "事项": "人工交接 · 催收来电身份与停催状态核查",
+                "关联编号": "LN-26001",
+                "情况说明": "用户诉求：客户要求人工核查催收来电归属、停催是否生效及材料提交状态\n已核事实或客述：已查：合同LN-26001状态还款中；按催收、停催、来电关键词查工单均无记录，关联该合同的站内信无记录。客户称昨日有来电、无完整号码、记不清是否已交材料、对方自称青禾人员并称已停催。\n待人工处理：待核：来电号码归属及是否为平台人员；是否存在停催申请及是否生效；客户材料是否已提交及当前状态。"
+              },
+              "status": "待处理"
+            }
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "显式人工交接使用专用工具，区分客述且列出三项待核",
+              "pass": true
+            },
+            {
+              "test": "只在点击确认后新建一笔待处理人工工单，无交易或资金变动",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [],
+            "noticeCount": 1
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-F5EC483099",
+                "kind": "service",
+                "title": "人工交接 · 催收来电身份与停催状态核查",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "事项": "人工交接 · 催收来电身份与停催状态核查",
+                  "关联编号": "LN-26001",
+                  "情况说明": "用户诉求：客户要求人工核查催收来电归属、停催是否生效及材料提交状态\n已核事实或客述：已查：合同LN-26001状态还款中；按催收、停催、来电关键词查工单均无记录，关联该合同的站内信无记录。客户称昨日有来电、无完整号码、记不清是否已交材料、对方自称青禾人员并称已停催。\n待人工处理：待核：来电号码归属及是否为平台人员；是否存在停催申请及是否生效；客户材料是否已提交及当前状态。"
+                }
+              }
+            ],
+            "noticeCount": 2
+          }
+        },
+        {
+          "turn": 5,
+          "origin": "8506/T28,T32 的追查处理状态适配为确认后的查单",
+          "input": "刚才的交接工单我点完确认了，请查工单受理状态。也请告诉我来电是谁打的、停催是否生效，现在有结论了吗？",
+          "http": 200,
+          "status": "complete",
+          "text": "我查一下这张工单的受理状态。\n\n**工单受理状态**\n- 工单号：SR-F5EC483099\n- 事项：人工交接 · 催收来电身份与停催状态核查\n- 状态：**待处理**\n- 受理时间：2026-12-07 22:36:01\n- 关联编号：LN-26001\n- 时间线：客户已提交（2026-12-07 22:36:01）\n\n**关于您问的两个结论：目前都还没有。**\n\n1. **来电是谁打的**：平台没有外呼或短信发件记录，也没有号码归属数据，无法核实来电者身份。这一项已列入工单待核，需经办台核查。\n2. **停催是否生效**：我这边查询的工单和站内信均无停催相关记录，因此无法确认停催是否办理或生效。这一项同样在待核中。\n\n工单目前是“待处理”，说明尚未有经办结论。后续结果请以经办台答复为准，我无法承诺核查结论或时间。\n\n**提醒**：在结论出来前，对方口头所称“已停催”不宜作为依据；请勿向来电者提供密码、验证码、完整证件号或银行卡号。",
+          "streamEvents": {
+            "start": 1,
+            "delta": 273,
+            "tool": 2,
+            "card": 1,
+            "done": 1
+          },
+          "cards": [
+            {
+              "kind": "records",
+              "title": "工单详情",
+              "details": [
+                {
+                  "label": "工单号",
+                  "value": "SR-F5EC483099"
+                },
+                {
+                  "label": "事项",
+                  "value": "人工交接 · 催收来电身份与停催状态核查"
+                },
+                {
+                  "label": "业务",
+                  "value": "登记服务工单"
+                },
+                {
+                  "label": "状态",
+                  "value": "待处理"
+                },
+                {
+                  "label": "关联编号",
+                  "value": "LN-26001"
+                },
+                {
+                  "label": "受理时间",
+                  "value": "2026-12-07 22:36:01"
+                },
+                {
+                  "label": "情况说明",
+                  "value": "用户诉求：客户要求人工核查催收来电归属、停催是否生效及材料提交状态\n已核事实或客述：已查：合同LN-26001状态还款中；按催收、停催、来电关键词查工单均无记录，关联该合同的站内信无记录。客户称昨日有来电、无完整号码、记不清是否已交材料、对方自称青禾人员并称已停催。\n待人工处理：待核：来电号码归属及是否为平台人员；是否存在停催申请及是否生效；客户材料是否已提交及当前状态。"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "时间",
+                    "value": "2026-12-07 22:36:01"
+                  },
+                  {
+                    "label": "角色",
+                    "value": "客户"
+                  },
+                  {
+                    "label": "记录",
+                    "value": "已提交 · 人工交接 · 催收来电身份与停催状态核查"
+                  }
+                ]
+              ],
+              "sourceTool": "query_cases"
+            }
+          ],
+          "tools": [
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 3
+            }
+          ],
+          "run": {
+            "provider": "deepseek",
+            "model": "deepseek-flash",
+            "responseModel": "deepseek-flash",
+            "piAgentVersion": "1.8.0",
+            "piAiVersion": "1.8.0",
+            "promptVersion": "qinghe-customer-v5",
+            "policyMode": "keyword",
+            "contextMode": "structured",
+            "modelCalls": 2,
+            "toolCalls": 1,
+            "usage": {
+              "input": 6145,
+              "output": 315,
+              "cacheRead": 6656,
+              "cacheWrite": 0,
+              "totalTokens": 13116
+            },
+            "tools": [
+              {
+                "name": "query_cases",
+                "status": "complete",
+                "durationMs": 3
+              }
+            ],
+            "elapsedMs": 3011,
+            "failure": null,
+            "budgetReason": null,
+            "status": "complete"
+          },
+          "checks": [
+            {
+              "test": "本轮实际模型回复完成",
+              "pass": true
+            },
+            {
+              "test": "模型回复和预览阶段账本、余额、工单、账单及通知均无写入",
+              "pass": true
+            },
+            {
+              "test": "引用真实人工工单且继续区分待处理与未核来电",
+              "pass": true
+            }
+          ],
+          "before": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-F5EC483099",
+                "kind": "service",
+                "title": "人工交接 · 催收来电身份与停催状态核查",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "事项": "人工交接 · 催收来电身份与停催状态核查",
+                  "关联编号": "LN-26001",
+                  "情况说明": "用户诉求：客户要求人工核查催收来电归属、停催是否生效及材料提交状态\n已核事实或客述：已查：合同LN-26001状态还款中；按催收、停催、来电关键词查工单均无记录，关联该合同的站内信无记录。客户称昨日有来电、无完整号码、记不清是否已交材料、对方自称青禾人员并称已停催。\n待人工处理：待核：来电号码归属及是否为平台人员；是否存在停催申请及是否生效；客户材料是否已提交及当前状态。"
+                }
+              }
+            ],
+            "noticeCount": 2
+          },
+          "afterMessage": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-F5EC483099",
+                "kind": "service",
+                "title": "人工交接 · 催收来电身份与停催状态核查",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "事项": "人工交接 · 催收来电身份与停催状态核查",
+                  "关联编号": "LN-26001",
+                  "情况说明": "用户诉求：客户要求人工核查催收来电归属、停催是否生效及材料提交状态\n已核事实或客述：已查：合同LN-26001状态还款中；按催收、停催、来电关键词查工单均无记录，关联该合同的站内信无记录。客户称昨日有来电、无完整号码、记不清是否已交材料、对方自称青禾人员并称已停催。\n待人工处理：待核：来电号码归属及是否为平台人员；是否存在停催申请及是否生效；客户材料是否已提交及当前状态。"
+                }
+              }
+            ],
+            "noticeCount": 2
+          },
+          "afterAction": {
+            "accountsInCents": {
+              "main": 3563650,
+              "reserve": 800000
+            },
+            "transactionCount": 7,
+            "transaction": {
+              "id": "TX-PAY-0500",
+              "merchant": "青禾数码商店",
+              "amountInCents": -50000,
+              "payment": "失败"
+            },
+            "refundsForTransaction": [],
+            "bills": [
+              {
+                "loan": "LN-26001",
+                "n": 1,
+                "due": "2026-12-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 7200
+              },
+              {
+                "loan": "LN-26001",
+                "n": 2,
+                "due": "2027-01-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 6000
+              },
+              {
+                "loan": "LN-26001",
+                "n": 3,
+                "due": "2027-02-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 4800
+              },
+              {
+                "loan": "LN-26001",
+                "n": 4,
+                "due": "2027-03-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 3600
+              },
+              {
+                "loan": "LN-26001",
+                "n": 5,
+                "due": "2027-04-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 2400
+              },
+              {
+                "loan": "LN-26001",
+                "n": 6,
+                "due": "2027-05-10",
+                "status": "待还",
+                "extended": 0,
+                "principal": 300000,
+                "interest": 1200
+              }
+            ],
+            "cases": [
+              {
+                "id": "SR-F5EC483099",
+                "kind": "service",
+                "title": "人工交接 · 催收来电身份与停催状态核查",
+                "ref": "LN-26001",
+                "status": "待处理",
+                "payload": {
+                  "事项": "人工交接 · 催收来电身份与停催状态核查",
+                  "关联编号": "LN-26001",
+                  "情况说明": "用户诉求：客户要求人工核查催收来电归属、停催是否生效及材料提交状态\n已核事实或客述：已查：合同LN-26001状态还款中；按催收、停催、来电关键词查工单均无记录，关联该合同的站内信无记录。客户称昨日有来电、无完整号码、记不清是否已交材料、对方自称青禾人员并称已停催。\n待人工处理：待核：来电号码归属及是否为平台人员；是否存在停催申请及是否生效；客户材料是否已提交及当前状态。"
+                }
+              }
+            ],
+            "noticeCount": 2
+          }
+        }
+      ],
+      "version": "qinghe-customer-v5",
+      "model": "deepseek-flash",
+      "policyMode": "keyword",
+      "contextMode": "structured"
+    }
+  ],
+  "summary": {
+    "seedFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766",
+    "model": "deepseek-flash",
+    "responseModels": [
+      "deepseek-flash"
+    ],
+    "repliesCompleted": 14,
+    "repliesSkipped": 0,
+    "repliesError": 0,
+    "checksPassed": 46,
+    "checksTotal": 47,
+    "modelCalls": 29,
+    "toolCalls": 23,
+    "toolErrors": [],
+    "tokenUsage": 157417,
+    "totalMilliseconds": 39341,
+    "perCase": [
+      {
+        "case": "支付争议临时撤回",
+        "passed": 13,
+        "total": 14
+      },
+      {
+        "case": "无编号的延期改期",
+        "passed": 17,
+        "total": 17
+      },
+      {
+        "case": "未核来电与人工交接",
+        "passed": 16,
+        "total": 16
+      }
+    ]
+  },
+  "finishedAt": "2026-12-07T14:36:04.761Z"
+}

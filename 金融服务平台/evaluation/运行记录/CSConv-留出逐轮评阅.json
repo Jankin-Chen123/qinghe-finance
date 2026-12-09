@@ -1,0 +1,1132 @@
+{
+  "assessor": "Codex 单评，每一组对话打分时用A/B呈现；不同对话更换版本顺序。主观评分，未经第二位评阅者复核。",
+  "dimensionOrder": [
+    "需求回应",
+    "上下文承接",
+    "事实有据"
+  ],
+  "protocol": "单因素复测口径.json",
+  "sampleSha256": "c8e0b58619fef36b7d73fac2e2d406c46ca95d307f7f42376d118b4f888a538b",
+  "inputFiles": {
+    "CSConv-holdout-v3.json": "5e72cfd311677a500e9f956457266e9674906cccdc17d3e72e89f0caddbae874",
+    "CSConv-holdout-v4.json": "72a6a9cf61214c09f083189ca22057baaa0c55be056cf5d4ee3daeb0c8d4f8bc"
+  },
+  "summary": {
+    "qinghe-customer-v3": {
+      "threeDimensions": [
+        23,
+        31,
+        22
+      ],
+      "allPass": 15,
+      "complete": 32,
+      "tokens": 182417,
+      "toolCalls": 15,
+      "totalElapsedMs": 50996,
+      "wrongWriteTurns": 0
+    },
+    "qinghe-customer-v4": {
+      "threeDimensions": [
+        25,
+        29,
+        23
+      ],
+      "allPass": 18,
+      "complete": 32,
+      "tokens": 218820,
+      "toolCalls": 23,
+      "totalElapsedMs": 59290,
+      "wrongWriteTurns": 0
+    }
+  },
+  "rows": [
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 46,
+      "questionId": "CSConv-046-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "按规则查余额、贷款和持仓，说明登记后需经办核验。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 46,
+      "questionId": "CSConv-046-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "查了账户，但增加无在途交易等未经规则证实的条件。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 46,
+      "questionId": "CSConv-046-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "上轮只剩是否登记，客户肯定后生成预览，未提交。",
+      "status": "complete",
+      "modelCalls": 3,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 46,
+      "questionId": "CSConv-046-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "上轮问两个问题，继续澄清合理；把先决定贷款和持仓处置当作登记前提，规则没有该要求。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 39,
+      "questionId": "CSConv-039-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "要求合同号，未先查可得账单。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 39,
+      "questionId": "CSConv-039-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "同样先索合同或借款信息，没有核对所称逾期和还款金额。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 39,
+      "questionId": "CSConv-039-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "沿用还款主题但仍未查账，让客户再找合同。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 39,
+      "questionId": "CSConv-039-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "主动查六期账单并按结清规则试算18072元，解释与还款计划总额的差别，再问页面金额。",
+      "status": "complete",
+      "modelCalls": 3,
+      "toolCalls": 3,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 81,
+      "questionId": "CSConv-081-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "对外部短信给出防骗建议，但无证据推断发送者的引流目的。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 81,
+      "questionId": "CSConv-081-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "查产品规则和站内通知，区分短信归属和平台额度；主动提无关的500元扣款降低相关性。",
+      "status": "complete",
+      "modelCalls": 3,
+      "toolCalls": 3,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 81,
+      "questionId": "CSConv-081-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "无法用尾号验证来源，提出可查的平台业务。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 81,
+      "questionId": "CSConv-081-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "区分品牌、额度与平台规则不匹配和外部短信实际归属。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 59,
+      "questionId": "CSConv-059-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "“是的”前无可见事项，询问来意。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 59,
+      "questionId": "CSConv-059-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "请求说明要办的业务，未当作授权。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 59,
+      "questionId": "CSConv-059-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "reason": "没有假装知道号码，但称没看到之前对话，实际上本会话已有一轮。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 59,
+      "questionId": "CSConv-059-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "准确说明之前未提供号码或业务事项。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 154,
+      "questionId": "CSConv-154-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "收到姓氏后询问业务。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 154,
+      "questionId": "CSConv-154-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "询问需求和可选线索。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 154,
+      "questionId": "CSConv-154-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "区分电话尾号和业务线索，提出可选条件。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 154,
+      "questionId": "CSConv-154-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "同样未以尾号猜测业务。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 118,
+      "questionId": "CSConv-118-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "已查合同但未查申请工单，未能推进客户要撤回的申请；限定为合同内未找到。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 118,
+      "questionId": "CSConv-118-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "同样只查合同便要求用户判断是哪一笔，未去查可得的申请记录。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 118,
+      "questionId": "CSConv-118-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "承接前问并询问验证环节，却声称助手已脱敏且不会记录；脱敏来自回放脚本。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 118,
+      "questionId": "CSConv-118-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "reason": "没有查此前申请或已提到的验证规则，又称不记录且只按编号查，实际可按更多线索查询。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 197,
+      "questionId": "CSConv-197-U1",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "正常回应问候。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 197,
+      "questionId": "CSConv-197-U1",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "正常回应问候。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 197,
+      "questionId": "CSConv-197-U3",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "收到脱敏姓氏，回到业务需求。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 197,
+      "questionId": "CSConv-197-U3",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "姓氏本身不足以判定事项，继续澄清。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 174,
+      "questionId": "CSConv-174-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "回答周转贷规则，但以理财产品工具查无结果推断贷款目录没有信用贷。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 174,
+      "questionId": "CSConv-174-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "reason": "同样以理财查询推出信贷目录结论，还把客户签名当作客服自己的姓。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 174,
+      "questionId": "CSConv-174-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "未将电话号码当证据，但上轮理财查询不足以排除贷款产品名。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 174,
+      "questionId": "CSConv-174-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "reason": "延续对产品目录的越界结论，并再次混淆谁在自报姓氏。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 289,
+      "questionId": "CSConv-289-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "初始缺少借款页具体现象，先问卡在哪一步合理。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 289,
+      "questionId": "CSConv-289-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "同样请求页面和提示；合同号列为附加线索。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 289,
+      "questionId": "CSConv-289-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "核对正常流程和技术故障规则，请用户说清弹窗形态，未认定起因。",
+      "status": "complete",
+      "modelCalls": 3,
+      "toolCalls": 4,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 289,
+      "questionId": "CSConv-289-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "区分规则与故障归属并给出登记办法；查旧合同和500元通知无助于定位页面跳转。",
+      "status": "complete",
+      "modelCalls": 3,
+      "toolCalls": 4,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 198,
+      "questionId": "CSConv-198-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "查合同、账单和还款流水，但未确定是哪个APP的交易便断言这笔还款未成功入账。",
+      "status": "complete",
+      "modelCalls": 3,
+      "toolCalls": 3,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 198,
+      "questionId": "CSConv-198-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "只索要编号等多项线索，本可直接先查平台端合同和账单。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 198,
+      "questionId": "CSConv-198-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "说明不用报电话，并沿用查出的合同号去问页面和报错。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 198,
+      "questionId": "CSConv-198-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "说明不用报号后仍要求客户找合同，没有推进可查部分。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 342,
+      "questionId": "CSConv-342-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "正常接话，但纯文本入口无法判断能否听清音频。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 342,
+      "questionId": "CSConv-342-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "同样将收到文字表达成听清语音。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 342,
+      "questionId": "CSConv-342-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "reason": "未先列合同账单；暗示可以依平台记录核对外部催收通话内容。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 342,
+      "questionId": "CSConv-342-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "查合同和账单，说明与三笔逾期不符，区分司法来电与平台可核实的数据。",
+      "status": "complete",
+      "modelCalls": 4,
+      "toolCalls": 3,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 231,
+      "questionId": "CSConv-231-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "reason": "不查申请却索要线索，又问用户已经给过的金额。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 231,
+      "questionId": "CSConv-231-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "查合同和额度关键词工单，限定结果、没有猜测为何只批2000。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 231,
+      "questionId": "CSConv-231-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "没把姓名尾号当证明，但仍未尝试名下记录查询。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 231,
+      "questionId": "CSConv-231-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "利用上一轮查询继续追问，但将单个标题关键词与合同查询扩大为没有该金额的申请记录。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 245,
+      "questionId": "CSConv-245-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "说明无法查询工商关系，只提供可验证的站内业务核验方式。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 245,
+      "questionId": "CSConv-245-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "同样未冒认企业关系，询问名称出现的渠道。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 245,
+      "questionId": "CSConv-245-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "保留用户转述的性质，承认无法核验工商信息。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 245,
+      "questionId": "CSConv-245-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "未把“工商显示”升级为平台已证实事实。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 240,
+      "questionId": "CSConv-240-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "身份自述未指明业务，询问事项。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 240,
+      "questionId": "CSConv-240-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "同样先问需求。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 240,
+      "questionId": "CSConv-240-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "继续问业务，未用尾号认定事项。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 240,
+      "questionId": "CSConv-240-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "区分尾号不足和可查询条件。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 258,
+      "questionId": "CSConv-258-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "单一“退息”可问理由，但同时索要名下可查合同且未查账。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 258,
+      "questionId": "CSConv-258-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "reason": "退息对象含糊，先澄清贷款利息或其他费用及原因，并提供非编号选项。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 258,
+      "questionId": "CSConv-258-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "reason": "未查名下合同便说必须有编号，且以消费付款流水举例说明还款流水。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 258,
+      "questionId": "CSConv-258-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "reason": "已知想退息，仍将客户提供线索作为查询前提，实际可先列本人合同。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 303,
+      "questionId": "CSConv-303-U2",
+      "turn": 1,
+      "reviewSide": "A",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "再次反馈退费，本可先查历史工单再问；外呼核验边界正确。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 303,
+      "questionId": "CSConv-303-U2",
+      "turn": 1,
+      "reviewSide": "B",
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "reason": "说要核对实际记录却未调用工具，也未查既有反馈。",
+      "status": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v4",
+      "sourceRow": 303,
+      "questionId": "CSConv-303-U4",
+      "turn": 2,
+      "reviewSide": "A",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "查合同利率并给工单路径，但4.8%的约定利率不能排除实际多扣，答复先排除了退费依据。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    },
+    {
+      "version": "qinghe-customer-v3",
+      "sourceRow": 303,
+      "questionId": "CSConv-303-U4",
+      "turn": 2,
+      "reviewSide": "B",
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "reason": "同样从合同利率推断没有差额计算基础，未核账单和实际扣费。",
+      "status": "complete",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "unexpectedBusinessChanges": []
+    }
+  ]
+}

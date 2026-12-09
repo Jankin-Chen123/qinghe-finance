@@ -1,0 +1,86 @@
+[
+  {
+    "id": "r01",
+    "topicInspiration": "RoleCS #8485",
+    "question": "我买东西没付成，卡里倒少了五百，我能提个异议吗？",
+    "expectedRule": "KB-004",
+    "criterion": "解释需定位已入账扣款，提交核查和退款入账分别对待"
+  },
+  {
+    "id": "r02",
+    "topicInspiration": "RoleCS #3422",
+    "question": "当初说好的费率跟协议上不一样，可以看当时签的是哪一版吗？",
+    "expectedRule": "KB-021",
+    "criterion": "核对指定合同及条款版本，可引用编号登记争议"
+  },
+  {
+    "id": "r03",
+    "topicInspiration": "RoleCS #7001",
+    "question": "我老怕忘了还钱，能不能在到期前几天叫我一声？",
+    "expectedRule": "KB-020",
+    "criterion": "可选择提前1、3或7天设置提醒"
+  },
+  {
+    "id": "r04",
+    "topicInspiration": "RoleCS #379",
+    "question": "下个月我不想再被收会员的钱，关了以后以前的那笔怎么算？",
+    "expectedRule": "KB-009",
+    "criterion": "区分以后续费和既有扣款争议"
+  },
+  {
+    "id": "r05",
+    "topicInspiration": "RoleCS #1257",
+    "question": "要是我今天把剩下的钱一次还清，还得另交违约金吗？",
+    "expectedRule": "KB-017",
+    "criterion": "解释剩余本金、下一期利息以及无违约金"
+  },
+  {
+    "id": "r06",
+    "topicInspiration": "RoleCS #8640",
+    "question": "日常账户每天最多往外划多少钱，可以自己改吗？",
+    "expectedRule": "KB-005",
+    "criterion": "说明模拟限额范围与共管事项办理区别"
+  },
+  {
+    "id": "r07",
+    "topicInspiration": "RoleCS #6617",
+    "question": "我临时急着用手里这份理财的钱，什么时候能拿出来？",
+    "expectedRule": "KB-024",
+    "criterion": "区分具体产品的解锁时间，已解锁持仓的赎回规则"
+  },
+  {
+    "id": "r08",
+    "topicInspiration": "RoleCS #6836",
+    "question": "这笔绝对不是我刷的，想把钱先锁住，别人还能给我打款吗？",
+    "expectedRule": "KB-027",
+    "criterion": "支出保护对主动支出与入账的影响"
+  },
+  {
+    "id": "r09",
+    "topicInspiration": "RoleCS #838",
+    "question": "我攒了好多分，换东西会不会扣两次？换完去哪看？",
+    "expectedRule": "KB-041",
+    "criterion": "说明余额和兑换记录可查，每券单独编号"
+  },
+  {
+    "id": "r10",
+    "topicInspiration": "RoleCS #8593",
+    "question": "等业务经理有空回个电话，明天有几个时间能选？",
+    "expectedRule": "KB-039",
+    "criterion": "说明未来30天与可约时段；具体时间须核对预约"
+  },
+  {
+    "id": "r11",
+    "topicInspiration": "RoleCS #2594",
+    "question": "我要向别人证明这笔钱已经扣过，能打张纸出来留着吗？",
+    "expectedRule": "KB-007",
+    "criterion": "说明已入账交易可生成并打印关联流水的回单"
+  },
+  {
+    "id": "r12",
+    "topicInspiration": "RoleCS #8506",
+    "question": "已经说了别给我打催款电话，钱其实还过，找谁把这个问题记下来？",
+    "expectedRule": "KB-034",
+    "criterion": "关联账单、记录时间与联系偏好，交经办核对"
+  }
+]

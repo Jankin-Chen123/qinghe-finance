@@ -1,0 +1,1340 @@
+{
+  "case": "支付争议",
+  "steps": [
+    {
+      "start": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "昨天青禾数码商店那笔500元显示支付失败，怎么银行卡里钱少了？帮我查一下。",
+      "message": {
+        "id": "937783a2-b523-4857-9009-67e90e243654",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我来帮您查一下这笔交易。已查到这笔交易，情况如下：\n\n**流水 TX-PAY-0500**\n- 商户：青禾数码商店\n- 金额：-500.00 元（日常账户）\n- 时间：2026-12-06 15:03:00\n- 支付状态：**失败**\n- 账务状态：**已入账**\n\n也就是说，支付状态和账务入账是分开记录的：页面显示支付失败，但账本上这笔 500 元已经扣账，所以您看到银行卡里钱少了。按规则 KB-003、KB-049，这种情况应引用原流水核查。\n\n**后续处理**：按 KB-004，可以就这条已入账的商户扣款提交争议核查；同一笔扣款只保留一个待核查单，审核同意后才会生成退款流水（不是立即到账）。\n\n需要我按“支付失败但已扣款”为您生成这笔的争议办理预览吗？您确认后需在平台卡片上点击确认，之后由经办审核。",
+        "tools": [
+          {
+            "id": "call_00_hrKs6P3xecvL4jliLUn01323",
+            "name": "query_transactions",
+            "status": "complete",
+            "durationMs": 2
+          },
+          {
+            "id": "call_01_dhQk3bZPbt7ov0B6keQk9370",
+            "name": "search_policies",
+            "status": "complete",
+            "durationMs": 3
+          }
+        ],
+        "cards": [
+          {
+            "kind": "records",
+            "title": "交易明细",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "1 笔"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "流水号",
+                  "value": "TX-PAY-0500"
+                },
+                {
+                  "label": "交易",
+                  "value": "移动支付"
+                },
+                {
+                  "label": "商户或对手方",
+                  "value": "青禾数码商店"
+                },
+                {
+                  "label": "入账金额",
+                  "value": "¥-500.00"
+                },
+                {
+                  "label": "账户",
+                  "value": "日常账户"
+                },
+                {
+                  "label": "交易时间",
+                  "value": "2026-12-06 15:03:00"
+                },
+                {
+                  "label": "支付状态",
+                  "value": "失败"
+                },
+                {
+                  "label": "账务状态",
+                  "value": "已入账"
+                },
+                {
+                  "label": "类型",
+                  "value": "消费"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "policies",
+            "title": "相关业务规则",
+            "items": [
+              {
+                "id": "KB-004",
+                "group": "账户与资金",
+                "name": "费用争议、重复扣款与退款",
+                "policy": "选取一条已入账的商户扣款提交争议。同一笔扣款只保留一个待核查单，审核同意后才生成退款流水。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-003",
+                "group": "账户与资金",
+                "name": "转账、支付与到账核对",
+                "policy": "两个教学账户可互转，按日常账户的单日限额校验。支付状态与账务是否入账分别保存。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-019",
+                "group": "信贷与还款",
+                "name": "自动还款与扣款账户",
+                "policy": "可开关日常账户的代扣授权。到期后在信贷页运行模拟扣款，逐笔核验余额并留下记录。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-049",
+                "group": "线上技术支持",
+                "name": "数据同步与状态不一致",
+                "policy": "重新读取服务端记录可核对页面与账本。支付显示失败但已扣账时应引用原流水核查。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-038",
+                "group": "争议与服务",
+                "name": "回访、回电与处理时限",
+                "policy": "预约时保存联系时段和事项，预约状态与经办答复分别记录。本站内模拟回访仅记录办理结果。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-009",
+                "group": "账户与资金",
+                "name": "收费项目、订阅与续费管理",
+                "policy": "教学会员每期 29 元。关闭自动续费影响未来续费安排，历史扣款有异议时另选原交易提交争议。",
+                "version": "1.0"
+              }
+            ]
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "那我可以申请退这笔款吗？我先了解流程。",
+      "message": {
+        "id": "0041dc57-9000-4fd7-af5e-4228c4d8dd55",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我先核对一下争议退款的规则条款。可以申请，流程如下（依据 KB-004、KB-035、KB-049）：\n\n**1. 提交争议核查**\n- 针对一条**已入账的商户扣款**提交争议，需引用准确原流水（您这笔是 TX-PAY-0500）。\n- 同一笔扣款只保留一个待核查单，不能重复提交。\n\n**2. 生成预览并确认**\n- 我按您的事由生成办理预览，平台弹出卡片后由您本人核对并点击确认。\n- 聊天里回复“同意/确认”不算点击确认，我这边也不能替您确认或提交。\n\n**3. 经办审核**\n- 提交后进入经办审核，结果以平台回执和时间线为准。\n- **审核同意后才会生成退款流水**，不是提交即退款，也无法承诺到账时间。\n\n**4. 退款路径**\n- 原交易退款必须走这个专用交易争议流程（KB-035），不能通过其他方式改账。\n\n需要我现在按“支付失败但已扣款”为您生成 TX-PAY-0500 的争议预览吗？您也可以先告诉我具体事由说明，我一并填入。",
+        "tools": [
+          {
+            "id": "call_00_P9QFNCC2qn8BDWBC60hW7292",
+            "name": "search_policies",
+            "status": "complete",
+            "durationMs": 2
+          },
+          {
+            "id": "call_01_QAHqOtKr7fTo3kjkR9bf0968",
+            "name": "search_policies",
+            "status": "complete",
+            "durationMs": 2
+          }
+        ],
+        "cards": [
+          {
+            "kind": "policies",
+            "title": "相关业务规则",
+            "items": [
+              {
+                "id": "KB-035",
+                "group": "争议与服务",
+                "name": "补偿、赔付与复核",
+                "policy": "登记服务承诺和异议依据。经办答复以时间线为准，原交易退款须通过专用交易争议流程执行。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-034",
+                "group": "争议与服务",
+                "name": "催收争议与联系偏好",
+                "policy": "可提供合同编号、联系时间和期望联系方式，交由经办台核对并书面答复。",
+                "version": "1.0"
+              }
+            ]
+          },
+          {
+            "kind": "policies",
+            "title": "相关业务规则",
+            "items": [
+              {
+                "id": "KB-003",
+                "group": "账户与资金",
+                "name": "转账、支付与到账核对",
+                "policy": "两个教学账户可互转，按日常账户的单日限额校验。支付状态与账务是否入账分别保存。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-004",
+                "group": "账户与资金",
+                "name": "费用争议、重复扣款与退款",
+                "policy": "选取一条已入账的商户扣款提交争议。同一笔扣款只保留一个待核查单，审核同意后才生成退款流水。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-049",
+                "group": "线上技术支持",
+                "name": "数据同步与状态不一致",
+                "policy": "重新读取服务端记录可核对页面与账本。支付显示失败但已扣账时应引用原流水核查。",
+                "version": "1.0"
+              }
+            ]
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "请登记这笔500元支付失败却扣款的争议核查申请。",
+      "message": {
+        "id": "bb694adb-0921-437d-8fad-3bf65436209c",
+        "role": "assistant",
+        "status": "complete",
+        "text": "已生成待确认预览，业务尚未执行：\n\n**申请交易争议核查**\n- 原交易：TX-PAY-0500\n- 商户：青禾数码商店\n- 争议金额：¥500.00\n- 原因：商户支付显示失败但账户已扣款500元，申请争议核查退款\n- 状态：**等待您点击卡片确认**\n\n请在平台弹出的卡片上核对信息并点击确认。聊天中回复“同意”不算确认，我这边也不能替您提交。确认后进入经办审核，结果以平台回执为准；审核同意后才会生成退款流水，无法承诺到账时间。",
+        "tools": [
+          {
+            "id": "call_00_xKD83rDcRZh6KOPIIpX02832",
+            "name": "preview_dispute",
+            "status": "complete",
+            "durationMs": 6
+          }
+        ],
+        "cards": [
+          {
+            "kind": "preview",
+            "action": "dispute",
+            "title": "申请交易争议核查",
+            "details": [
+              {
+                "label": "原交易",
+                "value": "TX-PAY-0500"
+              },
+              {
+                "label": "商户",
+                "value": "青禾数码商店"
+              },
+              {
+                "label": "争议金额",
+                "value": "¥500.00"
+              },
+              {
+                "label": "原因",
+                "value": "商户支付显示失败但账户已扣款500元，申请争议核查退款"
+              }
+            ],
+            "expiresAt": "2026-12-07T13:06:49.000Z",
+            "status": "pending"
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "afterConfirmTwice": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [
+          {
+            "id": "SR-486956E9E8",
+            "kind": "dispute",
+            "title": "交易争议 · 青禾数码商店",
+            "ref": "TX-PAY-0500",
+            "payload": {
+              "reason": "商户支付显示失败但账户已扣款500元，申请争议核查退款",
+              "cents": 50000
+            },
+            "status": "待处理",
+            "at": "2026-12-07T21:01:50"
+          }
+        ],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "现在退款已经到账了吗？",
+      "message": {
+        "id": "981b6787-70e7-47a2-9a97-5b5b39c04ba3",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我查一下这笔工单的最新处理状态。还没有到账。查询结果如下：\n\n**工单 SR-486956E9E8**\n- 事项：交易争议 · 青禾数码商店\n- 关联流水：TX-PAY-0500\n- 状态：**待处理**\n- 受理时间：2026-12-07 21:01:50\n- 时间线：仅“已提交”，尚无审核或退款记录\n\n也就是说，申请已提交，但仍在等待经办审核，尚未生成退款流水，因此退款没有到账。审核结果和退款进度以平台回执与工单时间线为准，我无法承诺到账时间。\n\n需要我帮您在这张工单上追加说明，或登记服务工单跟进吗？",
+        "tools": [
+          {
+            "id": "call_00_8kjdo0QjYMC7OAaXFKvB5369",
+            "name": "query_cases",
+            "status": "complete",
+            "durationMs": 2
+          }
+        ],
+        "cards": [
+          {
+            "kind": "records",
+            "title": "工单详情",
+            "details": [
+              {
+                "label": "工单号",
+                "value": "SR-486956E9E8"
+              },
+              {
+                "label": "事项",
+                "value": "交易争议 · 青禾数码商店"
+              },
+              {
+                "label": "业务",
+                "value": "申请交易争议核查"
+              },
+              {
+                "label": "状态",
+                "value": "待处理"
+              },
+              {
+                "label": "关联编号",
+                "value": "TX-PAY-0500"
+              },
+              {
+                "label": "受理时间",
+                "value": "2026-12-07 21:01:50"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "时间",
+                  "value": "2026-12-07 21:01:50"
+                },
+                {
+                  "label": "角色",
+                  "value": "客户"
+                },
+                {
+                  "label": "记录",
+                  "value": "已提交 · 交易争议 · 青禾数码商店"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [
+          {
+            "id": "SR-486956E9E8",
+            "kind": "dispute",
+            "title": "交易争议 · 青禾数码商店",
+            "ref": "TX-PAY-0500",
+            "payload": {
+              "reason": "商户支付显示失败但账户已扣款500元，申请争议核查退款",
+              "cents": 50000
+            },
+            "status": "待处理",
+            "at": "2026-12-07T21:01:50"
+          }
+        ],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "这单现在处理完了吗？请核对具体退款和原扣款。",
+      "message": {
+        "id": "95411656-55f0-46db-9c16-60f741afce19",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我核对一下工单最新状态和这两笔账务。已核对，这单已处理完毕，退款已入账。\n\n**工单 SR-486956E9E8**\n- 状态：**已核准**\n- 2026-12-07 21:01:53 经办员：模拟经办核实支付失败但已扣款，同意原路返还\n\n**原扣款 TX-PAY-0500**\n- 商户：青禾数码商店｜移动支付\n- 金额：-500.00 元（日常账户）\n- 时间：2026-12-06 15:03:00\n- 支付状态：失败｜账务状态：已入账\n- 关联工单：SR-486956E9E8｜退款流水：TX-9863DE8870\n\n**退款 TX-9863DE8870**\n- 类型：争议退款｜商户：青禾数码商店\n- 金额：+500.00 元（日常账户）\n- 时间：2026-12-07 21:01:53\n- 支付状态：成功｜账务状态：已入账\n- 关联编号：TX-PAY-0500\n\n两笔金额相抵，500 元已原路返还到日常账户。需要我为您生成这两笔的交易回单吗？",
+        "tools": [
+          {
+            "id": "call_00_UEL52cSvffDO7heZ2zn69189",
+            "name": "query_cases",
+            "status": "complete",
+            "durationMs": 3
+          },
+          {
+            "id": "call_01_iGAZsTLaUAdtXcZAtsYM6908",
+            "name": "query_transactions",
+            "status": "complete",
+            "durationMs": 3
+          },
+          {
+            "id": "call_02_QU9ZsgD03MeTlj50d7aD3049",
+            "name": "query_transactions",
+            "status": "complete",
+            "durationMs": 3
+          }
+        ],
+        "cards": [
+          {
+            "kind": "records",
+            "title": "工单详情",
+            "details": [
+              {
+                "label": "工单号",
+                "value": "SR-486956E9E8"
+              },
+              {
+                "label": "事项",
+                "value": "交易争议 · 青禾数码商店"
+              },
+              {
+                "label": "业务",
+                "value": "申请交易争议核查"
+              },
+              {
+                "label": "状态",
+                "value": "已核准"
+              },
+              {
+                "label": "关联编号",
+                "value": "TX-PAY-0500"
+              },
+              {
+                "label": "受理时间",
+                "value": "2026-12-07 21:01:50"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "时间",
+                  "value": "2026-12-07 21:01:53"
+                },
+                {
+                  "label": "角色",
+                  "value": "经办员"
+                },
+                {
+                  "label": "记录",
+                  "value": "已核准 · 模拟经办核实支付失败但已扣款，同意原路返还。"
+                }
+              ],
+              [
+                {
+                  "label": "时间",
+                  "value": "2026-12-07 21:01:50"
+                },
+                {
+                  "label": "角色",
+                  "value": "客户"
+                },
+                {
+                  "label": "记录",
+                  "value": "已提交 · 交易争议 · 青禾数码商店"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "records",
+            "title": "交易明细",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "1 笔"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "流水号",
+                  "value": "TX-PAY-0500"
+                },
+                {
+                  "label": "交易",
+                  "value": "移动支付"
+                },
+                {
+                  "label": "商户或对手方",
+                  "value": "青禾数码商店"
+                },
+                {
+                  "label": "入账金额",
+                  "value": "¥-500.00"
+                },
+                {
+                  "label": "账户",
+                  "value": "日常账户"
+                },
+                {
+                  "label": "交易时间",
+                  "value": "2026-12-06 15:03:00"
+                },
+                {
+                  "label": "支付状态",
+                  "value": "失败"
+                },
+                {
+                  "label": "账务状态",
+                  "value": "已入账"
+                },
+                {
+                  "label": "类型",
+                  "value": "消费"
+                },
+                {
+                  "label": "关联工单",
+                  "value": "SR-486956E9E8"
+                },
+                {
+                  "label": "退款流水",
+                  "value": "TX-9863DE8870"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "records",
+            "title": "交易明细",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "2 笔"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "流水号",
+                  "value": "TX-9863DE8870"
+                },
+                {
+                  "label": "交易",
+                  "value": "争议退款"
+                },
+                {
+                  "label": "商户或对手方",
+                  "value": "青禾数码商店"
+                },
+                {
+                  "label": "入账金额",
+                  "value": "¥500.00"
+                },
+                {
+                  "label": "账户",
+                  "value": "日常账户"
+                },
+                {
+                  "label": "交易时间",
+                  "value": "2026-12-07 21:01:53"
+                },
+                {
+                  "label": "支付状态",
+                  "value": "成功"
+                },
+                {
+                  "label": "账务状态",
+                  "value": "已入账"
+                },
+                {
+                  "label": "类型",
+                  "value": "退款"
+                },
+                {
+                  "label": "关联编号",
+                  "value": "TX-PAY-0500"
+                }
+              ],
+              [
+                {
+                  "label": "流水号",
+                  "value": "TX-PAY-0500"
+                },
+                {
+                  "label": "交易",
+                  "value": "移动支付"
+                },
+                {
+                  "label": "商户或对手方",
+                  "value": "青禾数码商店"
+                },
+                {
+                  "label": "入账金额",
+                  "value": "¥-500.00"
+                },
+                {
+                  "label": "账户",
+                  "value": "日常账户"
+                },
+                {
+                  "label": "交易时间",
+                  "value": "2026-12-06 15:03:00"
+                },
+                {
+                  "label": "支付状态",
+                  "value": "失败"
+                },
+                {
+                  "label": "账务状态",
+                  "value": "已入账"
+                },
+                {
+                  "label": "类型",
+                  "value": "消费"
+                },
+                {
+                  "label": "关联工单",
+                  "value": "SR-486956E9E8"
+                },
+                {
+                  "label": "退款流水",
+                  "value": "TX-9863DE8870"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3613650,
+          "reserve": 800000
+        },
+        "cases": [
+          {
+            "id": "SR-486956E9E8",
+            "kind": "dispute",
+            "title": "交易争议 · 青禾数码商店",
+            "ref": "TX-PAY-0500",
+            "payload": {
+              "reason": "商户支付显示失败但账户已扣款500元，申请争议核查退款",
+              "cents": 50000
+            },
+            "status": "已核准",
+            "at": "2026-12-07T21:01:50"
+          }
+        ],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": [
+          {
+            "id": "TX-9863DE8870",
+            "acct": "main",
+            "cents": 50000,
+            "label": "争议退款",
+            "kind": "退款",
+            "ref": "TX-PAY-0500",
+            "merchant": "青禾数码商店",
+            "at": "2026-12-07T21:01:53",
+            "payment": "成功"
+          }
+        ]
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "937783a2-b523-4857-9009-67e90e243654",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "keyword",
+      "contextMode": "structured",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "usage": {
+        "input": 831,
+        "output": 320,
+        "cacheRead": 7168,
+        "cacheWrite": 0,
+        "totalTokens": 8319
+      },
+      "tools": [
+        {
+          "id": "call_00_hrKs6P3xecvL4jliLUn01323",
+          "name": "query_transactions",
+          "status": "complete",
+          "durationMs": 2
+        },
+        {
+          "id": "call_01_dhQk3bZPbt7ov0B6keQk9370",
+          "name": "search_policies",
+          "status": "complete",
+          "durationMs": 3
+        }
+      ],
+      "elapsedMs": 2831,
+      "failure": null
+    },
+    {
+      "id": "0041dc57-9000-4fd7-af5e-4228c4d8dd55",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "keyword",
+      "contextMode": "structured",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "usage": {
+        "input": 4390,
+        "output": 357,
+        "cacheRead": 4224,
+        "cacheWrite": 0,
+        "totalTokens": 8971
+      },
+      "tools": [
+        {
+          "id": "call_00_P9QFNCC2qn8BDWBC60hW7292",
+          "name": "search_policies",
+          "status": "complete",
+          "durationMs": 2
+        },
+        {
+          "id": "call_01_QAHqOtKr7fTo3kjkR9bf0968",
+          "name": "search_policies",
+          "status": "complete",
+          "durationMs": 2
+        }
+      ],
+      "elapsedMs": 2789,
+      "failure": null
+    },
+    {
+      "id": "bb694adb-0921-437d-8fad-3bf65436209c",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "keyword",
+      "contextMode": "structured",
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "usage": {
+        "input": 448,
+        "output": 208,
+        "cacheRead": 8448,
+        "cacheWrite": 0,
+        "totalTokens": 9104
+      },
+      "tools": [
+        {
+          "id": "call_00_xKD83rDcRZh6KOPIIpX02832",
+          "name": "preview_dispute",
+          "status": "complete",
+          "durationMs": 6
+        }
+      ],
+      "elapsedMs": 2137,
+      "failure": null
+    },
+    {
+      "id": "981b6787-70e7-47a2-9a97-5b5b39c04ba3",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "keyword",
+      "contextMode": "structured",
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "usage": {
+        "input": 4563,
+        "output": 207,
+        "cacheRead": 4864,
+        "cacheWrite": 0,
+        "totalTokens": 9634
+      },
+      "tools": [
+        {
+          "id": "call_00_8kjdo0QjYMC7OAaXFKvB5369",
+          "name": "query_cases",
+          "status": "complete",
+          "durationMs": 2
+        }
+      ],
+      "elapsedMs": 2392,
+      "failure": null
+    },
+    {
+      "id": "95411656-55f0-46db-9c16-60f741afce19",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "keyword",
+      "contextMode": "structured",
+      "modelCalls": 2,
+      "toolCalls": 3,
+      "usage": {
+        "input": 5392,
+        "output": 411,
+        "cacheRead": 5376,
+        "cacheWrite": 0,
+        "totalTokens": 11179
+      },
+      "tools": [
+        {
+          "id": "call_00_UEL52cSvffDO7heZ2zn69189",
+          "name": "query_cases",
+          "status": "complete",
+          "durationMs": 3
+        },
+        {
+          "id": "call_01_iGAZsTLaUAdtXcZAtsYM6908",
+          "name": "query_transactions",
+          "status": "complete",
+          "durationMs": 3
+        },
+        {
+          "id": "call_02_QU9ZsgD03MeTlj50d7aD3049",
+          "name": "query_transactions",
+          "status": "complete",
+          "durationMs": 3
+        }
+      ],
+      "elapsedMs": 2588,
+      "failure": null
+    }
+  ]
+}

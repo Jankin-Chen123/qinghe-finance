@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#123f39" />
+    <link rel="icon" href="data:," />
+    <title>青禾金融 · 服务工作台</title>
+    <link rel="stylesheet" href="/static/platform.css" />
+    <link rel="stylesheet" href="/static/chat.css" />
+    <script src="/static/platform.js" defer></script>
+    <script src="/static/forms.js" defer></script>
+    <script src="/static/markdown-it.js" defer></script>
+    <script src="/static/chat.js" defer></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside id="side">
+        <a href="#home" class="brand"
+          ><i class="brandmark"></i
+          ><span>青禾金融<small>QINGHE FINANCE</small></span></a
+        >
+        <div class="navcap"></div>
+        <nav id="nav"></nav>
+        <div class="footbrand"><span class="dot"></span> 本地教学环境</div>
+      </aside>
+      <div class="workspace">
+        <header>
+          <button class="mobile" aria-label="打开导航" id="menu">☰</button>
+          <div class="crumb">
+            个人金融 <span>/</span> <b id="crumb">总览</b>
+          </div>
+          <div class="headtools">
+            <button id="searchBtn" title="检索场景与平台规则">
+              ⌕ <span>搜索服务</span></button
+            ><button id="noticeBtn">站内信 <b id="noticeCount">0</b></button
+            ><i class="avatar">林</i>
+          </div>
+        </header>
+        <main id="main" aria-live="polite">正在读取教学账户…</main>
+      </div>
+    </div>
+    <dialog id="modal">
+      <div class="dialoghead">
+        <strong id="dialogTitle"></strong
+        ><button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false">
+      <span class="chat-glyph" aria-hidden="true"></span> AI 客服
+    </button>
+    <dialog id="chatPanel" aria-labelledby="chatTitle">
+      <section class="chat-shell">
+        <div class="chat-header">
+          <span class="chat-mark" aria-hidden="true"><span class="chat-glyph"></span></span>
+          <div class="chat-heading">
+            <h2 id="chatTitle">青禾 AI 客服</h2>
+            <span id="chatServiceStatus">正在连接</span>
+          </div>
+          <button class="chat-close" id="chatClose" type="button" aria-label="关闭客服" autofocus>×</button>
+        </div>
+        <div class="chat-toolbar">
+          <button id="chatHistory" type="button" aria-controls="chatHistoryPane" aria-expanded="false">历史对话</button>
+          <span id="chatConversationTitle">新对话</span>
+          <button id="chatNew" type="button">＋ 新建对话</button>
+        </div>
+        <section class="chat-history" id="chatHistoryPane" aria-label="历史对话" hidden></section>
+        <div class="chat-transcript" id="chatTranscript" role="region" aria-label="对话内容" tabindex="0"></div>
+        <div class="chat-status" id="chatAnnouncement" role="status" aria-atomic="true"></div>
+        <div class="chat-error" id="chatError" role="alert" hidden>
+          <span id="chatErrorText"></span>
+          <button id="chatReconnect" type="button" hidden>重新连接</button>
+        </div>
+        <form class="chat-compose" id="chatComposer">
+          <label class="chat-status" for="chatInput">发送给青禾 AI 客服的消息</label>
+          <textarea id="chatInput" rows="2" maxlength="2500" enterkeyhint="send" placeholder="说说你需要办理或查询的事项…" aria-describedby="chatHint"></textarea>
+          <div class="chat-compose-bar">
+            <small id="chatHint">Enter 发送 · Shift + Enter 换行</small>
+            <button id="chatStop" class="chat-button chat-button-muted" type="button" hidden><span aria-hidden="true">■</span> 停止</button>
+            <button id="chatSend" class="chat-button" type="submit" disabled>发送 <span class="chat-arrow" aria-hidden="true">↑</span></button>
+          </div>
+        </form>
+      </section>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <noscript>请启用 JavaScript 以办理业务。</noscript>
+  </body>
+</html>

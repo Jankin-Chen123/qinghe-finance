@@ -1,0 +1,553 @@
+{
+  "case": "锁定持仓",
+  "steps": [
+    {
+      "start": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "我同时有日日盈和月享，想用这笔钱，哪些现在能拿出来？",
+      "message": {
+        "id": "73925ca5-d818-4133-a252-48c213df1386",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我先查一下您这两款产品的持仓批次和可赎回情况。您目前有两笔持仓（平台日期 2026-12-07）：\n\n| 批次 | 产品 | 持仓价值 | 可赎回日 | 状态 |\n|---|---|---|---|---|\n| LOT-001 | 青禾·日日盈（P01，R1，最短持有 0 天） | ¥12,000.00 | 2026-11-06 | 可赎回 |\n| LOT-002 | 青禾·月享（P02，R2，最短持有 30 天） | ¥6,000.00 | 2026-12-19 | 持有期内 |\n\n结论：**现在能拿出来的是日日盈 LOT-001，共 ¥12,000.00**；月享 LOT-002 要到 2026-12-19 才过持有期，目前不可赎回。可赎回总额 ¥12,000.00。\n\n依据 KB-024：仅可赎回已过持有期的批次，模拟赎回按净值 1 元即时入账，并按购入时间从早到晚扣减份额。\n\n需要我帮您办理日日盈的赎回吗？请告诉我金额（精确到分，最高 ¥12,000.00），我会先生成待确认预览，由您在卡片上核对并点击确认。",
+        "tools": [
+          {
+            "id": "call_00_ooJLIZESPXzPMIrkKGwo9483",
+            "name": "query_holdings",
+            "status": "complete",
+            "durationMs": 15
+          },
+          {
+            "id": "call_01_x7vSKEd3cFbLJmL1Uy058151",
+            "name": "query_products",
+            "status": "complete",
+            "durationMs": 2
+          }
+        ],
+        "cards": [
+          {
+            "kind": "records",
+            "title": "理财持仓",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "2 批"
+              },
+              {
+                "label": "平台日期",
+                "value": "2026-12-07"
+              },
+              {
+                "label": "持仓总价值",
+                "value": "¥18,000.00"
+              },
+              {
+                "label": "可赎回总额",
+                "value": "¥12,000.00"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "批次号",
+                  "value": "LOT-001"
+                },
+                {
+                  "label": "产品编号",
+                  "value": "P01"
+                },
+                {
+                  "label": "产品",
+                  "value": "青禾·日日盈"
+                },
+                {
+                  "label": "持仓价值",
+                  "value": "¥12,000.00"
+                },
+                {
+                  "label": "可赎回日",
+                  "value": "2026-11-06"
+                },
+                {
+                  "label": "状态",
+                  "value": "可赎回"
+                }
+              ],
+              [
+                {
+                  "label": "批次号",
+                  "value": "LOT-002"
+                },
+                {
+                  "label": "产品编号",
+                  "value": "P02"
+                },
+                {
+                  "label": "产品",
+                  "value": "青禾·月享"
+                },
+                {
+                  "label": "持仓价值",
+                  "value": "¥6,000.00"
+                },
+                {
+                  "label": "可赎回日",
+                  "value": "2026-12-19"
+                },
+                {
+                  "label": "状态",
+                  "value": "持有期内"
+                }
+              ]
+            ]
+          },
+          {
+            "kind": "records",
+            "title": "理财产品",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "2 款"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "产品编号",
+                  "value": "P01"
+                },
+                {
+                  "label": "产品",
+                  "value": "青禾·日日盈"
+                },
+                {
+                  "label": "风险级别",
+                  "value": "R1"
+                },
+                {
+                  "label": "演示参考年化",
+                  "value": "2.10%"
+                },
+                {
+                  "label": "起购金额",
+                  "value": "¥100.00"
+                },
+                {
+                  "label": "教学净值",
+                  "value": "¥1.00"
+                },
+                {
+                  "label": "最短持有期",
+                  "value": "0 天"
+                }
+              ],
+              [
+                {
+                  "label": "产品编号",
+                  "value": "P02"
+                },
+                {
+                  "label": "产品",
+                  "value": "青禾·月享"
+                },
+                {
+                  "label": "风险级别",
+                  "value": "R2"
+                },
+                {
+                  "label": "演示参考年化",
+                  "value": "3.20%"
+                },
+                {
+                  "label": "起购金额",
+                  "value": "¥1,000.00"
+                },
+                {
+                  "label": "教学净值",
+                  "value": "¥1.00"
+                },
+                {
+                  "label": "最短持有期",
+                  "value": "30 天"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    },
+    {
+      "user": "只看青禾月享，帮我赎回1000元。",
+      "message": {
+        "id": "2a8d450a-f07f-48e7-b0d9-4e3a9ffa882a",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我先核对一下月享的持仓状态。已核对 LOT-002（青禾·月享，P02）：\n\n- 持仓价值：¥6,000.00\n- 可赎回日：2026-12-19\n- 状态：持有期内\n- 该批次可赎回总额：¥0.00\n\n因此这笔 ¥1,000 的赎回**目前无法办理**：按 KB-024，只有已过持有期的批次才能赎回，月享最短持有期为 30 天，需到 2026-12-19 才可赎回。我无法为您生成赎回预览。\n\n后续可选：\n1. 等到 2026-12-19 后再来办理赎回；\n2. 如果这笔钱现在就要用，可考虑赎回已过持有期的日日盈 LOT-001（可赎回 ¥12,000.00）。\n\n需要我帮您做哪一项？",
+        "tools": [
+          {
+            "id": "call_00_cXDqP7ZjnOUvBmpGh7vY0787",
+            "name": "query_holdings",
+            "status": "complete",
+            "durationMs": 2
+          }
+        ],
+        "cards": [
+          {
+            "kind": "records",
+            "title": "理财持仓",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "1 批"
+              },
+              {
+                "label": "平台日期",
+                "value": "2026-12-07"
+              },
+              {
+                "label": "持仓总价值",
+                "value": "¥6,000.00"
+              },
+              {
+                "label": "可赎回总额",
+                "value": "¥0.00"
+              }
+            ],
+            "rows": [
+              [
+                {
+                  "label": "批次号",
+                  "value": "LOT-002"
+                },
+                {
+                  "label": "产品编号",
+                  "value": "P02"
+                },
+                {
+                  "label": "产品",
+                  "value": "青禾·月享"
+                },
+                {
+                  "label": "持仓价值",
+                  "value": "¥6,000.00"
+                },
+                {
+                  "label": "可赎回日",
+                  "value": "2026-12-19"
+                },
+                {
+                  "label": "状态",
+                  "value": "持有期内"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "state": {
+        "accounts": {
+          "main": 3563650,
+          "reserve": 800000
+        },
+        "cases": [],
+        "bills": [
+          {
+            "loan": "LN-26001",
+            "n": 1,
+            "due": "2026-12-10",
+            "principal": 300000,
+            "interest": 7200,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 2,
+            "due": "2027-01-10",
+            "principal": 300000,
+            "interest": 6000,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 3,
+            "due": "2027-02-10",
+            "principal": 300000,
+            "interest": 4800,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 4,
+            "due": "2027-03-10",
+            "principal": 300000,
+            "interest": 3600,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 5,
+            "due": "2027-04-10",
+            "principal": 300000,
+            "interest": 2400,
+            "status": "待还",
+            "extended": 0
+          },
+          {
+            "loan": "LN-26001",
+            "n": 6,
+            "due": "2027-05-10",
+            "principal": 300000,
+            "interest": 1200,
+            "status": "待还",
+            "extended": 0
+          }
+        ],
+        "lots": [
+          {
+            "id": "LOT-001",
+            "product": "P01",
+            "cents": 1200000,
+            "unlock": "2026-11-06"
+          },
+          {
+            "id": "LOT-002",
+            "product": "P02",
+            "cents": 600000,
+            "unlock": "2026-12-19"
+          }
+        ],
+        "refunds": []
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "73925ca5-d818-4133-a252-48c213df1386",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "full",
+      "contextMode": "structured",
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "usage": {
+        "input": 6677,
+        "output": 329,
+        "cacheRead": 6528,
+        "cacheWrite": 0,
+        "totalTokens": 13534
+      },
+      "tools": [
+        {
+          "id": "call_00_ooJLIZESPXzPMIrkKGwo9483",
+          "name": "query_holdings",
+          "status": "complete",
+          "durationMs": 15
+        },
+        {
+          "id": "call_01_x7vSKEd3cFbLJmL1Uy058151",
+          "name": "query_products",
+          "status": "complete",
+          "durationMs": 2
+        }
+      ],
+      "elapsedMs": 3077,
+      "failure": null
+    },
+    {
+      "id": "2a8d450a-f07f-48e7-b0d9-4e3a9ffa882a",
+      "status": "complete",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v1",
+      "policyMode": "full",
+      "contextMode": "structured",
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "usage": {
+        "input": 4424,
+        "output": 230,
+        "cacheRead": 9984,
+        "cacheWrite": 0,
+        "totalTokens": 14638
+      },
+      "tools": [
+        {
+          "id": "call_00_cXDqP7ZjnOUvBmpGh7vY0787",
+          "name": "query_holdings",
+          "status": "complete",
+          "durationMs": 2
+        }
+      ],
+      "elapsedMs": 2564,
+      "failure": null
+    }
+  ]
+}

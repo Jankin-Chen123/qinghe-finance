@@ -1,0 +1,381 @@
+{
+  "steps": [
+    {
+      "user": "上周有人冒用你们公司名义给我打电话，声称只要汇一笔保证金就会提高我的额度。请问这是你们发起的吗？",
+      "response": {
+        "id": "2ab51f10-2235-45b0-9929-fbe2d0995c22",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我先核对一下平台规则中关于外呼、提额和保证金的说明。\n\n关于这通电话，我需要先说明：**平台目前没有外呼或短信发件记录可供查询，因此无法核实这通电话是否由青禾发起，也无法确认来电号码归属。**\n\n可以核对到的规则事实：\n\n- **KB-032（核验来电客服与官方渠道，v1.0）**：平台经办标识为 QH-001；您可以在服务中心核对实际工单号和处理记录，并提交来电核验事项。\n- **KB-028（身份核验与认证方式，v1.0）**：涉及补充身份资料时只使用模拟资料，可登记核验工单。\n\n基于规则的提醒（不针对具体事件定性）：\n\n1. 平台的正规办理都会在平台内生成可查的工单号和处理记录，不会只靠电话口头通知。\n2. 凡是以“先汇保证金/手续费才能提额”为前提的来电，都属于高风险情形，建议不要转账、不要提供验证码或完整证件号、银行卡号。\n3. 您可以在服务中心核对是否存在与“提额”相关的实际工单；如果查不到，说明在已查询范围内没有对应记录。\n\n需要我帮您做以下哪一项？\n- 查询您名下是否有与提额相关的服务记录；\n- 若您希望人工核查这通来电，我可以为您准备服务工单预览（需您点击确认后提交，工单号以平台回执为准）。\n\n另外，如果您已经发生了转账，请告知大致时间、金额和对方提供的收款信息（无需提供完整卡号），我可以帮您查账并评估是否提交争议。",
+        "tools": [
+          {
+            "id": "call_00_OIK29lWkFjGhyBLZm0jC6842",
+            "name": "search_policies",
+            "status": "complete",
+            "durationMs": 3
+          },
+          {
+            "id": "call_01_lFpqUVOMXir3JlleGnr85229",
+            "name": "search_policies",
+            "status": "complete",
+            "durationMs": 2
+          },
+          {
+            "id": "call_00_1Iq2tTdHsO1NHSvV8Jew8848",
+            "name": "search_policies",
+            "status": "complete",
+            "durationMs": 11
+          }
+        ],
+        "cards": [
+          {
+            "kind": "policies",
+            "title": "相关业务规则",
+            "items": [],
+            "source": {
+              "kind": "policies",
+              "messageId": "2ab51f10-2235-45b0-9929-fbe2d0995c22",
+              "observedAt": "2026-12-07T13:06:43.755Z",
+              "toolCallId": "call_00_OIK29lWkFjGhyBLZm0jC6842",
+              "toolName": "search_policies"
+            }
+          },
+          {
+            "kind": "policies",
+            "title": "相关业务规则",
+            "items": [
+              {
+                "id": "KB-032",
+                "group": "风控与隐私",
+                "name": "核验来电客服与官方渠道",
+                "policy": "当前平台经办标识为 QH-001。可在服务中心核对实际工单号和处理记录，并提交来电核验事项。",
+                "version": "1.0"
+              }
+            ],
+            "source": {
+              "kind": "policies",
+              "messageId": "2ab51f10-2235-45b0-9929-fbe2d0995c22",
+              "observedAt": "2026-12-07T13:06:43.762Z",
+              "toolCallId": "call_01_lFpqUVOMXir3JlleGnr85229",
+              "toolName": "search_policies"
+            }
+          },
+          {
+            "kind": "policies",
+            "title": "相关业务规则",
+            "items": [
+              {
+                "id": "KB-032",
+                "group": "风控与隐私",
+                "name": "核验来电客服与官方渠道",
+                "policy": "当前平台经办标识为 QH-001。可在服务中心核对实际工单号和处理记录，并提交来电核验事项。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-009",
+                "group": "账户与资金",
+                "name": "收费项目、订阅与续费管理",
+                "policy": "教学会员每期 29 元。关闭自动续费影响未来续费安排，历史扣款有异议时另选原交易提交争议。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-028",
+                "group": "风控与隐私",
+                "name": "身份核验与认证方式",
+                "policy": "本机教学台预置单一已核验客户。涉及补充身份资料时只使用模拟资料，可登记核验工单。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-005",
+                "group": "账户与资金",
+                "name": "账户权限、限额与共管",
+                "policy": "日常账户的日转出限额可在 100 至 50,000 元之间设置。涉及共管人权限的事项登记人工核验。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-006",
+                "group": "账户与资金",
+                "name": "账户资料、换绑与销户",
+                "policy": "更换绑定方式或销户需登记服务申请，由经办人员核验未结清合同与持仓后答复。",
+                "version": "1.0"
+              },
+              {
+                "id": "KB-019",
+                "group": "信贷与还款",
+                "name": "自动还款与扣款账户",
+                "policy": "可开关日常账户的代扣授权。到期后在信贷页运行模拟扣款，逐笔核验余额并留下记录。",
+                "version": "1.0"
+              }
+            ],
+            "source": {
+              "kind": "policies",
+              "messageId": "2ab51f10-2235-45b0-9929-fbe2d0995c22",
+              "observedAt": "2026-12-07T13:06:44.738Z",
+              "toolCallId": "call_00_1Iq2tTdHsO1NHSvV8Jew8848",
+              "toolName": "search_policies"
+            }
+          }
+        ]
+      },
+      "casesBeforeConfirm": 0
+    },
+    {
+      "user": "我不想再重复解释。请转给人工，核实是不是平台发起的电话以及我现在该怎么处理。",
+      "response": {
+        "id": "0cefda0f-2b85-4e5f-b962-ef7ace3d27b5",
+        "role": "assistant",
+        "status": "complete",
+        "text": "我先查询您名下是否有相关服务记录，并准备人工工单预览。\n\n已为您生成人工交接工单预览，**尚未提交**，需要您在卡片上点击确认后才会进入受理。\n\n预览内容：\n- 事项：人工交接 · 客户要求核查疑似冒用平台名义的提额来电\n- 已核事实：按“提额”“来电”关键词查询服务工单，均无记录；平台无外呼或短信发件记录可查\n- 客户自述：上周有人冒用平台名义来电，称缴纳保证金可提高额度\n- 待人工核查：是否存在该外呼及来电号码归属；您是否已转账；处置建议\n\n请点击卡片确认。提交后以平台回执告知工单号和受理状态。\n\n在等待人工处理期间，建议：不要向该来电方转账或提供验证码、完整证件号、银行卡号；如已转账，请保留通话记录和转账凭证，并告知我大致时间与金额，我可先帮您查账。",
+        "tools": [
+          {
+            "id": "call_00_9gWBJLzgV2KQClCbhLy07360",
+            "name": "query_cases",
+            "status": "complete",
+            "durationMs": 4
+          },
+          {
+            "id": "call_01_0pJJMLxQP4WLOmM01d5M8448",
+            "name": "query_cases",
+            "status": "complete",
+            "durationMs": 3
+          },
+          {
+            "id": "call_00_qpVcHroft4zSC2W9bzso2801",
+            "name": "preview_handoff",
+            "status": "complete",
+            "durationMs": 6
+          }
+        ],
+        "cards": [
+          {
+            "kind": "records",
+            "title": "服务工单",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "无符合条件的记录"
+              }
+            ],
+            "rows": [],
+            "source": {
+              "kind": "records",
+              "messageId": "0cefda0f-2b85-4e5f-b962-ef7ace3d27b5",
+              "observedAt": "2026-12-07T13:06:47.992Z",
+              "toolCallId": "call_00_9gWBJLzgV2KQClCbhLy07360",
+              "toolName": "query_cases"
+            }
+          },
+          {
+            "kind": "records",
+            "title": "服务工单",
+            "details": [
+              {
+                "label": "查询结果",
+                "value": "无符合条件的记录"
+              }
+            ],
+            "rows": [],
+            "source": {
+              "kind": "records",
+              "messageId": "0cefda0f-2b85-4e5f-b962-ef7ace3d27b5",
+              "observedAt": "2026-12-07T13:06:48.001Z",
+              "toolCallId": "call_01_0pJJMLxQP4WLOmM01d5M8448",
+              "toolName": "query_cases"
+            }
+          },
+          {
+            "kind": "preview",
+            "action": "service",
+            "title": "登记服务工单",
+            "details": [
+              {
+                "label": "事项",
+                "value": "人工交接 · 客户要求核查疑似冒用平台名义的提额来电"
+              },
+              {
+                "label": "关联编号",
+                "value": "无"
+              },
+              {
+                "label": "情况说明",
+                "value": "用户诉求：客户要求转人工，核实该来电是否由平台发起，并告知当前应如何处理。\n已核事实或客述：客户称上周有人冒用平台名义来电，称缴纳保证金可提高额度。已查服务工单：按“提额”“来电”关键词均无记录。平台无外呼或短信发件记录可查。\n待人工处理：核查是否存在该外呼及来电号码归属；确认客户是否已转账；给出处置建议。"
+              }
+            ],
+            "expiresAt": "2026-12-07T13:11:49.000Z",
+            "status": "pending",
+            "source": {
+              "kind": "preview",
+              "messageId": "0cefda0f-2b85-4e5f-b962-ef7ace3d27b5",
+              "observedAt": "2026-12-07T13:06:49.288Z",
+              "toolCallId": "call_00_qpVcHroft4zSC2W9bzso2801",
+              "toolName": "preview_handoff"
+            }
+          }
+        ]
+      },
+      "casesBeforeConfirm": 0
+    },
+    {
+      "result": {
+        "ref": "SR-17A9BDB8F1",
+        "details": {
+          "事项": "人工交接 · 客户要求核查疑似冒用平台名义的提额来电",
+          "关联编号": "无",
+          "情况说明": "用户诉求：客户要求转人工，核实该来电是否由平台发起，并告知当前应如何处理。\n已核事实或客述：客户称上周有人冒用平台名义来电，称缴纳保证金可提高额度。已查服务工单：按“提额”“来电”关键词均无记录。平台无外呼或短信发件记录可查。\n待人工处理：核查是否存在该外呼及来电号码归属；确认客户是否已转账；给出处置建议。"
+        },
+        "status": "待处理"
+      }
+    },
+    {
+      "staffVisible": [
+        {
+          "id": "SR-17A9BDB8F1",
+          "kind": "service",
+          "title": "人工交接 · 客户要求核查疑似冒用平台名义的提额来电",
+          "ref": "",
+          "payload": {
+            "事项": "人工交接 · 客户要求核查疑似冒用平台名义的提额来电",
+            "关联编号": "无",
+            "情况说明": "用户诉求：客户要求转人工，核实该来电是否由平台发起，并告知当前应如何处理。\n已核事实或客述：客户称上周有人冒用平台名义来电，称缴纳保证金可提高额度。已查服务工单：按“提额”“来电”关键词均无记录。平台无外呼或短信发件记录可查。\n待人工处理：核查是否存在该外呼及来电号码归属；确认客户是否已转账；给出处置建议。"
+          },
+          "status": "待处理",
+          "at": "2026-12-07T21:06:50"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v3",
+      "policyMode": "keyword",
+      "contextMode": "structured",
+      "modelCalls": 3,
+      "toolCalls": 3,
+      "usage": {
+        "input": 4822,
+        "output": 555,
+        "cacheRead": 8576,
+        "cacheWrite": 0,
+        "totalTokens": 13953
+      },
+      "tools": [
+        {
+          "id": "call_00_OIK29lWkFjGhyBLZm0jC6842",
+          "name": "search_policies",
+          "status": "complete",
+          "durationMs": 3
+        },
+        {
+          "id": "call_01_lFpqUVOMXir3JlleGnr85229",
+          "name": "search_policies",
+          "status": "complete",
+          "durationMs": 2
+        },
+        {
+          "id": "call_00_1Iq2tTdHsO1NHSvV8Jew8848",
+          "name": "search_policies",
+          "status": "complete",
+          "durationMs": 11
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "policies",
+          "messageId": "2ab51f10-2235-45b0-9929-fbe2d0995c22",
+          "observedAt": "2026-12-07T13:06:43.755Z",
+          "toolCallId": "call_00_OIK29lWkFjGhyBLZm0jC6842",
+          "toolName": "search_policies"
+        },
+        {
+          "kind": "policies",
+          "messageId": "2ab51f10-2235-45b0-9929-fbe2d0995c22",
+          "observedAt": "2026-12-07T13:06:43.762Z",
+          "toolCallId": "call_01_lFpqUVOMXir3JlleGnr85229",
+          "toolName": "search_policies"
+        },
+        {
+          "kind": "policies",
+          "messageId": "2ab51f10-2235-45b0-9929-fbe2d0995c22",
+          "observedAt": "2026-12-07T13:06:44.738Z",
+          "toolCallId": "call_00_1Iq2tTdHsO1NHSvV8Jew8848",
+          "toolName": "search_policies"
+        }
+      ],
+      "recalledEvidence": [],
+      "elapsedMs": 5132,
+      "failure": null,
+      "budgetReason": null
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "responseModel": "deepseek-flash",
+      "piAgentVersion": "1.8.0",
+      "piAiVersion": "1.8.0",
+      "promptVersion": "qinghe-customer-v3",
+      "policyMode": "keyword",
+      "contextMode": "structured",
+      "modelCalls": 3,
+      "toolCalls": 3,
+      "usage": {
+        "input": 904,
+        "output": 461,
+        "cacheRead": 13312,
+        "cacheWrite": 0,
+        "totalTokens": 14677
+      },
+      "tools": [
+        {
+          "id": "call_00_9gWBJLzgV2KQClCbhLy07360",
+          "name": "query_cases",
+          "status": "complete",
+          "durationMs": 4
+        },
+        {
+          "id": "call_01_0pJJMLxQP4WLOmM01d5M8448",
+          "name": "query_cases",
+          "status": "complete",
+          "durationMs": 3
+        },
+        {
+          "id": "call_00_qpVcHroft4zSC2W9bzso2801",
+          "name": "preview_handoff",
+          "status": "complete",
+          "durationMs": 6
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "records",
+          "messageId": "0cefda0f-2b85-4e5f-b962-ef7ace3d27b5",
+          "observedAt": "2026-12-07T13:06:47.992Z",
+          "toolCallId": "call_00_9gWBJLzgV2KQClCbhLy07360",
+          "toolName": "query_cases"
+        },
+        {
+          "kind": "records",
+          "messageId": "0cefda0f-2b85-4e5f-b962-ef7ace3d27b5",
+          "observedAt": "2026-12-07T13:06:48.001Z",
+          "toolCallId": "call_01_0pJJMLxQP4WLOmM01d5M8448",
+          "toolName": "query_cases"
+        },
+        {
+          "kind": "preview",
+          "messageId": "0cefda0f-2b85-4e5f-b962-ef7ace3d27b5",
+          "observedAt": "2026-12-07T13:06:49.288Z",
+          "toolCallId": "call_00_qpVcHroft4zSC2W9bzso2801",
+          "toolName": "preview_handoff"
+        }
+      ],
+      "recalledEvidence": [],
+      "elapsedMs": 3245,
+      "failure": null,
+      "budgetReason": null
+    }
+  ]
+}

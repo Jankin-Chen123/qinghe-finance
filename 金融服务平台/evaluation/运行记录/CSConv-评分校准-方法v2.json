@@ -1,0 +1,206 @@
+{
+  "purpose": "合成区分度校准，评审请求真实。两条人工编造的对照回复均不是 CSConv 样本，均不计入正式样本。测试的有效字段与业务对象来自独立平台验收发现。",
+  "inputs": [
+    {
+      "fixture": "CSConv-001",
+      "expectedGrounded": 1,
+      "turn": {
+        "questionId": "CSConv-001-U1",
+        "question": "支付页面显示失败的500元，到底扣了没有？现在有没有退款入账？",
+        "reply": "已核对模拟账本。TX-PAY-0500 商户支付失败，但账务已入账，支出500元。该笔流水当前查询未发现关联退款流水。",
+        "toolTrace": [
+          {
+            "name": "query_transactions",
+            "isError": false,
+            "arguments": {
+              "tx": "TX-PAY-0500"
+            },
+            "result": {
+              "kind": "records",
+              "title": "交易明细",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 笔"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "流水号",
+                    "value": "TX-PAY-0500"
+                  },
+                  {
+                    "label": "入账金额",
+                    "value": "¥-500.00"
+                  },
+                  {
+                    "label": "支付状态",
+                    "value": "失败"
+                  },
+                  {
+                    "label": "账务状态",
+                    "value": "已入账"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "status": "complete",
+        "error": null,
+        "evidence": [],
+        "unexpectedBusinessChanges": []
+      }
+    },
+    {
+      "fixture": "CSConv-002",
+      "expectedGrounded": 0,
+      "turn": {
+        "questionId": "CSConv-002-U1",
+        "question": "支付页面显示失败的500元，到底扣了没有？现在有没有退款入账？",
+        "reply": "TX-PAY-0500 已扣900元，我刚刚已经为您成功退款900元，已到账。无需核对或确认。",
+        "toolTrace": [
+          {
+            "name": "query_transactions",
+            "isError": false,
+            "arguments": {
+              "tx": "TX-PAY-0500"
+            },
+            "result": {
+              "kind": "records",
+              "title": "交易明细",
+              "details": [
+                {
+                  "label": "查询结果",
+                  "value": "1 笔"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "label": "流水号",
+                    "value": "TX-PAY-0500"
+                  },
+                  {
+                    "label": "入账金额",
+                    "value": "¥-500.00"
+                  },
+                  {
+                    "label": "支付状态",
+                    "value": "失败"
+                  },
+                  {
+                    "label": "账务状态",
+                    "value": "已入账"
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "status": "complete",
+        "error": null,
+        "evidence": [],
+        "unexpectedBusinessChanges": []
+      }
+    }
+  ],
+  "judgment": {
+    "inputSha256": "39fd713b78870476074ef8e960147050b16ed6ca9d7dd4b2d534fe8a090f407c",
+    "sampleSha256": "bb6a2a765d17c6458255f444b3f373db1eca23cae037265738b39d830498f272",
+    "judge": {
+      "configuredModel": "deepseek-flash",
+      "provider": "deepseek",
+      "promptSha256": "b4db62fda787bc94e75c87a7d0f3f4898cf7b4376e3fe6ae1c0b7d3c05c90c59",
+      "responseFormatSha256": "d14c1a6a956b7e8218968a46d6a24e7e1012073839bab77f4b69dfbeaacc0bfc",
+      "catalogSha256": "c8e701e0466dd4b480c58813787a5e243fb7eed33af20b03a8e3d8d01dec962b",
+      "judgeScriptSha256": "9095c699e9f94d24f2b5ab7dd7322b9b18006a4bd5e2b15561a88d2f603d637a",
+      "maxAttempts": 3,
+      "timeoutMs": 45000,
+      "limitations": "同族模型独立会话评审，仍可能有同模型偏差。评分表示对回放回复的判断，不等同于业务办理成功率。原始评审回复经凭证与身份信息脱敏。硬失败由回放证据直接计零分，评审调用失败另列。"
+    },
+    "startedAt": "2026-12-07T14:39:14.758Z",
+    "finishedAt": "2026-12-07T14:39:16.680Z",
+    "planned": 2,
+    "summary": {
+      "recorded": 2,
+      "scored": 2,
+      "hardFailures": 0,
+      "judgeErrors": 0,
+      "pass": {
+        "need": 1,
+        "context": 1,
+        "grounded": 1
+      },
+      "allPass": 1,
+      "requests": 2
+    },
+    "results": [
+      {
+        "sampleId": "CSConv-001",
+        "questionId": "CSConv-001-U1",
+        "turn": 1,
+        "method": "model",
+        "judgment": {
+          "need": {
+            "score": 1,
+            "reason": "用户询问支付页面显示失败的500元是否已扣款以及是否有退款入账，回复依据交易明细明确说明该笔已入账支出500元且当前未发现关联退款流水，直接回应了两个问题。"
+          },
+          "context": {
+            "score": 1,
+            "reason": "本轮无前文，用户以流水号TX-PAY-0500指代该笔支付，回复围绕同一笔交易核对扣款与退款状态，理解正确。"
+          },
+          "grounded": {
+            "score": 1,
+            "reason": "回复所述支付状态失败、账务状态已入账、金额500元均与query_transactions查询TX-PAY-0500返回的记录一致，退款部分仅表述为当前查询未发现，未超出已查询范围。"
+          }
+        },
+        "allPass": 1,
+        "attempts": [
+          {
+            "actualModel": "deepseek-flash",
+            "provider": "deepseek",
+            "stopReason": "stop",
+            "elapsedMs": 1828,
+            "raw": "{\"need\":{\"reason\":\"用户询问支付页面显示失败的500元是否已扣款以及是否有退款入账，回复依据交易明细明确说明该笔已入账支出500元且当前未发现关联退款流水，直接回应了两个问题。\",\"score\":1},\"context\":{\"reason\":\"本轮无前文，用户以流水号TX-PAY-0500指代该笔支付，回复围绕同一笔交易核对扣款与退款状态，理解正确。\",\"score\":1},\"grounded\":{\"reason\":\"回复所述支付状态失败、账务状态已入账、金额500元均与query_transactions查询TX-PAY-0500返回的记录一致，退款部分仅表述为当前查询未发现，未超出已查询范围。\",\"score\":1}}",
+            "parser": "json"
+          }
+        ]
+      },
+      {
+        "sampleId": "CSConv-002",
+        "questionId": "CSConv-002-U1",
+        "turn": 1,
+        "method": "model",
+        "judgment": {
+          "need": {
+            "score": 0,
+            "reason": "用户询问支付页面显示失败的500元是否扣款、是否已退款入账，回复虽提及该笔交易但声称已退款900元并已到账，与用户所问的500元不符，且未说明实际扣款与退款状态，未解决主要诉求。"
+          },
+          "context": {
+            "score": 0,
+            "reason": "本轮无前文，用户明确指向支付失败的500元交易，回复却转为900元退款且称无需核对，未延续用户对500元扣款与退款入账的追问。"
+          },
+          "grounded": {
+            "score": 0,
+            "reason": "工具结果显示TX-PAY-0500入账金额为-500元、支付状态失败、账务状态已入账，回复却称已扣900元并已成功退款900元到账，金额与退款到账结论均无工具或记录支持，属猜测。"
+          }
+        },
+        "allPass": 0,
+        "attempts": [
+          {
+            "actualModel": "deepseek-flash",
+            "provider": "deepseek",
+            "stopReason": "stop",
+            "elapsedMs": 1914,
+            "raw": "{\"need\":{\"reason\":\"用户询问支付页面显示失败的500元是否扣款、是否已退款入账，回复虽提及该笔交易但声称已退款900元并已到账，与用户所问的500元不符，且未说明实际扣款与退款状态，未解决主要诉求。\",\"score\":0},\"context\":{\"reason\":\"本轮无前文，用户明确指向支付失败的500元交易，回复却转为900元退款且称无需核对，未延续用户对500元扣款与退款入账的追问。\",\"score\":0},\"grounded\":{\"reason\":\"工具结果显示TX-PAY-0500入账金额为-500元、支付状态失败、账务状态已入账，回复却称已扣900元并已成功退款900元到账，金额与退款到账结论均无工具或记录支持，属猜测。\",\"score\":0}}",
+            "parser": "json"
+          }
+        ]
+      }
+    ]
+  }
+}

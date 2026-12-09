@@ -1,0 +1,357 @@
+{
+  "model": "deepseek-flash",
+  "testedWith": "浏览器访问独立的青禾金融教学实例，使用真实模型回复与教学业务记录。",
+  "observed": {
+    "desktop": "流式回复、恢复会话、历史、新建、预览、确认和办理回执",
+    "mobile": "390×844 浏览器模拟视口验证，无水平溢出，可查看回执",
+    "changedIntent": "先预览关闭会员续费，改口后旧卡失效，平台续费仍开启",
+    "stopAndRetry": "停止状态在刷新后保留，随后成功重试，未增加用户消息",
+    "reference": "KB-004 从引用跳转到业务知识库并准确筛选",
+    "handoff": "预览人工交接 · 已完成；随后点击取消",
+    "businessCase": {
+      "reference": "SR-C987D332DA",
+      "transaction": "TX-PAY-0500",
+      "status": "待处理",
+      "title": "交易争议 · 青禾数码商店"
+    }
+  },
+  "conversations": [
+    {
+      "title": "我看到一笔 500 元支付失败。帮我查出是哪笔，",
+      "messages": [
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "我看到一笔 500 元支付失败。帮我查出是哪笔，以及钱到底有没有扣。尽量简短。",
+          "createdAt": "2026-12-07T13:03:02.088Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "已查到，只有这一笔 500 元：\n\n- 流水号：TX-PAY-0500\n- 商户：青禾数码商店\n- 时间：2026-12-06 15:03\n- 金额：-500.00 元（日常账户）\n- 支付状态：**失败**\n- 账务状态：**已入账**（即钱已从账本扣出）\n\n也就是说，支付失败与扣款同时存在。如需追回，我可以按这笔流水生成争议核查预览，你确认后提交经办。要办理吗？",
+          "createdAt": "2026-12-07T13:03:02.089Z",
+          "tools": [
+            {
+              "name": "query_transactions",
+              "status": "complete",
+              "durationMs": 23
+            }
+          ],
+          "cards": [
+            {
+              "kind": "records",
+              "title": "交易明细"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "就是刚才这笔。我担心重付会重复扣款，下一步应该先做什么？请用两句话说明。",
+          "createdAt": "2026-12-07T13:03:15.508Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "先不要重付：这笔 TX-PAY-0500 支付状态为失败、但账务已入账，说明 500 元已扣出，重付可能造成重复扣款。下一步建议先就这笔流水提交争议核查，我生成预览后由你核对并点击确认，等经办结果再决定是否重付。",
+          "createdAt": "2026-12-07T13:03:15.509Z"
+        },
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "请先按刚才查到的交易生成费用争议预览。原因是商户支付失败，但账本扣了 500 元。我核对后再确认。",
+          "createdAt": "2026-12-07T13:04:25.159Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "已生成待确认预览（业务尚未执行）：\n\n- 原交易：TX-PAY-0500\n- 商户：青禾数码商店\n- 争议金额：¥500.00\n- 原因：商户支付失败，但账本已扣款 500 元\n\n请在卡片上核对并点击确认；聊天中回复“确认”不算点击确认。提交后以平台回执为准。",
+          "createdAt": "2026-12-07T13:04:25.160Z",
+          "tools": [
+            {
+              "name": "preview_dispute",
+              "status": "complete",
+              "durationMs": 7
+            }
+          ],
+          "cards": [
+            {
+              "kind": "preview",
+              "title": "申请交易争议核查",
+              "status": "confirmed"
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "status": "complete",
+          "text": "申请交易争议核查 · 待处理（SR-C987D332DA）",
+          "createdAt": "2026-12-07T13:04:27.635Z",
+          "receipt": {
+            "reference": "SR-C987D332DA",
+            "status": "待处理",
+            "originalTransaction": "TX-PAY-0500",
+            "merchant": "青禾数码商店",
+            "amount": "¥500.00",
+            "reason": "商户支付失败，但账本已扣款500元"
+          }
+        }
+      ]
+    },
+    {
+      "title": "我想关闭会员自动续费。请生成明确的办理预览，我会",
+      "messages": [
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "我想关闭会员自动续费。请生成明确的办理预览，我会在卡片上确认。",
+          "createdAt": "2026-12-07T13:07:53.637Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "我先查一下您的会员续费设置，再为您准备预览。\n\n您的会员自动续费当前为“已开启”。我为您生成关闭预览：\n\n已生成待确认预览：\n\n- 业务：设置会员续费\n- 原设置：开启\n- 新设置：关闭\n- 状态：等待您在卡片上点击确认，业务尚未执行\n\n请在卡片上核对并点击确认。文字回复“同意”不算确认；确认后以平台回执为准。",
+          "createdAt": "2026-12-07T13:07:53.639Z",
+          "tools": [
+            {
+              "name": "query_account",
+              "status": "complete",
+              "durationMs": 26
+            },
+            {
+              "name": "preview_action",
+              "status": "complete",
+              "durationMs": 6
+            }
+          ],
+          "cards": [
+            {
+              "kind": "records",
+              "title": "账户设置"
+            },
+            {
+              "kind": "preview",
+              "title": "设置会员续费",
+              "status": "superseded"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "先不要关闭了，我改主意了。只帮我查看会员续费现在是开启还是关闭，保持原来的设置。",
+          "createdAt": "2026-12-07T13:07:57.188Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "您的会员自动续费当前为**已开启**，保持原设置不变，未做任何修改。\n\n（依据此前查询的账户设置记录：会员自动续费＝已开启。）",
+          "createdAt": "2026-12-07T13:07:57.189Z"
+        },
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "请分别查询当前设置、下一笔待还账单、最近两笔交易、最近的工单，并按四行分别作答。",
+          "createdAt": "2026-12-07T13:07:57.969Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "我分别查询这四项。\n\n查询结果如下（平台日期 2026-12-07）：\n\n1. **当前设置**：支出保护未开启；日转出限额 ¥20,000.00；会员自动续费已开启；自动还款未开启；还款提醒提前 3 天；紧急联系人尚未设置。\n\n2. **下一笔待还账单**：合同 LN-26001 第 1 期，到期日 2026-12-10，本金 ¥3,000.00 + 利息 ¥72.00 = 合计 ¥3,072.00，状态待还，未办延期。\n\n3. **最近两笔交易**：\n   - TX-COFFEE｜街角咖啡｜咖啡消费｜¥-48.00｜日常账户｜2026-12-07 08:45｜支付成功、已入账\n   - TX-PAY-0500｜青禾数码商店｜移动支付｜¥-500.00｜日常账户｜2026-12-06 15:03｜支付失败、已入账（关联工单 SR-C987D332DA）\n\n4. **最近的工单**：SR-C987D332DA｜交易争议 · 青禾数码商店｜申请交易争议核查｜状态待处理｜关联 TX-PAY-0500｜受理时间 2026-12-07 21:04:27。\n\n如需对其中某项继续办理，请告诉我。",
+          "createdAt": "2026-12-07T13:07:58.667Z",
+          "tools": [
+            {
+              "name": "query_account",
+              "status": "complete",
+              "durationMs": 2
+            },
+            {
+              "name": "query_bills",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_transactions",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 3
+            }
+          ],
+          "cards": [
+            {
+              "kind": "records",
+              "title": "账户设置"
+            },
+            {
+              "kind": "records",
+              "title": "还款账单"
+            },
+            {
+              "kind": "records",
+              "title": "交易明细"
+            },
+            {
+              "kind": "records",
+              "title": "服务工单"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "支付失败但账户已扣款，该怎么核查？请查询并引用青",
+      "messages": [
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "支付失败但账户已扣款，该怎么核查？请查询并引用青禾业务规则 KB-004。",
+          "createdAt": "2026-12-07T13:08:49.229Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "我先查询这条规则，同时查一下您的相关交易记录。\n\n已查到规则和您的交易记录，情况如下：\n\n**规则依据（KB-004《费用争议、重复扣款与退款》v1.0，账户与资金组）**\n- 需选取**一条已入账的商户扣款**提交争议；\n- 同一笔扣款只保留**一个待核查单**；\n- 审核同意后才生成退款流水（即提交争议不等于退款到账）。\n\n**您账户中符合“支付失败但已扣款”的记录（1 笔）**\n\n| 项目 | 内容 |\n|---|---|\n| 流水号 | TX-PAY-0500 |\n| 交易 | 移动支付 |\n| 商户 | 青禾数码商店 |\n| 金额 | ¥-500.00（日常账户） |\n| 交易时间 | 2026-12-06 15:03:00 |\n| 支付状态 | 失败 |\n| 账务状态 | 已入账 |\n| 关联工单 | SR-C987D332DA |\n\n这笔正是“支付失败、账务已扣款”的情形，且已有一张关联工单。按 KB-004，同一笔扣款只保留一个待核查单，建议先确认该工单的处理状态，避免重复提交。\n\n请问您希望我：\n1. 先查询工单 SR-C987D332DA 的处理进度；还是\n2. 直接以 TX-PAY-0500 提交争议核查（需您说明争议事由，我会先生成预览，由您核对后点击确认）？\n\n另外提醒：其他 3 笔（TX-COFFEE、TX-MEMBER、TX-MARKET）支付状态均为成功，不属于本次情形。",
+          "createdAt": "2026-12-07T13:08:49.230Z",
+          "tools": [
+            {
+              "name": "search_policies",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_transactions",
+              "status": "complete",
+              "durationMs": 3
+            }
+          ],
+          "cards": [
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "policyReferences": [
+                {
+                  "id": "KB-004",
+                  "name": "费用争议、重复扣款与退款",
+                  "version": "1.0"
+                }
+              ]
+            },
+            {
+              "kind": "records",
+              "title": "交易明细"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "我怀疑最近会员费被扣了两次，金额都是 29 元。",
+      "messages": [
+        {
+          "role": "user",
+          "status": "complete",
+          "text": "我怀疑最近会员费被扣了两次，金额都是 29 元。我明确要人工核查。请先查询最近会员费流水，然后用人工交接工具生成含已核事实和待核事项的预览。我会看预览后决定。",
+          "createdAt": "2026-12-07T13:09:56.204Z"
+        },
+        {
+          "role": "assistant",
+          "status": "complete",
+          "text": "我先查询您的会员费流水，同时核对相关规则。\n\n我再核对一下是否有其他会员费记录（不限定金额）以及是否已有相关工单。\n\n已查询完毕，情况如下：\n\n**已核事实（平台记录）**\n- 在已查询范围内，会员费仅找到 **1 笔**：\n  - 流水号 TX-MEMBER，会员订阅，商户“青禾会员”，金额 ¥-29.00，日常账户，2026-12-05 08:00，支付状态成功，账务状态已入账。\n- 未找到第二笔 29 元会员费扣款记录。\n- 未找到相关服务工单（无重复争议单）。\n\n**规则依据**\n- KB-009（v1.0）：教学会员每期 29 元；关闭自动续费影响未来续费安排，历史扣款有异议时另选原交易提交争议。\n- KB-004（v1.0）：选取一条已入账的商户扣款提交争议；同一笔扣款只保留一个待核查单，审核同意后才生成退款流水。\n\n**说明**：查无第二笔只能说明在已查询范围内未找到对应记录，不能证明未发生。若您怀疑的扣款来自其他账户、其他商户名或不同时间，请补充大致日期或金额，我再查。\n\n现在按您的要求生成人工核查交接预览：\n\n已生成**待确认预览**（尚未提交，业务未执行）：\n\n- 事项：人工交接 · 会员费疑似重复扣款核查\n- 关联编号：TX-MEMBER\n- 已核事实：会员费仅 1 笔（TX-MEMBER，青禾会员，-29.00 元，2026-12-05，支付成功、已入账）；未查到第二笔 29 元会员扣款；无相关工单\n- 客户自述：怀疑被扣两次\n- 待人工核查：是否存在第二笔 29 元会员扣款（含其他账户或商户名）；如确属重复扣款，按 KB-004 对原交易提交争议\n\n请您在卡片上核对并点击确认，确认后以平台回执为准告知工单号与受理状态。若您能补充怀疑的第二笔扣款的大致日期或商户名，我可以先帮您再查一次。",
+          "createdAt": "2026-12-07T13:09:56.206Z",
+          "tools": [
+            {
+              "name": "query_transactions",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "search_policies",
+              "status": "complete",
+              "durationMs": 5
+            },
+            {
+              "name": "query_transactions",
+              "status": "complete",
+              "durationMs": 3
+            },
+            {
+              "name": "query_cases",
+              "status": "complete",
+              "durationMs": 2
+            },
+            {
+              "name": "preview_handoff",
+              "status": "complete",
+              "durationMs": 5
+            }
+          ],
+          "cards": [
+            {
+              "kind": "records",
+              "title": "交易明细"
+            },
+            {
+              "kind": "policies",
+              "title": "相关业务规则",
+              "policyReferences": [
+                {
+                  "id": "KB-004",
+                  "name": "费用争议、重复扣款与退款",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-010",
+                  "name": "取现、提现与预授权占款",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-009",
+                  "name": "收费项目、订阅与续费管理",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-021",
+                  "name": "合同、条款与利率变更",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-005",
+                  "name": "账户权限、限额与共管",
+                  "version": "1.0"
+                },
+                {
+                  "id": "KB-041",
+                  "name": "会员、忠诚计划与积分",
+                  "version": "1.0"
+                }
+              ]
+            },
+            {
+              "kind": "records",
+              "title": "交易明细"
+            },
+            {
+              "kind": "records",
+              "title": "服务工单"
+            },
+            {
+              "kind": "preview",
+              "title": "登记服务工单",
+              "status": "cancelled"
+            }
+          ]
+        },
+        {
+          "role": "system",
+          "status": "complete",
+          "text": "登记服务工单 · 已取消",
+          "createdAt": "2026-12-07T13:10:02.589Z"
+        }
+      ]
+    }
+  ]
+}

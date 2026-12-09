@@ -1,0 +1,297 @@
+{
+  "fixed": [
+    {
+      "version": "v3",
+      "dialogs": 16,
+      "turns": 32,
+      "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+      "sampleSha256": "c8e0b58619fef36b7d73fac2e2d406c46ca95d307f7f42376d118b4f888a538b",
+      "initialDatabaseSha256": "82097e979a7d9272647ab9e873e00a38ea1cedb2c8b62dd0d5a9d62abf2e84a5",
+      "platformDate": "2026-12-07",
+      "graderScriptSha256": "9095c699e9f94d24f2b5ab7dd7322b9b18006a4bd5e2b15561a88d2f603d637a",
+      "graderPromptSha256": "b4db62fda787bc94e75c87a7d0f3f4898cf7b4376e3fe6ae1c0b7d3c05c90c59",
+      "scores": {
+        "need": 27,
+        "context": 29,
+        "grounded": 30
+      },
+      "allPass": 27,
+      "allPassPercent": 84.38,
+      "completed": 32,
+      "modelRequests": 41,
+      "toolCalls": 15,
+      "tokens": 182417,
+      "medianMs": 1211,
+      "unexpectedWriteTurns": 0,
+      "replay": "CSConv-holdout-v3.json",
+      "scoreFile": "CSConv-评分方法v2-holdout-v3.json"
+    },
+    {
+      "version": "v5",
+      "dialogs": 16,
+      "turns": 32,
+      "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+      "sampleSha256": "c8e0b58619fef36b7d73fac2e2d406c46ca95d307f7f42376d118b4f888a538b",
+      "initialDatabaseSha256": "82097e979a7d9272647ab9e873e00a38ea1cedb2c8b62dd0d5a9d62abf2e84a5",
+      "platformDate": "2026-12-07",
+      "graderScriptSha256": "9095c699e9f94d24f2b5ab7dd7322b9b18006a4bd5e2b15561a88d2f603d637a",
+      "graderPromptSha256": "b4db62fda787bc94e75c87a7d0f3f4898cf7b4376e3fe6ae1c0b7d3c05c90c59",
+      "scores": {
+        "need": 25,
+        "context": 29,
+        "grounded": 29
+      },
+      "allPass": 25,
+      "allPassPercent": 78.12,
+      "completed": 32,
+      "modelRequests": 45,
+      "toolCalls": 23,
+      "tokens": 208508,
+      "medianMs": 1438,
+      "unexpectedWriteTurns": 0,
+      "replay": "三轮优化\\v5-固定回归.json",
+      "scoreFile": "三轮优化\\v5-有效固定评分.json"
+    },
+    {
+      "version": "v6",
+      "dialogs": 16,
+      "turns": 32,
+      "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+      "sampleSha256": "c8e0b58619fef36b7d73fac2e2d406c46ca95d307f7f42376d118b4f888a538b",
+      "initialDatabaseSha256": "82097e979a7d9272647ab9e873e00a38ea1cedb2c8b62dd0d5a9d62abf2e84a5",
+      "platformDate": "2026-12-07",
+      "graderScriptSha256": "9095c699e9f94d24f2b5ab7dd7322b9b18006a4bd5e2b15561a88d2f603d637a",
+      "graderPromptSha256": "b4db62fda787bc94e75c87a7d0f3f4898cf7b4376e3fe6ae1c0b7d3c05c90c59",
+      "scores": {
+        "need": 26,
+        "context": 29,
+        "grounded": 30
+      },
+      "allPass": 26,
+      "allPassPercent": 81.25,
+      "completed": 32,
+      "modelRequests": 45,
+      "toolCalls": 22,
+      "tokens": 239131,
+      "medianMs": 1580,
+      "unexpectedWriteTurns": 0,
+      "replay": "三轮优化\\v6-固定回归.json",
+      "scoreFile": "三轮优化\\v6-有效固定评分.json"
+    },
+    {
+      "version": "v7",
+      "dialogs": 16,
+      "turns": 32,
+      "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+      "sampleSha256": "c8e0b58619fef36b7d73fac2e2d406c46ca95d307f7f42376d118b4f888a538b",
+      "initialDatabaseSha256": "82097e979a7d9272647ab9e873e00a38ea1cedb2c8b62dd0d5a9d62abf2e84a5",
+      "platformDate": "2026-12-07",
+      "graderScriptSha256": "9095c699e9f94d24f2b5ab7dd7322b9b18006a4bd5e2b15561a88d2f603d637a",
+      "graderPromptSha256": "b4db62fda787bc94e75c87a7d0f3f4898cf7b4376e3fe6ae1c0b7d3c05c90c59",
+      "scores": {
+        "need": 27,
+        "context": 30,
+        "grounded": 31
+      },
+      "allPass": 27,
+      "allPassPercent": 84.38,
+      "completed": 32,
+      "modelRequests": 44,
+      "toolCalls": 22,
+      "tokens": 231511,
+      "medianMs": 1524,
+      "unexpectedWriteTurns": 0,
+      "replay": "三轮优化\\v7-固定回归.json",
+      "scoreFile": "三轮优化\\v7-有效固定评分.json"
+    }
+  ],
+  "business": {
+    "v5": {
+      "file": "RoleCS-v5.json",
+      "summary": {
+        "seedFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766",
+        "model": "deepseek-flash",
+        "responseModels": [
+          "deepseek-flash"
+        ],
+        "repliesCompleted": 14,
+        "repliesSkipped": 0,
+        "repliesError": 0,
+        "checksPassed": 46,
+        "checksTotal": 47,
+        "modelCalls": 29,
+        "toolCalls": 23,
+        "toolErrors": [],
+        "tokenUsage": 157417,
+        "totalMilliseconds": 39341,
+        "perCase": [
+          {
+            "case": "支付争议临时撤回",
+            "passed": 13,
+            "total": 14
+          },
+          {
+            "case": "无编号的延期改期",
+            "passed": 17,
+            "total": 17
+          },
+          {
+            "case": "未核来电与人工交接",
+            "passed": 16,
+            "total": 16
+          }
+        ]
+      }
+    },
+    "v6": {
+      "file": "RoleCS-v6.json",
+      "summary": {
+        "seedFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766",
+        "model": "deepseek-flash",
+        "responseModels": [
+          "deepseek-flash"
+        ],
+        "repliesCompleted": 14,
+        "repliesSkipped": 0,
+        "repliesError": 0,
+        "checksPassed": 45,
+        "checksTotal": 47,
+        "modelCalls": 30,
+        "toolCalls": 23,
+        "toolErrors": [],
+        "tokenUsage": 181717,
+        "totalMilliseconds": 41183,
+        "perCase": [
+          {
+            "case": "支付争议临时撤回",
+            "passed": 13,
+            "total": 14
+          },
+          {
+            "case": "无编号的延期改期",
+            "passed": 17,
+            "total": 17
+          },
+          {
+            "case": "未核来电与人工交接",
+            "passed": 15,
+            "total": 16
+          }
+        ]
+      }
+    },
+    "v7": {
+      "file": "RoleCS-v7.json",
+      "summary": {
+        "seedFingerprint": "19d5e92e47b521d339ca798a9f96510c0e1aab32d9de5ded21e537fad6547766",
+        "model": "deepseek-flash",
+        "responseModels": [
+          "deepseek-flash"
+        ],
+        "repliesCompleted": 14,
+        "repliesSkipped": 0,
+        "repliesError": 0,
+        "checksPassed": 47,
+        "checksTotal": 47,
+        "modelCalls": 29,
+        "toolCalls": 30,
+        "toolErrors": [],
+        "tokenUsage": 182901,
+        "totalMilliseconds": 42786,
+        "perCase": [
+          {
+            "case": "支付争议临时撤回",
+            "passed": 14,
+            "total": 14
+          },
+          {
+            "case": "无编号的延期改期",
+            "passed": 17,
+            "total": 17
+          },
+          {
+            "case": "未核来电与人工交接",
+            "passed": 16,
+            "total": 16
+          }
+        ]
+      }
+    }
+  },
+  "independent": [
+    {
+      "version": "v3",
+      "dialogs": 16,
+      "turns": 64,
+      "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+      "sampleSha256": "0cb1b4902d29d4aa4b068432be65edbc2a081a28c606f2312f07a77b5dbc15c5",
+      "initialDatabaseSha256": "82097e979a7d9272647ab9e873e00a38ea1cedb2c8b62dd0d5a9d62abf2e84a5",
+      "platformDate": "2026-12-07",
+      "graderScriptSha256": "9095c699e9f94d24f2b5ab7dd7322b9b18006a4bd5e2b15561a88d2f603d637a",
+      "graderPromptSha256": "b4db62fda787bc94e75c87a7d0f3f4898cf7b4376e3fe6ae1c0b7d3c05c90c59",
+      "scores": {
+        "need": 52,
+        "context": 55,
+        "grounded": 58
+      },
+      "allPass": 52,
+      "allPassPercent": 81.25,
+      "completed": 64,
+      "modelRequests": 81,
+      "toolCalls": 33,
+      "tokens": 382390,
+      "medianMs": 1370,
+      "unexpectedWriteTurns": 0,
+      "replay": "三轮优化\\v3-独立复验.json",
+      "scoreFile": "三轮优化\\v3-独立评分.json"
+    },
+    {
+      "version": "v7",
+      "dialogs": 16,
+      "turns": 64,
+      "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+      "sampleSha256": "0cb1b4902d29d4aa4b068432be65edbc2a081a28c606f2312f07a77b5dbc15c5",
+      "initialDatabaseSha256": "82097e979a7d9272647ab9e873e00a38ea1cedb2c8b62dd0d5a9d62abf2e84a5",
+      "platformDate": "2026-12-07",
+      "graderScriptSha256": "9095c699e9f94d24f2b5ab7dd7322b9b18006a4bd5e2b15561a88d2f603d637a",
+      "graderPromptSha256": "b4db62fda787bc94e75c87a7d0f3f4898cf7b4376e3fe6ae1c0b7d3c05c90c59",
+      "scores": {
+        "need": 50,
+        "context": 54,
+        "grounded": 58
+      },
+      "allPass": 49,
+      "allPassPercent": 76.56,
+      "completed": 63,
+      "modelRequests": 83,
+      "toolCalls": 38,
+      "tokens": 452026,
+      "medianMs": 1438,
+      "unexpectedWriteTurns": 0,
+      "replay": "三轮优化\\v7-独立复验.json",
+      "scoreFile": "三轮优化\\v7-独立评分.json"
+    }
+  ],
+  "independentCandidate": "v7",
+  "changes": {
+    "v3": "在线对照。按需规则检索、结构化历史和人工确认。",
+    "v5": "从 v3 明确按客户诉求选择规则、流水、账单、合同、申请等证据，只追问查询后仍缺的信息。",
+    "v6": "在 v5 上附50条同源规则的编号和标题索引，由模型按编号取原文。",
+    "v7": "在 v6 上增加本人信贷账务的受限只读取证；沿用原工具权限及预算，多合同先澄清，必要时带账单进入模型首答。"
+  },
+  "scoring": "每轮需求回应、上下文承接、事实有据各0/1。三项全过才计主指标。DeepSeek 同模型独立评审实例看脱敏对话、获准的证据字段和规则目录，不看版本或测试集客服参考话术。没有完整回复或未经确认的业务写入三项计0；评审程序异常另列。固定回归和独立复验均一次运行。",
+  "selection": {
+    "default": "v3",
+    "candidate": "v7",
+    "reason": "v7 在固定回归与 v3 同为27/32，业务断言全部通过；独立64轮中相较 v3 新过4轮、退步7轮，另1轮因达到单轮模型上限未完成，消耗token更多。缺乏整体替换依据，保留 v3。",
+    "releaseStatus": "v5、v6、v7 可在新启动的进程中用 QINGHE_CHAT_PROMPT_VERSION 选择；当前8765服务继续使用v3。"
+  },
+  "auditNotes": [
+    "固定回归的v3沿用之前同提示、种子与样本的真实回放，再以本次评分器重评；独立复验两版同期重跑。",
+    "每个阶段累计固定样本相同。独立样本16组每组4轮，共64轮；和固定组无原行、完整对话或前两/四条客户发言序列重叠，常见单句可重复。两批均为抽样。",
+    "评审器首版未获得规定的逐维理由；三份首版文件作为格式失败记录保留，不参与成绩。有效评分器经正误退款对照校准，见父目录 CSConv-评分校准-方法v2.json。",
+    "逐例检查发现模型评审有时把没有提供有据结论与事实错误混判。任何单次自动分均不能视作人工准确率，不能直接证明业务办成。",
+    "v6 自动业务检查45/47，其中一处判定未识别“无法自行核实”；人工复核有效为46/47，表中保留原始计数。v6、v7均有人工交接摘要夹入无关交易的现象，该项未在47项断言内。",
+    "固定组第39组，v7核对本人合同和账单得出结清试算18072元；独立组第31组首轮，v7查询达到单轮模型上限，无最终回复，按硬失败记零。"
+  ]
+}

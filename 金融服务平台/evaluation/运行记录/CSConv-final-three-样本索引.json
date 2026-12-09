@@ -1,0 +1,645 @@
+{
+  "samplesPerTopic": 2,
+  "datasetSha256": "b069e911eee8b1712e1576176e8109469a11b036220c6f6f19bdec5b4d1d49a5",
+  "sampleSha256": "0cb1b4902d29d4aa4b068432be65edbc2a081a28c606f2312f07a77b5dbc15c5",
+  "seed": "qinghe-final-three-v1",
+  "holdout": false,
+  "finalThree": true,
+  "customerTurns": 4,
+  "overlapChecks": {
+    "baselineAndHoldoutSamples": 32,
+    "sourceRows": 0,
+    "fullDialogues": 0,
+    "rawFirstTwo": 0,
+    "maskedFirstTwo": 0,
+    "rawFirstFour": 0,
+    "maskedFirstFour": 0,
+    "sharedIndividualCustomerTurns": 2
+  },
+  "sample": [
+    {
+      "sampleId": "CSConv-002",
+      "sourceRow": 2,
+      "topic": "账户和交易管理",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-002-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-002-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-002-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-002-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-031",
+      "sourceRow": 31,
+      "topic": "账户和交易管理",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-031-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-031-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-031-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-031-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-068",
+      "sourceRow": 68,
+      "topic": "营销与推广活动",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-068-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-068-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-068-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-068-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-075",
+      "sourceRow": 75,
+      "topic": "营销与推广活动",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-075-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-075-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-075-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-075-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-102",
+      "sourceRow": 102,
+      "topic": "财务咨询与规划",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-102-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-102-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-102-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-102-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-104",
+      "sourceRow": 104,
+      "topic": "财务咨询与规划",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-104-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-104-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-104-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-104-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-171",
+      "sourceRow": 171,
+      "topic": "产品咨询",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-171-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-171-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-171-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-171-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-160",
+      "sourceRow": 160,
+      "topic": "产品咨询",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-160-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-160-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-160-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-160-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-292",
+      "sourceRow": 292,
+      "topic": "技术支持与在线服务",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-292-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-292-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-292-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-292-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-284",
+      "sourceRow": 284,
+      "topic": "技术支持与在线服务",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-284-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-284-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-284-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-284-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-217",
+      "sourceRow": 217,
+      "topic": "风险管理与安全",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-217-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-217-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-217-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-217-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-345",
+      "sourceRow": 345,
+      "topic": "风险管理与安全",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-345-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-345-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-345-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-345-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-242",
+      "sourceRow": 242,
+      "topic": "其它",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-242-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-242-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-242-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-242-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-237",
+      "sourceRow": 237,
+      "topic": "其它",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-237-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-237-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-237-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-237-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-250",
+      "sourceRow": 250,
+      "topic": "投诉与纠纷解决",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-250-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-250-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-250-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-250-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    },
+    {
+      "sampleId": "CSConv-335",
+      "sourceRow": 335,
+      "topic": "投诉与纠纷解决",
+      "customerTurns": [
+        {
+          "sourceUtterance": 2,
+          "questionId": "CSConv-335-U2",
+          "interveningReferenceUtterances": [
+            1
+          ],
+          "redactions": 1
+        },
+        {
+          "sourceUtterance": 4,
+          "questionId": "CSConv-335-U4",
+          "interveningReferenceUtterances": [
+            3
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 6,
+          "questionId": "CSConv-335-U6",
+          "interveningReferenceUtterances": [
+            5
+          ],
+          "redactions": 0
+        },
+        {
+          "sourceUtterance": 8,
+          "questionId": "CSConv-335-U8",
+          "interveningReferenceUtterances": [
+            7
+          ],
+          "redactions": 0
+        }
+      ]
+    }
+  ]
+}
